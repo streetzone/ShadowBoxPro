@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ShadowBox Pro v1.2.3 — Precision Studio</title>
+  <title>ShadowBox Pro v2.0.0 — Precision Studio</title>
   <style>
     :root {
       --bg: #080a0f;
@@ -299,9 +299,98 @@
       main.viewport { order: 2; flex: 1; height: 100%; }
       #preview-stage { height: 100%; max-height: none; border-bottom: none; }
     }
+    
+    /* ---- v2.0.0 Craft Studio Hub ---- */
+    .studio-bar {
+      display: flex; align-items: center; gap: 6px; padding: 6px 12px;
+      background: #0d111a; border-bottom: 1px solid #1e2636;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; flex-shrink: 0;
+    }
+    .studio-bar::-webkit-scrollbar { display: none; }
+    .studio-tab {
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid #242d40; background: #141925; color: #94a3b8; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .studio-tab:hover { color: #e2e8f0; border-color: #3a4660; }
+    .studio-tab.active {
+      background: rgba(245, 158, 11, 0.16); color: #fbbf24;
+      border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245,158,11,.25);
+    }
+    .studio-pane {
+      display: none; flex: 1; min-height: 0; overflow: hidden;
+      flex-direction: column;
+    }
+    .studio-pane.active { display: flex; }
+    @media (min-width: 860px) {
+      .studio-pane.active { flex-direction: row; }
+    }
+    .studio-side {
+      background: #0f131c; border-bottom: 1px solid #1e2636;
+      padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      max-height: 46%;
+    }
+    @media (min-width: 860px) {
+      .studio-side {
+        width: 340px; min-width: 320px; max-height: none;
+        border-bottom: none; border-right: 1px solid #1e2636;
+      }
+    }
+    .studio-stage {
+      flex: 1; min-height: 260px; background: radial-gradient(circle at 50% 45%, #161b26 0%, #080a0f 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 12px; overflow: auto; position: relative; gap: 10px;
+    }
+    .studio-canvas-wrap {
+      display: flex; align-items: center; justify-content: center;
+      background: #0b0e15; border: 1px solid #242d40; border-radius: 14px;
+      padding: 10px; max-width: 100%; max-height: 100%; box-shadow: 0 16px 40px rgba(0,0,0,.45);
+    }
+    .studio-canvas-wrap canvas {
+      max-width: 100%; max-height: 58vh; height: auto; width: auto;
+      border-radius: 10px; display: block;
+    }
+    .studio-upload {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 12px; border-radius: 10px; border: 1px dashed #3b4761;
+      background: #141925; color: #e2e8f0; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .studio-upload:hover { border-color: #f59e0b; color: #fbbf24; }
+    .studio-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .studio-row > button { flex: 1; min-width: 78px; }
+    .studio-pill {
+      padding: 7px 9px; border-radius: 8px; border: 1px solid #242d40;
+      background: #141925; color: #94a3b8; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .studio-pill.active {
+      background: rgba(245,158,11,.15); color: #fbbf24; border-color: #f59e0b;
+    }
+    .seq-box {
+      background: #0a0d14; border: 1px solid #242d40; border-radius: 10px;
+      padding: 8px 10px; font-family: ui-monospace, monospace; font-size: 11px;
+      color: #cbd5e1; max-height: 92px; overflow-y: auto; line-height: 1.5; word-break: break-word;
+    }
+    .slice-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px; width: 100%; max-width: 680px; margin-top: 6px;
+    }
+    .slice-thumb-card {
+      background: #111622; border: 1px solid #242d40; border-radius: 10px;
+      padding: 6px; text-align: center; cursor: pointer;
+    }
+    .slice-thumb-card:hover { border-color: #f59e0b; }
+    .slice-thumb-card canvas { width: 100%; height: auto; border-radius: 6px; background: #fff; display: block; }
+    .slice-thumb-card span { display: block; font-size: 10px; font-weight: 700; color: #94a3b8; margin-top: 4px; }
+    .studio-badge {
+      position: absolute; top: 10px; right: 12px;
+      padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      background: rgba(15,19,28,0.88); border: 1px solid #2b354b; color: #fbbf24;
+    }
+
     @media print {
       body, html { height: auto !important; overflow: visible !important; background: #fff !important; }
-      header.topbar, aside.sidebar, .sheets-toolbar, .sheet-meta, #toast { display: none !important; }
+      header.topbar, .studio-bar, aside.sidebar, .studio-side, .sheets-toolbar, .sheet-meta, #toast, .studio-badge { display: none !important; }
       .app-shell, .workspace, main.viewport, #view-sheets, #sheets-scroll {
         display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; margin: 0 !important;
       }
@@ -322,7 +411,7 @@
         </svg>
       </div>
       <div class="brand-title">ShadowBox Pro</div>
-      <span class="ver-pill" id="hdr-ver">v1.2.3</span>
+      <span class="ver-pill" id="hdr-ver">v2.0.0</span>
     </div>
 
     <div class="nav-pills">
@@ -335,7 +424,27 @@
     <button class="btn-primary hide-mobile" id="btn-print-top">Print PDF</button>
   </header>
 
-  <div class="workspace">
+  <nav class="studio-bar" aria-label="Craft Studio Tools">
+    <button class="studio-tab active" data-studio="lamp" id="st-lamp">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+      <span>Shadow Lamp</span>
+    </button>
+    <button class="studio-tab" data-studio="string" id="st-string">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 7l13 10"/><path d="M18.5 7l-13 10"/><path d="M12 3v18"/></svg>
+      <span>String Art</span>
+    </button>
+    <button class="studio-tab" data-studio="halftone" id="st-halftone">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="2.6"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="2.5"/><circle cx="12" cy="12" r="3.2"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="2.4"/><circle cx="18" cy="18" r="1.6"/></svg>
+      <span>Halftone</span>
+    </button>
+    <button class="studio-tab" data-studio="slice" id="st-slice">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+      <span>Slice Art</span>
+    </button>
+  </nav>
+
+
+  <div class="workspace" id="studio-lamp">
 
     <aside class="sidebar" id="main-sidebar">
       <div class="ctrl-tabs">
@@ -621,7 +730,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div>
                 <div style="font-weight:800;font-size:15px;" data-i18n="upd_title">App Updates</div>
-                <div style="font-size:11px;color:var(--sub);">ShadowBox Pro · Version <strong style="color:var(--amber-hi);" id="set-ver">v1.2.3</strong></div>
+                <div style="font-size:11px;color:var(--sub);">ShadowBox Pro · Version <strong style="color:var(--amber-hi);" id="set-ver">v2.0.0</strong></div>
               </div>
               <button class="btn-primary" id="btn-check-update" data-i18n="chk_upd_btn">Check for Update</button>
             </div>
@@ -654,6 +763,156 @@
     </main>
   </div>
 </div>
+
+
+  <!-- ================= TOOL 4: STRING ART GENERATOR ================= -->
+  <div class="studio-pane" id="studio-string">
+    <div class="studio-side">
+      <div class="card">
+        <div class="card-title">String Art Generator</div>
+        <label class="studio-upload" for="sa-file">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Portrait / Photo</span>
+          <input type="file" id="sa-file" accept="image/*" style="display:none;" />
+        </label>
+        <div class="studio-row" style="margin-top:8px;">
+          <button class="studio-pill active" id="sa-use-sample">Use Demo</button>
+          <button class="btn-primary" id="sa-generate" style="padding:7px 10px;">Generate Path</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="mount-sa-nails"></div>
+        <div id="mount-sa-lines"></div>
+        <div id="mount-sa-weight"></div>
+        <div id="mount-sa-contrast"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Step-by-Step Thread Guide</div>
+        <div class="studio-row" style="margin-bottom:6px;">
+          <button class="btn-secondary" id="sa-play" style="padding:6px 10px;">Play</button>
+          <button class="btn-secondary" id="sa-step-back" style="padding:6px 8px;">-10</button>
+          <button class="btn-secondary" id="sa-step-fwd" style="padding:6px 8px;">+10</button>
+          <button class="btn-secondary" id="sa-step-all" style="padding:6px 8px;">All</button>
+        </div>
+        <div id="sa-step-info" style="font-size:11px;color:#fbbf24;font-weight:700;margin-bottom:6px;">Ready — tap Generate Path</div>
+        <div class="seq-box" id="sa-seq-box">Nail sequence will appear here (e.g. 1 → 84 → 142...)</div>
+      </div>
+
+      <div class="card">
+        <div class="studio-row">
+          <button class="btn-primary" id="sa-export-ring">Save Nail Ring PNG</button>
+          <button class="btn-secondary" id="sa-export-txt">Save Steps TXT</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-stage">
+      <div class="studio-badge" id="sa-badge">160 Nails · 900 Lines</div>
+      <div class="studio-canvas-wrap">
+        <canvas id="sa-canvas" width="600" height="600"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOOL 5: BACKLIT HALFTONE PHOTO ================= -->
+  <div class="studio-pane" id="studio-halftone">
+    <div class="studio-side">
+      <div class="card">
+        <div class="card-title">Backlit Paper / Halftone Art</div>
+        <label class="studio-upload" for="ht-file">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Photo</span>
+          <input type="file" id="ht-file" accept="image/*" style="display:none;" />
+        </label>
+        <div class="studio-row" style="margin-top:8px;">
+          <button class="studio-pill active" data-ht-mode="dots">Dots</button>
+          <button class="studio-pill" data-ht-mode="lines">Lines</button>
+          <button class="studio-pill" data-ht-mode="diamond">Diamond</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="mount-ht-cell"></div>
+        <div id="mount-ht-contrast"></div>
+        <div id="mount-ht-bias"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Backlight Glow Preview</div>
+        <div class="studio-row" style="margin-bottom:8px;">
+          <button class="studio-pill active" id="ht-backlight-btn">Backlight: ON</button>
+          <button class="studio-pill" id="ht-invert-btn">Invert</button>
+        </div>
+        <div class="studio-row">
+          <button class="studio-pill active" data-ht-tone="warm">Warm</button>
+          <button class="studio-pill" data-ht-tone="neutral">Neutral</button>
+          <button class="studio-pill" data-ht-tone="cool">Cool</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="studio-row">
+          <button class="btn-primary" id="ht-export-png">Save A4 Halftone PNG</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-stage">
+      <div class="studio-badge" id="ht-badge">Circle Dots · Backlight ON</div>
+      <div class="studio-canvas-wrap">
+        <canvas id="ht-canvas" width="600" height="760"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOOL 6: CARDBOARD SLICE-ART ================= -->
+  <div class="studio-pane" id="studio-slice">
+    <div class="studio-side">
+      <div class="card">
+        <div class="card-title">Cardboard Slice-Art Studio</div>
+        <label class="studio-upload" for="sl-file">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Photo / Shape</span>
+          <input type="file" id="sl-file" accept="image/*" style="display:none;" />
+        </label>
+        <div class="studio-row" style="margin-top:8px;">
+          <button class="studio-pill active" data-sl-view="stacked">Stacked</button>
+          <button class="studio-pill" data-sl-view="exploded">Exploded 3D</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="mount-sl-layers"></div>
+        <div id="mount-sl-contrast"></div>
+        <div id="mount-sl-depth"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Board Material</div>
+        <div class="studio-row">
+          <button class="studio-pill active" data-sl-mat="kraft">Kraft</button>
+          <button class="studio-pill" data-sl-mat="white">White</button>
+          <button class="studio-pill" data-sl-mat="black">Matte Black</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="studio-row">
+          <button class="btn-primary" id="sl-export-all">Save All Layer Sheets PNG</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-stage" style="justify-content:flex-start;">
+      <div class="studio-badge" id="sl-badge">5 Layers · Kraft Board</div>
+      <div class="studio-canvas-wrap">
+        <canvas id="sl-canvas" width="560" height="440"></canvas>
+      </div>
+      <div class="slice-grid" id="sl-layer-grid"></div>
+    </div>
+  </div>
 
 <div id="toast"></div>
 
@@ -800,7 +1059,7 @@ const I18N = {
   }
 };
 
-const APP_VERSION = 'v1.2.3';
+const APP_VERSION = 'v2.0.0';
 const PAPER_MM = {
   A4: { name:'A4', w:210, h:297 }, A3: { name:'A3', w:297, h:420 },
   Letter: { name:'Letter', w:215.9, h:279.4 }, Legal: { name:'Legal', w:215.9, h:355.6 }
@@ -2001,6 +2260,543 @@ window.addEventListener('load',()=>{
   initSliders(); bindEvents(); rebuildMask(); rebuildWalls(); rebuildFloorShadow(); syncUI(); render3DCanvas();
   if(state.autoUpdateCheck) setTimeout(()=>triggerUpdateCheck(true),1200);
 });
+
+// =========================================================================
+// v2.0.0 CRAFT STUDIO SUITE: STRING ART, HALFTONE, CARDBOARD SLICE-ART
+// =========================================================================
+let activeStudio = 'lamp';
+let studioInitialized = false;
+
+function getSharedSourceImage(customImg) {
+  if (customImg) return customImg;
+  if (state.uploadedImg) return state.uploadedImg;
+  return document.getElementById('mask-mini');
+}
+
+function sampleGrayscaleSquare(img, size, contrastPct, invert) {
+  const c = document.createElement('canvas'); c.width = size; c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+  const iw = img.naturalWidth || img.width || size;
+  const ih = img.naturalHeight || img.height || size;
+  const sc = Math.max(size / iw, size / ih);
+  const dw = iw * sc, dh = ih * sc;
+  ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+  const data = ctx.getImageData(0, 0, size, size).data;
+  const out = new Float32Array(size * size);
+  const k = contrastPct / 100;
+  for (let i = 0; i < size * size; i++) {
+    let g = (0.299 * data[i*4] + 0.587 * data[i*4+1] + 0.114 * data[i*4+2]) / 255;
+    g = Math.max(0, Math.min(1, (g - 0.5) * k + 0.5));
+    if (invert) g = 1 - g;
+    out[i] = g;
+  }
+  return out;
+}
+
+function switchStudio(name) {
+  activeStudio = name;
+  document.querySelectorAll('.studio-tab').forEach(b => b.classList.toggle('active', b.dataset.studio === name));
+  document.getElementById('studio-lamp').style.display = name === 'lamp' ? '' : 'none';
+  ['string', 'halftone', 'slice'].forEach(k => {
+    document.getElementById(`studio-${k}`).classList.toggle('active', k === name);
+  });
+  if (!studioInitialized) initStudioTools();
+  if (name === 'lamp') setTimeout(render3DCanvas, 20);
+  if (name === 'string') { if (!saState.seq.length) runStringArt(); else drawStringArtPreview(); }
+  if (name === 'halftone') renderHalftone();
+  if (name === 'slice') renderSliceArt();
+}
+
+// ---------- TOOL 4: STRING ART ----------
+const saState = {
+  img: null, nails: 160, maxLines: 900, weight: 22, contrast: 135,
+  seq: [], showCount: 900, playing: false, playTimer: null
+};
+
+function getNailCoords(n, cx, cy, r) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+  }
+  return pts;
+}
+
+function runStringArt() {
+  stopSaPlay();
+  const sz = 160;
+  const srcImg = getSharedSourceImage(saState.img);
+  const gray = sampleGrayscaleSquare(srcImg, sz, saState.contrast, false);
+  // Darkness residual inside circle
+  const err = new Float32Array(sz * sz);
+  const rCirc = sz * 0.485, c0 = sz / 2;
+  for (let y = 0; y < sz; y++) {
+    for (let x = 0; x < sz; x++) {
+      const inside = Math.hypot(x - c0, y - c0) <= rCirc;
+      err[y * sz + x] = inside ? Math.max(0, 1 - gray[y * sz + x]) : 0;
+    }
+  }
+  const N = saState.nails;
+  const nails = getNailCoords(N, c0, c0, rCirc - 0.5);
+
+  const sampleLine = (a, b) => {
+    const [x0, y0] = nails[a], [x1, y1] = nails[b];
+    const steps = Math.max(8, Math.round(Math.hypot(x1 - x0, y1 - y0)));
+    let sum = 0;
+    for (let s = 0; s <= steps; s++) {
+      const t = s / steps;
+      const x = Math.round(x0 + (x1 - x0) * t), y = Math.round(y0 + (y1 - y0) * t);
+      if (x >= 0 && x < sz && y >= 0 && y < sz) sum += err[y * sz + x];
+    }
+    return sum / (steps + 1);
+  };
+
+  const subtractLine = (a, b, strength) => {
+    const [x0, y0] = nails[a], [x1, y1] = nails[b];
+    const steps = Math.max(8, Math.round(Math.hypot(x1 - x0, y1 - y0)));
+    for (let s = 0; s <= steps; s++) {
+      const t = s / steps;
+      const x = Math.round(x0 + (x1 - x0) * t), y = Math.round(y0 + (y1 - y0) * t);
+      if (x >= 0 && x < sz && y >= 0 && y < sz) err[y * sz + x] = Math.max(0, err[y * sz + x] - strength);
+    }
+  };
+
+  const seq = [0];
+  let cur = 0;
+  const recent = new Map();
+  const minSkip = Math.max(8, Math.round(N * 0.08));
+  const dec = saState.weight / 100;
+
+  for (let step = 0; step < saState.maxLines; step++) {
+    let best = -1, bestScore = -1;
+    // Fast candidate stride across the circle
+    const stride = N > 180 ? 2 : 1;
+    for (let cand = (step % stride); cand < N; cand += stride) {
+      const d = Math.abs(cand - cur);
+      if (Math.min(d, N - d) < minSkip) continue;
+      const key = cur < cand ? `${cur}-${cand}` : `${cand}-${cur}`;
+      if (recent.has(key) && step - recent.get(key) < 40) continue;
+      const sc = sampleLine(cur, cand);
+      if (sc > bestScore) { bestScore = sc; best = cand; }
+    }
+    if (best === -1 || bestScore < 0.025) break;
+    subtractLine(cur, best, dec);
+    const key = cur < best ? `${cur}-${best}` : `${best}-${cur}`;
+    recent.set(key, step);
+    seq.push(best);
+    cur = best;
+  }
+
+  saState.seq = seq;
+  saState.showCount = seq.length - 1;
+  updateSaText();
+  drawStringArtPreview();
+}
+
+function drawStringArtPreview() {
+  const cv = document.getElementById('sa-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, R = W * 0.44;
+  ctx.fillStyle = '#faf8f3'; ctx.fillRect(0, 0, W, H);
+  // Subtle wood ring border
+  ctx.strokeStyle = '#d6c9b3'; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.arc(cx, cy, R + 8, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#b9a88c'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+  const nails = getNailCoords(saState.nails, cx, cy, R);
+  const count = Math.min(saState.showCount, Math.max(0, saState.seq.length - 1));
+  ctx.save();
+  ctx.strokeStyle = `rgba(15, 23, 42, ${Math.max(0.08, Math.min(0.42, saState.weight / 95))})`;
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  for (let i = 0; i < count; i++) {
+    const a = nails[saState.seq[i]], b = nails[saState.seq[i + 1]];
+    ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Draw nails
+  ctx.fillStyle = '#334155';
+  for (let i = 0; i < nails.length; i++) {
+    ctx.beginPath(); ctx.arc(nails[i][0], nails[i][1], 1.7, 0, Math.PI * 2); ctx.fill();
+  }
+  // Highlight active nail when stepping
+  if (count > 0 && count < saState.seq.length - 1) {
+    const curPt = nails[saState.seq[count]];
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(curPt[0], curPt[1], 7, 0, Math.PI * 2); ctx.stroke();
+  }
+  document.getElementById('sa-badge').textContent = `${saState.nails} Nails · ${count}/${Math.max(0, saState.seq.length - 1)} Lines`;
+}
+
+function updateSaText() {
+  const total = Math.max(0, saState.seq.length - 1);
+  const shown = Math.min(saState.showCount, total);
+  document.getElementById('sa-step-info').textContent = `Step ${shown} of ${total} (1-indexed nail numbers)`;
+  const sliceStart = Math.max(0, shown - 14);
+  const seqPreview = saState.seq.slice(sliceStart, shown + 1).map(n => n + 1).join(' → ');
+  document.getElementById('sa-seq-box').textContent = seqPreview || 'No sequence yet.';
+}
+
+function stopSaPlay() {
+  saState.playing = false;
+  if (saState.playTimer) { clearInterval(saState.playTimer); saState.playTimer = null; }
+  const b = document.getElementById('sa-play'); if (b) b.textContent = 'Play';
+}
+
+function exportStringArtRing() {
+  const cv = document.createElement('canvas'); cv.width = 1654; cv.height = 2339;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#0f172a'; ctx.font = '800 44px sans-serif';
+  ctx.fillText('SHADOWBOX PRO — STRING ART NAIL TEMPLATE', 70, 95);
+  ctx.fillStyle = '#475569'; ctx.font = '700 26px sans-serif';
+  ctx.fillText(`${saState.nails} Nails | ${Math.max(0, saState.seq.length - 1)} Thread Steps | Print at 100% Scale`, 70, 138);
+
+  const cx = cv.width / 2, cy = cv.height / 2 + 10, R = 640;
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx - 28, cy); ctx.lineTo(cx + 28, cy); ctx.moveTo(cx, cy - 28); ctx.lineTo(cx, cy + 28); ctx.stroke();
+
+  const nails = getNailCoords(saState.nails, cx, cy, R);
+  nails.forEach(([x, y], i) => {
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+    if (i % 5 === 0 || saState.nails <= 100) {
+      const a = (i / saState.nails) * Math.PI * 2 - Math.PI / 2;
+      const lx = cx + Math.cos(a) * (R + 36), ly = cy + Math.sin(a) * (R + 36);
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(String(i + 1), lx, ly + 7);
+    }
+  });
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#0f172a'; ctx.font = '700 24px sans-serif';
+  ctx.fillText('1. Tape sheet on circular board. 2. Hammer 1 nail on every RED dot. 3. Follow TXT sequence numbers.', 70, cv.height - 90);
+  saveDataUrl(`${safeName()}_string_art_ring.png`, cv.toDataURL('image/png'), 'image/png');
+}
+
+function exportStringArtTxt() {
+  if (!saState.seq.length) { toast('Generate path first!'); return; }
+  const txt = `ShadowBox Pro — String Art Sequence\nNails: ${saState.nails}\nTotal Lines: ${saState.seq.length - 1}\n\n` +
+    saState.seq.map((n, i) => `${i}: ${n + 1}`).join('\n');
+  saveDataUrl(`${safeName()}_string_steps.txt`, 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt), 'text/plain');
+}
+
+// ---------- TOOL 5: BACKLIT HALFTONE PHOTO ----------
+const htState = { img: null, mode: 'dots', cell: 11, contrast: 135, bias: 0, backlight: true, invert: false, tone: 'warm' };
+
+function renderHalftone(targetCv, scaleMul = 1) {
+  const cv = targetCv || document.getElementById('ht-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+
+  // Background (Backlight preview vs plain print)
+  if (!targetCv && htState.backlight) {
+    const col = htState.tone === 'warm' ? ['#fde68a', '#b45309', '#451a03'] :
+                htState.tone === 'cool' ? ['#e0f2fe', '#0284c7', '#082f49'] :
+                                          ['#ffffff', '#cbd5e1', '#334155'];
+    const grd = ctx.createRadialGradient(W/2, H/2, W*0.05, W/2, H/2, W*0.75);
+    grd.addColorStop(0, col[0]); grd.addColorStop(0.55, col[1]); grd.addColorStop(1, col[2]);
+    ctx.fillStyle = grd;
+  } else {
+    ctx.fillStyle = '#ffffff';
+  }
+  ctx.fillRect(0, 0, W, H);
+
+  const srcImg = getSharedSourceImage(htState.img);
+  const cols = Math.max(12, Math.round(W / (htState.cell * scaleMul)));
+  const rows = Math.max(12, Math.round(H / (htState.cell * scaleMul)));
+  const gcv = document.createElement('canvas'); gcv.width = cols; gcv.height = rows;
+  const gctx = gcv.getContext('2d');
+  gctx.fillStyle = '#fff'; gctx.fillRect(0, 0, cols, rows);
+  const iw = srcImg.naturalWidth || srcImg.width || cols;
+  const ih = srcImg.naturalHeight || srcImg.height || rows;
+  const sc = Math.max(cols / iw, rows / ih);
+  gctx.drawImage(srcImg, (cols - iw * sc) / 2, (rows - ih * sc) / 2, iw * sc, ih * sc);
+  const px = gctx.getImageData(0, 0, cols, rows).data;
+
+  const cw = W / cols, ch = H / rows, k = htState.contrast / 100, bOff = htState.bias / 100;
+  ctx.fillStyle = '#0f172a';
+  ctx.strokeStyle = '#0f172a';
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const i = (r * cols + c) * 4;
+      let lum = (0.299 * px[i] + 0.587 * px[i+1] + 0.114 * px[i+2]) / 255;
+      lum = Math.max(0, Math.min(1, (lum - 0.5) * k + 0.5 + bOff));
+      if (htState.invert) lum = 1 - lum;
+      const dark = 1 - lum;
+      if (dark < 0.04) continue;
+      const cx = (c + 0.5) * cw, cy = (r + 0.5) * ch;
+
+      if (htState.mode === 'dots') {
+        const rad = (cw * 0.49) * Math.sqrt(dark);
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill();
+      } else if (htState.mode === 'diamond') {
+        const d = (cw * 0.56) * Math.sqrt(dark);
+        ctx.beginPath(); ctx.moveTo(cx, cy - d); ctx.lineTo(cx + d, cy); ctx.lineTo(cx, cy + d); ctx.lineTo(cx - d, cy); ctx.closePath(); ctx.fill();
+      } else {
+        ctx.lineWidth = Math.max(0.6, cw * 0.78 * dark);
+        ctx.beginPath(); ctx.moveTo(cx - cw * 0.5, cy + ch * 0.5); ctx.lineTo(cx + cw * 0.5, cy - ch * 0.5); ctx.stroke();
+      }
+    }
+  }
+  if (!targetCv) {
+    document.getElementById('ht-badge').textContent = `${htState.mode.toUpperCase()} · Backlight ${htState.backlight ? 'ON' : 'OFF'}`;
+  }
+}
+
+function exportHalftoneSheet() {
+  const sheet = document.createElement('canvas'); sheet.width = 1654; sheet.height = 2339;
+  const ctx = sheet.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, sheet.width, sheet.height);
+  ctx.fillStyle = '#0f172a'; ctx.font = '800 44px sans-serif';
+  ctx.fillText('SHADOWBOX PRO — BACKLIT HALFTONE SHEET', 70, 95);
+  ctx.fillStyle = '#475569'; ctx.font = '700 24px sans-serif';
+  ctx.fillText(`Mode: ${htState.mode.toUpperCase()} | Print on Tracing Paper or 120–180 GSM White Paper`, 70, 136);
+  // 50mm bar
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(1200, 92); ctx.lineTo(1590, 92); ctx.stroke();
+  ctx.fillStyle = '#dc2626'; ctx.font = '700 20px sans-serif';
+  ctx.fillText('50 mm Scale Check', 1290, 128);
+
+  const art = document.createElement('canvas'); art.width = 1480; art.height = 1960;
+  renderHalftone(art, 2.3);
+  ctx.drawImage(art, 87, 190);
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.strokeRect(87, 190, 1480, 1960);
+  saveDataUrl(`${safeName()}_halftone_a4.png`, sheet.toDataURL('image/png'), 'image/png');
+}
+
+// ---------- TOOL 6: CARDBOARD SLICE-ART ----------
+const slState = { img: null, layers: 5, contrast: 130, depth: 12, mat: 'kraft', view: 'stacked', layerData: [] };
+
+function slicePalette(mat, count) {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const t = count === 1 ? 0 : i / (count - 1);
+    if (mat === 'kraft') {
+      const r = Math.round(92 + t * 130), g = Math.round(62 + t * 112), b = Math.round(38 + t * 88);
+      out.push(`rgb(${r},${g},${b})`);
+    } else if (mat === 'white') {
+      const v = Math.round(145 + t * 105);
+      out.push(`rgb(${v},${v},${v})`);
+    } else {
+      const v = Math.round(18 + t * 125);
+      out.push(`rgb(${v},${v},${v})`);
+    }
+  }
+  return out;
+}
+
+function buildSliceLayers() {
+  const sz = 110;
+  const srcImg = getSharedSourceImage(slState.img);
+  const gray = sampleGrayscaleSquare(srcImg, sz, slState.contrast, false);
+  const layers = [];
+  for (let l = 0; l < slState.layers; l++) {
+    const thr = 1 - ((l + 0.5) / slState.layers);
+    const field = new Float32Array(sz * sz);
+    for (let i = 0; i < sz * sz; i++) field[i] = gray[i] <= thr ? 1.0 : 0.0;
+    // Smooth 1 pass
+    const tmp = new Float32Array(sz * sz);
+    for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
+      const cm = c > 0 ? c - 1 : 0, cp = c < sz - 1 ? c + 1 : sz - 1;
+      tmp[r*sz+c] = (field[r*sz+cm] + 2*field[r*sz+c] + field[r*sz+cp]) * 0.25;
+    }
+    for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
+      const rm = (r > 0 ? r - 1 : 0)*sz, rp = (r < sz - 1 ? r + 1 : sz - 1)*sz;
+      field[r*sz+c] = (tmp[rm+c] + 2*tmp[r*sz+c] + tmp[rp+c]) * 0.25;
+    }
+    layers.push({ idx: l, sz, field });
+  }
+  slState.layerData = layers;
+}
+
+function drawSliceMask(ctx, layer, x, y, size, fill, stroke) {
+  const { sz, field } = layer;
+  const off = document.createElement('canvas'); off.width = Math.round(size); off.height = Math.round(size);
+  const oc = off.getContext('2d'), pw = off.width, ph = off.height;
+  const id = oc.createImageData(pw, ph), d = id.data;
+  const m = fill.match(/\d+/g).map(Number);
+  const sc = (sz - 1) / Math.max(1, pw - 1);
+  for (let py = 0; py < ph; py++) {
+    const fy = py * sc, y0 = Math.floor(fy), y1 = Math.min(sz - 1, y0 + 1), ty = fy - y0;
+    for (let px = 0; px < pw; px++) {
+      const fx = px * sc, x0 = Math.floor(fx), x1 = Math.min(sz - 1, x0 + 1), tx = fx - x0;
+      const v = (field[y0*sz+x0]*(1-tx)+field[y0*sz+x1]*tx)*(1-ty)+(field[y1*sz+x0]*(1-tx)+field[y1*sz+x1]*tx)*ty;
+      const a = v <= 0.45 ? 0 : (v >= 0.55 ? 255 : Math.round(((v - 0.45)/0.10)*255));
+      const o = (py*pw+px)*4; d[o]=m[0]; d[o+1]=m[1]; d[o+2]=m[2]; d[o+3]=a;
+    }
+  }
+  oc.putImageData(id, 0, 0);
+  ctx.drawImage(off, x, y, pw, ph);
+  if (stroke) {
+    const paths = extractSmoothContours(field, sz, sz, 0.5);
+    const u = size / Math.max(1, sz - 1);
+    ctx.save(); ctx.strokeStyle = stroke; ctx.lineWidth = Math.max(1.2, size * 0.0045); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (const path of paths) {
+      if (path.pts.length < 2) continue;
+      ctx.moveTo(x + path.pts[0][0] * u, y + path.pts[0][1] * u);
+      for (let i = 1; i < path.pts.length; i++) ctx.lineTo(x + path.pts[i][0] * u, y + path.pts[i][1] * u);
+      if (path.closed) ctx.closePath();
+    }
+    ctx.stroke(); ctx.restore();
+  }
+}
+
+function renderSliceArt() {
+  buildSliceLayers();
+  const cv = document.getElementById('sl-canvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  ctx.fillStyle = '#0c1018'; ctx.fillRect(0, 0, W, H);
+
+  const pal = slicePalette(slState.mat, slState.layers);
+  const exploded = slState.view === 'exploded';
+  const baseSize = exploded ? 260 : 340;
+  const x0 = (W - baseSize) / 2, y0 = (H - baseSize) / 2;
+
+  // Background cardboard base
+  slState.layerData.forEach((layer, i) => {
+    const offX = exploded ? (i - (slState.layers - 1)/2) * (slState.depth * 1.45) : 0;
+    const offY = exploded ? -(i - (slState.layers - 1)/2) * (slState.depth * 0.9) : 0;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx.shadowBlur = exploded ? 10 : 6;
+    ctx.shadowOffsetX = 3; ctx.shadowOffsetY = 5;
+    if (i === 0) { ctx.fillStyle = pal[0]; ctx.fillRect(x0 + offX, y0 + offY, baseSize, baseSize); }
+    else drawSliceMask(ctx, layer, x0 + offX, y0 + offY, baseSize, pal[i], 'rgba(0,0,0,0.22)');
+    ctx.restore();
+  });
+
+  // Layer thumbnail grid
+  const grid = document.getElementById('sl-layer-grid'); grid.innerHTML = '';
+  slState.layerData.forEach((layer, i) => {
+    const card = document.createElement('div'); card.className = 'slice-thumb-card';
+    const tc = document.createElement('canvas'); tc.width = 160; tc.height = 160;
+    const tctx = tc.getContext('2d'); tctx.fillStyle = '#fff'; tctx.fillRect(0, 0, 160, 160);
+    drawSliceMask(tctx, layer, 6, 6, 148, '#cbd5e1', '#0f172a');
+    card.appendChild(tc);
+    const lbl = document.createElement('span'); lbl.textContent = i === 0 ? 'Layer 1 (Base)' : `Layer ${i + 1}`;
+    card.appendChild(lbl);
+    card.addEventListener('click', () => exportSingleSliceSheet(i));
+    grid.appendChild(card);
+  });
+  document.getElementById('sl-badge').textContent = `${slState.layers} Layers · ${slState.mat.toUpperCase()}`;
+}
+
+function exportSingleSliceSheet(idx) {
+  const layer = slState.layerData[idx]; if (!layer) return;
+  const sh = document.createElement('canvas'); sh.width = 1654; sh.height = 2339;
+  const ctx = sh.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, sh.width, sh.height);
+  ctx.fillStyle = '#0f172a'; ctx.font = '800 44px sans-serif';
+  ctx.fillText(`SLICE-ART — LAYER ${idx + 1} OF ${slState.layers}`, 70, 95);
+  ctx.fillStyle = '#475569'; ctx.font = '700 24px sans-serif';
+  ctx.fillText(idx === 0 ? 'Solid Bottom Base Layer (Do not cut center)' : 'Cut smooth black outline; glue over previous layer', 70, 138);
+  const sz = 1280, sx = (sh.width - sz)/2, sy = 360;
+  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 4; ctx.strokeRect(sx, sy, sz, sz);
+  if (idx > 0) drawSliceMask(ctx, layer, sx, sy, sz, '#cbd5e1', '#0f172a');
+  // Alignment crosshairs
+  ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 4;
+  [[sx,sy],[sx+sz,sy],[sx,sy+sz],[sx+sz,sy+sz]].forEach(([x,y])=>{ ctx.beginPath(); ctx.moveTo(x-28,y); ctx.lineTo(x+28,y); ctx.moveTo(x,y-28); ctx.lineTo(x,y+28); ctx.stroke(); });
+  saveDataUrl(`${safeName()}_slice_layer_${idx + 1}.png`, sh.toDataURL('image/png'), 'image/png');
+}
+
+function initStudioTools() {
+  if (studioInitialized) return;
+  studioInitialized = true;
+
+  // String Art Sliders (Lightroom-style)
+  createLRSlider({ mountId: 'mount-sa-nails', label: 'Nails on Ring', min: 80, max: 240, step: 10, def: 160, value: saState.nails, onChange: v => { saState.nails = v; drawStringArtPreview(); } });
+  createLRSlider({ mountId: 'mount-sa-lines', label: 'Thread Lines', min: 300, max: 2200, step: 50, def: 900, value: saState.maxLines, onChange: v => { saState.maxLines = v; } });
+  createLRSlider({ mountId: 'mount-sa-weight', label: 'Thread Darkness', min: 10, max: 45, step: 1, def: 22, value: saState.weight, format: v => `${v}%`, onChange: v => { saState.weight = v; drawStringArtPreview(); } });
+  createLRSlider({ mountId: 'mount-sa-contrast', label: 'Photo Contrast', min: 80, max: 240, step: 5, def: 135, value: saState.contrast, format: v => `${v}%`, onChange: v => { saState.contrast = v; } });
+
+  document.getElementById('sa-file').addEventListener('change', e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const rd = new FileReader(); rd.onload = ev => { const im = new Image(); im.onload = () => { saState.img = im; runStringArt(); }; im.src = ev.target.result; }; rd.readAsDataURL(f);
+  });
+  document.getElementById('sa-use-sample').addEventListener('click', () => { saState.img = null; runStringArt(); });
+  document.getElementById('sa-generate').addEventListener('click', runStringArt);
+  document.getElementById('sa-step-back').addEventListener('click', () => { stopSaPlay(); saState.showCount = Math.max(0, saState.showCount - 10); updateSaText(); drawStringArtPreview(); });
+  document.getElementById('sa-step-fwd').addEventListener('click', () => { stopSaPlay(); saState.showCount = Math.min(Math.max(0, saState.seq.length - 1), saState.showCount + 10); updateSaText(); drawStringArtPreview(); });
+  document.getElementById('sa-step-all').addEventListener('click', () => { stopSaPlay(); saState.showCount = Math.max(0, saState.seq.length - 1); updateSaText(); drawStringArtPreview(); });
+  document.getElementById('sa-play').addEventListener('click', () => {
+    if (saState.playing) { stopSaPlay(); return; }
+    if (!saState.seq.length) runStringArt();
+    if (saState.showCount >= saState.seq.length - 1) saState.showCount = 0;
+    saState.playing = true; document.getElementById('sa-play').textContent = 'Pause';
+    saState.playTimer = setInterval(() => {
+      saState.showCount = Math.min(saState.seq.length - 1, saState.showCount + 6);
+      updateSaText(); drawStringArtPreview();
+      if (saState.showCount >= saState.seq.length - 1) stopSaPlay();
+    }, 60);
+  });
+  document.getElementById('sa-export-ring').addEventListener('click', exportStringArtRing);
+  document.getElementById('sa-export-txt').addEventListener('click', exportStringArtTxt);
+
+  // Halftone Sliders
+  createLRSlider({ mountId: 'mount-ht-cell', label: 'Dot / Line Spacing', min: 6, max: 24, step: 1, def: 11, value: htState.cell, format: v => `${v} px`, onChange: v => { htState.cell = v; renderHalftone(); } });
+  createLRSlider({ mountId: 'mount-ht-contrast', label: 'Contrast', min: 60, max: 260, step: 5, def: 135, value: htState.contrast, format: v => `${v}%`, onChange: v => { htState.contrast = v; renderHalftone(); } });
+  createLRSlider({ mountId: 'mount-ht-bias', label: 'Brightness Shift', min: -40, max: 40, step: 1, def: 0, value: htState.bias, format: v => `${v > 0 ? '+' : ''}${v}%`, onChange: v => { htState.bias = v; renderHalftone(); } });
+
+  document.getElementById('ht-file').addEventListener('change', e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const rd = new FileReader(); rd.onload = ev => { const im = new Image(); im.onload = () => { htState.img = im; renderHalftone(); }; im.src = ev.target.result; }; rd.readAsDataURL(f);
+  });
+  document.querySelectorAll('[data-ht-mode]').forEach(b => b.addEventListener('click', () => {
+    htState.mode = b.dataset.htMode;
+    document.querySelectorAll('[data-ht-mode]').forEach(x => x.classList.toggle('active', x === b));
+    renderHalftone();
+  }));
+  document.querySelectorAll('[data-ht-tone]').forEach(b => b.addEventListener('click', () => {
+    htState.tone = b.dataset.htTone;
+    document.querySelectorAll('[data-ht-tone]').forEach(x => x.classList.toggle('active', x === b));
+    renderHalftone();
+  }));
+  document.getElementById('ht-backlight-btn').addEventListener('click', e => {
+    htState.backlight = !htState.backlight;
+    e.currentTarget.classList.toggle('active', htState.backlight);
+    e.currentTarget.textContent = `Backlight: ${htState.backlight ? 'ON' : 'OFF'}`;
+    renderHalftone();
+  });
+  document.getElementById('ht-invert-btn').addEventListener('click', e => {
+    htState.invert = !htState.invert;
+    e.currentTarget.classList.toggle('active', htState.invert);
+    renderHalftone();
+  });
+  document.getElementById('ht-export-png').addEventListener('click', exportHalftoneSheet);
+
+  // Slice Art Sliders
+  createLRSlider({ mountId: 'mount-sl-layers', label: 'Cardboard Layers', min: 3, max: 8, step: 1, def: 5, value: slState.layers, onChange: v => { slState.layers = v; renderSliceArt(); } });
+  createLRSlider({ mountId: 'mount-sl-contrast', label: 'Contour Contrast', min: 60, max: 240, step: 5, def: 130, value: slState.contrast, format: v => `${v}%`, onChange: v => { slState.contrast = v; renderSliceArt(); } });
+  createLRSlider({ mountId: 'mount-sl-depth', label: 'Exploded Depth', min: 4, max: 26, step: 1, def: 12, value: slState.depth, format: v => `${v} px`, onChange: v => { slState.depth = v; renderSliceArt(); } });
+
+  document.getElementById('sl-file').addEventListener('change', e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const rd = new FileReader(); rd.onload = ev => { const im = new Image(); im.onload = () => { slState.img = im; renderSliceArt(); }; im.src = ev.target.result; }; rd.readAsDataURL(f);
+  });
+  document.querySelectorAll('[data-sl-view]').forEach(b => b.addEventListener('click', () => {
+    slState.view = b.dataset.slView;
+    document.querySelectorAll('[data-sl-view]').forEach(x => x.classList.toggle('active', x === b));
+    renderSliceArt();
+  }));
+  document.querySelectorAll('[data-sl-mat]').forEach(b => b.addEventListener('click', () => {
+    slState.mat = b.dataset.slMat;
+    document.querySelectorAll('[data-sl-mat]').forEach(x => x.classList.toggle('active', x === b));
+    renderSliceArt();
+  }));
+  document.getElementById('sl-export-all').addEventListener('click', () => {
+    slState.layerData.forEach((_, i) => exportSingleSliceSheet(i));
+  });
+}
+
+document.querySelectorAll('.studio-tab').forEach(b => b.addEventListener('click', () => switchStudio(b.dataset.studio)));
+
 </script>
 </body>
 </html>
