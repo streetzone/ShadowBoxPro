@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle shadow spread on table -->
+    <path
+        android:fillColor="#33F59E0B"
+        android:pathData="M24,72 L54,58 L84,72 L76,80 L32,80 Z" />
+    <!-- Lamp shade cube body -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M37,30 L71,30 L76,62 L32,62 Z" />
+    <!-- Inner glow cutout window -->
+    <path
+        android:fillColor="#0B0E14"
+        android:pathData="M45,38 L63,38 L66,54 L42,54 Z" />
+    <!-- Point LED bulb inside -->
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M54,41 A4,4 0 1,1 53.99,41 Z" />
+    <!-- Lamp stand stem -->
+    <path
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M54,62 L54,74" />
+    <!-- Lamp base -->
+    <path
+        android:strokeColor="#FDE68A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M42,76 L66,76" />
+</vector>
