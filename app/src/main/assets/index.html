@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ShadowBox Pro v1.2.2 — Precision Studio</title>
+  <title>ShadowBox Pro v1.2.3 — Precision Studio</title>
   <style>
     :root {
       --bg: #080a0f;
@@ -322,7 +322,7 @@
         </svg>
       </div>
       <div class="brand-title">ShadowBox Pro</div>
-      <span class="ver-pill" id="hdr-ver">v1.2.2</span>
+      <span class="ver-pill" id="hdr-ver">v1.2.3</span>
     </div>
 
     <div class="nav-pills">
@@ -621,7 +621,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div>
                 <div style="font-weight:800;font-size:15px;" data-i18n="upd_title">App Updates</div>
-                <div style="font-size:11px;color:var(--sub);">ShadowBox Pro · Version <strong style="color:var(--amber-hi);" id="set-ver">v1.2.2</strong></div>
+                <div style="font-size:11px;color:var(--sub);">ShadowBox Pro · Version <strong style="color:var(--amber-hi);" id="set-ver">v1.2.3</strong></div>
               </div>
               <button class="btn-primary" id="btn-check-update" data-i18n="chk_upd_btn">Check for Update</button>
             </div>
@@ -800,7 +800,7 @@ const I18N = {
   }
 };
 
-const APP_VERSION = 'v1.2.2';
+const APP_VERSION = 'v1.2.3';
 const PAPER_MM = {
   A4: { name:'A4', w:210, h:297 }, A3: { name:'A3', w:297, h:420 },
   Letter: { name:'Letter', w:215.9, h:279.4 }, Legal: { name:'Legal', w:215.9, h:355.6 }
@@ -1559,70 +1559,249 @@ function generateSheetCanvases(pxPerMm=5.5) {
   });
 }
 
-function drawWallCutout(ctx, arr, fl, px0, py0, wMm, hMm, u0,u1,v0,v1, mm) {
-  const c0=Math.floor(u0*WALL_RES), c1=Math.ceil(u1*WALL_RES), r0=Math.floor(v0*WALL_RES), r1=Math.ceil(v1*WALL_RES);
-  const cw=wMm/Math.max(1,c1-c0), ch=hMm/Math.max(1,r1-r0);
+function buildSmoothWasteField(arr, r0, r1, c0, c1, mirror) {
+  const h = Math.max(2, r1 - r0);
+  const w = Math.max(2, c1 - c0);
+  let cur = new Float32Array(w * h);
+  for (let r = 0; r < h; r++) {
+    const gr = Math.min(WALL_RES - 1, Math.max(0, r0 + r));
+    for (let c = 0; c < w; c++) {
+      const gc = Math.min(WALL_RES - 1, Math.max(0, c0 + c));
+      const sc = mirror ? (WALL_RES - 1 - gc) : gc;
+      cur[r * w + c] = arr[gr * WALL_RES + sc] === 0 ? 1.0 : 0.0;
+    }
+  }
+  // 2 passes of separable Gaussian-like [1,2,1]/4 blur (preserves smooth curves, kills staircase teeth)
+  const tmp = new Float32Array(w * h);
+  for (let pass = 0; pass < 2; pass++) {
+    for (let r = 0; r < h; r++) {
+      const row = r * w;
+      for (let c = 0; c < w; c++) {
+        const cm = c > 0 ? c - 1 : 0;
+        const cp = c < w - 1 ? c + 1 : w - 1;
+        tmp[row + c] = (cur[row + cm] + 2 * cur[row + c] + cur[row + cp]) * 0.25;
+      }
+    }
+    for (let r = 0; r < h; r++) {
+      const rm = (r > 0 ? r - 1 : 0) * w;
+      const rc = r * w;
+      const rp = (r < h - 1 ? r + 1 : h - 1) * w;
+      for (let c = 0; c < w; c++) {
+        cur[rc + c] = (tmp[rm + c] + 2 * tmp[rc + c] + tmp[rp + c]) * 0.25;
+      }
+    }
+  }
+  return { field: cur, w, h };
+}
 
-  // Diagonal hatch fill for CUT OUT & REMOVE waste zones
-  ctx.fillStyle = makeHatchPattern(ctx, '#cbd5e1', '#64748b', mm(2.6), mm(0.32));
-  for(let r=r0;r<r1;r++){
-    for(let c=c0;c<c1;c++){
-      const sc = state.mirror ? (WALL_RES-1-c) : c;
-      if(arr[r*WALL_RES+sc]===0){
-        ctx.fillRect(mm(px0+(c-c0)*cw), mm(py0+(r-r0)*ch), mm(cw)+0.4, mm(ch)+0.4);
+function extractSmoothContours(field, w, h, iso) {
+  const interp = (v1, v2) => {
+    const d = v2 - v1;
+    if (Math.abs(d) < 1e-6) return 0.5;
+    return Math.min(1, Math.max(0, (iso - v1) / d));
+  };
+  const segs = [];
+  for (let r = 0; r < h - 1; r++) {
+    for (let c = 0; c < w - 1; c++) {
+      const tl = field[r * w + c];
+      const tr = field[r * w + c + 1];
+      const br = field[(r + 1) * w + c + 1];
+      const bl = field[(r + 1) * w + c];
+      const idx = (tl >= iso ? 8 : 0) | (tr >= iso ? 4 : 0) | (br >= iso ? 2 : 0) | (bl >= iso ? 1 : 0);
+      if (idx === 0 || idx === 15) continue;
+
+      const T = [c + interp(tl, tr), r];
+      const R = [c + 1, r + interp(tr, br)];
+      const B = [c + interp(bl, br), r + 1];
+      const L = [c, r + interp(tl, bl)];
+
+      switch (idx) {
+        case 1:  segs.push([L, B]); break;
+        case 2:  segs.push([B, R]); break;
+        case 3:  segs.push([L, R]); break;
+        case 4:  segs.push([T, R]); break;
+        case 5:  segs.push([L, T]); segs.push([B, R]); break;
+        case 6:  segs.push([T, B]); break;
+        case 7:  segs.push([L, T]); break;
+        case 8:  segs.push([L, T]); break;
+        case 9:  segs.push([T, B]); break;
+        case 10: segs.push([T, R]); segs.push([L, B]); break;
+        case 11: segs.push([T, R]); break;
+        case 12: segs.push([L, R]); break;
+        case 13: segs.push([B, R]); break;
+        case 14: segs.push([L, B]); break;
       }
     }
   }
 
-  // Highlight floating islands in soft coral when OHP mode is active
-  if(state.highlightIslands && state.ohpMode){
-    ctx.fillStyle='#fca5a5';
-    for(let r=r0;r<r1;r++){
-      for(let c=c0;c<c1;c++){
-        const sc = state.mirror ? (WALL_RES-1-c) : c;
-        if(arr[r*WALL_RES+sc]!==0 && fl[r*WALL_RES+sc]===1){
-          ctx.fillRect(mm(px0+(c-c0)*cw), mm(py0+(r-r0)*ch), mm(cw)+0.35, mm(ch)+0.35);
+  // Chain connected segments into continuous polylines
+  const key = pt => `${Math.round(pt[0] * 100)},${Math.round(pt[1] * 100)}`;
+  const adj = new Map();
+  const pushAdj = (k, sIdx) => { if (!adj.has(k)) adj.set(k, []); adj.get(k).push(sIdx); };
+  segs.forEach((s, i) => { pushAdj(key(s[0]), i); pushAdj(key(s[1]), i); });
+
+  const used = new Uint8Array(segs.length);
+  const paths = [];
+  for (let i = 0; i < segs.length; i++) {
+    if (used[i]) continue;
+    used[i] = 1;
+    const pts = [segs[i][0], segs[i][1]];
+    // Extend forward
+    while (true) {
+      const k = key(pts[pts.length - 1]);
+      const list = adj.get(k) || [];
+      let found = false;
+      for (const si of list) {
+        if (used[si]) continue;
+        used[si] = 1;
+        const s = segs[si];
+        pts.push(key(s[0]) === k ? s[1] : s[0]);
+        found = true; break;
+      }
+      if (!found) break;
+    }
+    // Extend backward
+    while (true) {
+      const k = key(pts[0]);
+      const list = adj.get(k) || [];
+      let found = false;
+      for (const si of list) {
+        if (used[si]) continue;
+        used[si] = 1;
+        const s = segs[si];
+        pts.unshift(key(s[0]) === k ? s[1] : s[0]);
+        found = true; break;
+      }
+      if (!found) break;
+    }
+    if (pts.length >= 2) {
+      const closed = Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 0.05;
+      paths.push({ pts, closed });
+    }
+  }
+
+  // 2 passes of Chaikin corner-cutting for silky-smooth laser-cut vector curves
+  for (let pass = 0; pass < 2; pass++) {
+    for (const path of paths) {
+      const p = path.pts;
+      if (p.length < 3) continue;
+      const out = [];
+      if (!path.closed) out.push(p[0]);
+      const end = path.closed ? p.length - 1 : p.length - 1;
+      for (let i = 0; i < end; i++) {
+        const a = p[i], b = p[(i + 1) % p.length];
+        out.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25]);
+        out.push([a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+      }
+      if (!path.closed) out.push(p[p.length - 1]);
+      else if (out.length) out.push(out[0]);
+      path.pts = out;
+    }
+  }
+  return paths;
+}
+
+function drawWallCutout(ctx, arr, fl, px0, py0, wMm, hMm, u0,u1,v0,v1, mm) {
+  const c0=Math.floor(u0*WALL_RES), c1=Math.ceil(u1*WALL_RES), r0=Math.floor(v0*WALL_RES), r1=Math.ceil(v1*WALL_RES);
+  const { field, w, h } = buildSmoothWasteField(arr, r0, r1, c0, c1, state.mirror);
+  const pw = Math.max(8, Math.round(mm(wMm)));
+  const ph = Math.max(8, Math.round(mm(hMm)));
+
+  // 1. Render smooth anti-aliased hatched waste fill (no jagged grid steps)
+  const maskCv = document.createElement('canvas');
+  maskCv.width = pw; maskCv.height = ph;
+  const mc = maskCv.getContext('2d');
+  const imgData = mc.createImageData(pw, ph);
+  const d = imgData.data;
+  const sxScale = (w - 1) / Math.max(1, pw - 1);
+  const syScale = (h - 1) / Math.max(1, ph - 1);
+  for (let y = 0; y < ph; y++) {
+    const fy = y * syScale, y0 = Math.floor(fy), y1 = Math.min(h - 1, y0 + 1), ty = fy - y0;
+    const row0 = y0 * w, row1 = y1 * w;
+    for (let x = 0; x < pw; x++) {
+      const fx = x * sxScale, x0 = Math.floor(fx), x1 = Math.min(w - 1, x0 + 1), tx = fx - x0;
+      const v = (field[row0 + x0] * (1 - tx) + field[row0 + x1] * tx) * (1 - ty)
+              + (field[row1 + x0] * (1 - tx) + field[row1 + x1] * tx) * ty;
+      const a = v <= 0.45 ? 0 : (v >= 0.55 ? 255 : Math.round(((v - 0.45) / 0.10) * 255));
+      const o = (y * pw + x) * 4;
+      d[o] = 255; d[o + 1] = 255; d[o + 2] = 255; d[o + 3] = a;
+    }
+  }
+  mc.putImageData(imgData, 0, 0);
+  mc.globalCompositeOperation = 'source-in';
+  mc.fillStyle = makeHatchPattern(mc, '#cbd5e1', '#64748b', mm(2.6), mm(0.32));
+  mc.fillRect(0, 0, pw, ph);
+  mc.globalCompositeOperation = 'source-over';
+  ctx.drawImage(maskCv, mm(px0), mm(py0), pw, ph);
+
+  // 2. Highlight floating islands in soft coral when OHP mode is active
+  if (state.highlightIslands && state.ohpMode) {
+    const cw = wMm / Math.max(1, w), ch = hMm / Math.max(1, h);
+    ctx.fillStyle = '#fca5a5';
+    for (let r = 0; r < h; r++) {
+      const gr = Math.min(WALL_RES - 1, r0 + r);
+      for (let c = 0; c < w; c++) {
+        const gc = Math.min(WALL_RES - 1, c0 + c);
+        const sc = state.mirror ? (WALL_RES - 1 - gc) : gc;
+        if (arr[gr * WALL_RES + sc] !== 0 && fl[gr * WALL_RES + sc] === 1) {
+          ctx.fillRect(mm(px0 + c * cw), mm(py0 + r * ch), mm(cw) + 0.3, mm(ch) + 0.3);
         }
       }
     }
   }
 
-  // Crisp dark red-slate cut contour outline between KEEP (white) and CUT OUT (hatched)
-  ctx.strokeStyle='#1e293b'; ctx.lineWidth=mm(0.36); ctx.beginPath();
-  for(let r=r0+1;r<r1;r++){
-    for(let c=c0+1;c<c1;c++){
-      const sc=state.mirror?(WALL_RES-1-c):c, scp=state.mirror?(WALL_RES-1-(c-1)):(c-1), v=arr[r*WALL_RES+sc];
-      if(v!==arr[r*WALL_RES+scp]){ ctx.moveTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch)); ctx.lineTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0+1)*ch)); }
-      if(v!==arr[(r-1)*WALL_RES+sc]){ ctx.moveTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch)); ctx.lineTo(mm(px0+(c-c0+1)*cw),mm(py0+(r-r0)*ch)); }
+  // 3. Stroke continuous, silky-smooth vector contour (Marching Squares + Chaikin)
+  const paths = extractSmoothContours(field, w, h, 0.5);
+  const ux = pw / Math.max(1, w - 1);
+  const uy = ph / Math.max(1, h - 1);
+  const ox = mm(px0), oy = mm(py0);
+  ctx.save();
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = mm(0.46);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (const path of paths) {
+    const p = path.pts;
+    if (p.length < 2) continue;
+    ctx.moveTo(ox + p[0][0] * ux, oy + p[0][1] * uy);
+    for (let i = 1; i < p.length; i++) {
+      ctx.lineTo(ox + p[i][0] * ux, oy + p[i][1] * uy);
     }
+    if (path.closed) ctx.closePath();
   }
   ctx.stroke();
+  ctx.restore();
 
-  // Smart "CUT OUT" pill stamp inside largest open waste area of each panel
-  let bestSum=0, bestX=0, bestY=0;
-  for(let r=r0; r<r1-8; r+=8){
-    for(let c=c0; c<c1-12; c+=12){
-      let ok=true;
-      for(let dr=0;dr<8&&ok;dr++) for(let dc=0;dc<12&&ok;dc++){
-        const sc=state.mirror?(WALL_RES-1-(c+dc)):(c+dc);
-        if(arr[(r+dr)*WALL_RES+sc]!==0) ok=false;
+  // 4. Smart "CUT OUT" pill stamp strictly clamped inside the panel borders
+  const cw = wMm / Math.max(1, w), ch = hMm / Math.max(1, h);
+  let bestScore = -1, bestX = 0, bestY = 0;
+  for (let r = 8; r < h - 12; r += 8) {
+    for (let c = 14; c < w - 18; c += 10) {
+      const cxMm = px0 + c * cw;
+      if (cxMm < px0 + 11.5 || cxMm > px0 + wMm - 11.5) continue;
+      let ok = true;
+      for (let dr = -4; dr <= 4 && ok; dr += 2) {
+        for (let dc = -6; dc <= 6 && ok; dc += 3) {
+          if (field[(r + dr) * w + (c + dc)] < 0.85) ok = false;
+        }
       }
-      if(ok){
-        const cy=(r+4), cx=(c+6);
-        // Prefer upper/middle waste area away from edges
-        const score = 100 - Math.abs(cy - (r0+r1)*0.28);
-        if(score > bestSum){ bestSum=score; bestX=px0+(cx-c0)*cw; bestY=py0+(cy-r0)*ch; }
+      if (ok) {
+        const horizCenter = 1 - Math.abs((cxMm - (px0 + wMm / 2)) / (wMm / 2));
+        const upperPref = 1 - Math.abs(r / h - 0.30);
+        const score = horizCenter * 2 + upperPref;
+        if (score > bestScore) { bestScore = score; bestX = cxMm; bestY = py0 + r * ch; }
       }
     }
   }
-  if(bestSum > 0 && wMm > 24){
+  if (bestScore > 0 && wMm > 26) {
     ctx.save();
-    ctx.fillStyle='rgba(255,255,255,0.88)';
-    ctx.strokeStyle='#475569'; ctx.lineWidth=mm(0.28);
-    ctx.fillRect(mm(bestX-9.5), mm(bestY-3.1), mm(19), mm(6.2));
-    ctx.strokeRect(mm(bestX-9.5), mm(bestY-3.1), mm(19), mm(6.2));
-    ctx.fillStyle='#dc2626'; ctx.font=`800 ${mm(2.2)}px sans-serif`; ctx.textAlign='center';
-    ctx.fillText('✂ CUT OUT', mm(bestX), mm(bestY+0.8));
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = mm(0.3);
+    ctx.fillRect(mm(bestX - 9.2), mm(bestY - 3.0), mm(18.4), mm(6.0));
+    ctx.strokeRect(mm(bestX - 9.2), mm(bestY - 3.0), mm(18.4), mm(6.0));
+    ctx.fillStyle = '#dc2626'; ctx.font = `800 ${mm(2.2)}px sans-serif`; ctx.textAlign = 'center';
+    ctx.fillText('✂ CUT OUT', mm(bestX), mm(bestY + 0.8));
     ctx.restore();
   }
 }
