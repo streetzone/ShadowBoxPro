@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ShadowBox Pro v1.2.1 — Precision Studio</title>
+  <title>ShadowBox Pro v1.2.2 — Precision Studio</title>
   <style>
     :root {
       --bg: #080a0f;
@@ -322,7 +322,7 @@
         </svg>
       </div>
       <div class="brand-title">ShadowBox Pro</div>
-      <span class="ver-pill" id="hdr-ver">v1.2.1</span>
+      <span class="ver-pill" id="hdr-ver">v1.2.2</span>
     </div>
 
     <div class="nav-pills">
@@ -621,7 +621,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div>
                 <div style="font-weight:800;font-size:15px;" data-i18n="upd_title">App Updates</div>
-                <div style="font-size:11px;color:var(--sub);">ShadowBox Pro · Version <strong style="color:var(--amber-hi);" id="set-ver">v1.2.1</strong></div>
+                <div style="font-size:11px;color:var(--sub);">ShadowBox Pro · Version <strong style="color:var(--amber-hi);" id="set-ver">v1.2.2</strong></div>
               </div>
               <button class="btn-primary" id="btn-check-update" data-i18n="chk_upd_btn">Check for Update</button>
             </div>
@@ -800,7 +800,7 @@ const I18N = {
   }
 };
 
-const APP_VERSION = 'v1.2.1';
+const APP_VERSION = 'v1.2.2';
 const PAPER_MM = {
   A4: { name:'A4', w:210, h:297 }, A3: { name:'A3', w:297, h:420 },
   Letter: { name:'Letter', w:215.9, h:279.4 }, Legal: { name:'Legal', w:215.9, h:355.6 }
@@ -1151,65 +1151,410 @@ function buildSheetSpecs() {
   return out;
 }
 
-function generateSheetCanvases(pxPerMm=4.2) {
+function makeHatchPattern(ctx, bg, stripe, stepPx, linePx) {
+  const p = document.createElement('canvas');
+  const s = Math.max(8, Math.round(stepPx));
+  p.width = s; p.height = s;
+  const pc = p.getContext('2d');
+  if (bg) { pc.fillStyle = bg; pc.fillRect(0, 0, s, s); }
+  pc.strokeStyle = stripe;
+  pc.lineWidth = Math.max(1, linePx);
+  pc.beginPath();
+  pc.moveTo(-s, s); pc.lineTo(s, -s);
+  pc.moveTo(0, s); pc.lineTo(s, 0);
+  pc.moveTo(0, 2 * s); pc.lineTo(2 * s, 0);
+  pc.stroke();
+  return ctx.createPattern(p, 'repeat');
+}
+
+function drawScissorMark(ctx, x, y, size, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(1, size * 0.14);
+  const r = size * 0.22;
+  ctx.beginPath(); ctx.arc(-r * 1.15, r * 0.9, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(r * 1.15, r * 0.9, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.7, r * 0.2); ctx.lineTo(size * 0.45, -size * 0.55);
+  ctx.moveTo(r * 0.7, r * 0.2); ctx.lineTo(-size * 0.45, -size * 0.55);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawMiniAssemblyDiagram(ctx, x, y, w, h, mm, shape, bn) {
+  ctx.save();
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = mm(0.3);
+  ctx.fillRect(mm(x), mm(y), mm(w), mm(h));
+  ctx.strokeRect(mm(x), mm(y), mm(w), mm(h));
+
+  // Header
+  ctx.fillStyle = '#0f172a';
+  ctx.font = `800 ${mm(2.2)}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText(bn ? 'জোড়া লাগানোর ডায়াগ্রাম' : 'ASSEMBLY DIAGRAM', mm(x + w / 2), mm(y + 3.8));
+
+  // Mini folded box (isometric-style)
+  const cx = x + w * 0.33, cy = y + h * 0.58;
+  const bw = w * 0.22, bh = h * 0.38;
+  ctx.lineWidth = mm(0.35);
+  // Base plate below
+  ctx.fillStyle = '#ecfdf5';
+  ctx.strokeStyle = '#16a34a';
+  ctx.beginPath();
+  ctx.moveTo(mm(cx - bw * 1.15), mm(cy + bh * 0.52));
+  ctx.lineTo(mm(cx), mm(cy + bh * 0.78));
+  ctx.lineTo(mm(cx + bw * 1.15), mm(cy + bh * 0.52));
+  ctx.lineTo(mm(cx), mm(cy + bh * 0.26));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Left wall
+  ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#0284c7';
+  ctx.beginPath();
+  ctx.moveTo(mm(cx - bw), mm(cy - bh * 0.22));
+  ctx.lineTo(mm(cx), mm(cy + bh * 0.04));
+  ctx.lineTo(mm(cx), mm(cy + bh * 0.62));
+  ctx.lineTo(mm(cx - bw), mm(cy + bh * 0.36));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Right wall
+  ctx.fillStyle = '#f1f5f9'; ctx.strokeStyle = '#0284c7';
+  ctx.beginPath();
+  ctx.moveTo(mm(cx), mm(cy + bh * 0.04));
+  ctx.lineTo(mm(cx + bw), mm(cy - bh * 0.22));
+  ctx.lineTo(mm(cx + bw), mm(cy + bh * 0.36));
+  ctx.lineTo(mm(cx), mm(cy + bh * 0.62));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // LED dot inside
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath(); ctx.arc(mm(cx), mm(cy + bh * 0.02), mm(1.2), 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#d97706'; ctx.lineWidth = mm(0.25);
+  ctx.beginPath(); ctx.moveTo(mm(cx), mm(cy + bh * 0.02)); ctx.lineTo(mm(cx), mm(cy + bh * 0.5)); ctx.stroke();
+
+  // Green glue tab callout
+  ctx.fillStyle = '#16a34a';
+  ctx.font = `800 ${mm(1.9)}px sans-serif`;
+  ctx.textAlign = 'left';
+  ctx.fillText('1. Tab → Edge A', mm(x + w * 0.57), mm(y + h * 0.36));
+  ctx.fillStyle = '#0284c7';
+  ctx.fillText('2. Fold 90°', mm(x + w * 0.57), mm(y + h * 0.53));
+  ctx.fillStyle = '#dc2626';
+  ctx.fillText('3. Glue Base', mm(x + w * 0.57), mm(y + h * 0.70));
+  ctx.fillStyle = '#b45309';
+  ctx.fillText('4. Center LED', mm(x + w * 0.57), mm(y + h * 0.87));
+
+  ctx.restore();
+}
+
+function generateSheetCanvases(pxPerMm=5.5) {
   const specs=buildSheetSpecs(), H=state.boxH, hL=Math.round((state.lightHeightPct/100)*H), mm=v=>v*pxPerMm, bn=state.lang==='bn';
   return specs.map((sp,idx)=>{
     const c=document.createElement('canvas'); c.width=Math.round(sp.pageW*pxPerMm); c.height=Math.round(sp.pageH*pxPerMm);
-    const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
-    ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(4.2)}px sans-serif`;
-    ctx.fillText(`${(state.projectName||'Shadow Lamp').toUpperCase()} — ${idx+1}/${specs.length}`, mm(9), mm(9.5));
-    ctx.fillStyle='#334155'; ctx.font=`700 ${mm(2.6)}px sans-serif`;
-    ctx.fillText(`${sp.label} | ${state.paper} | ${state.cornerPillars?'With Pillars':'Sculpted Clean (No Pillars)'}`, mm(9), mm(14));
-    const rx=sp.pageW-61, ry=8.5; ctx.strokeStyle='#0f172a'; ctx.lineWidth=mm(0.45);
-    ctx.beginPath(); ctx.moveTo(mm(rx),mm(ry)); ctx.lineTo(mm(rx+50),mm(ry)); for(let t=0;t<=50;t+=10){ ctx.moveTo(mm(rx+t),mm(ry-2.2)); ctx.lineTo(mm(rx+t),mm(ry+1.4)); } ctx.stroke();
-    ctx.font=`700 ${mm(2.3)}px sans-serif`; ctx.fillText('50 mm Scale Check', mm(rx), mm(ry+4.5));
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,c.width,c.height);
 
-    const guideH=state.showSheetGuide?34:8, drawTop=19, drawH=sp.pageH-drawTop-guideH-4, drawW=sp.pageW-22;
-    if(sp.basePlate){
-      const bw=state.boxW, bd=state.boxShape==='rect'?state.boxD:state.boxW, fs=Math.min(1,drawW/(bw+20),drawH/(bd+20));
-      const ew=bw*fs, ed=bd*fs, cx=sp.pageW/2, cy=drawTop+drawH/2;
-      ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.5);
-      if(state.boxShape==='hex'){ const R=ew*0.56; ctx.beginPath(); for(let i=0;i<6;i++){ const a=i*Math.PI/3-Math.PI/6; const x=cx+R*Math.cos(a),y=cy+R*Math.sin(a); i===0?ctx.moveTo(mm(x),mm(y)):ctx.lineTo(mm(x),mm(y)); } ctx.closePath(); ctx.stroke(); }
-      else ctx.strokeRect(mm(cx-ew/2),mm(cy-ed/2),mm(ew),mm(ed));
-      ctx.strokeStyle='#d97706'; ctx.lineWidth=mm(0.55); ctx.beginPath(); ctx.arc(mm(cx),mm(cy),mm(4.5),0,Math.PI*2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(mm(cx-12),mm(cy)); ctx.lineTo(mm(cx+12),mm(cy)); ctx.moveTo(mm(cx),mm(cy-12)); ctx.lineTo(mm(cx),mm(cy+12)); ctx.stroke();
-      ctx.textAlign='center'; ctx.fillStyle='#92400e'; ctx.font=`800 ${mm(3.3)}px sans-serif`;
-      ctx.fillText(bn?`ঠিক এখানে LED বসান (উচ্চতা: ${hL} mm)`:`MOUNT LED HERE (HEIGHT: ${hL} mm)`, mm(cx), mm(cy+14)); ctx.textAlign='left';
-    } else if(!sp.tile){
-      const tabMm=9, sumW=sp.walls.reduce((a,w)=>a+w.widthMm,0), fs=Math.min(1,drawW/(sumW+tabMm),drawH/H);
-      const effH=H*fs, effTab=tabMm*fs; let curX=(sp.pageW-(sumW*fs+effTab))/2; const startY=drawTop+(drawH-effH)/2, firstX=curX;
-      sp.walls.forEach(ws=>{
-        const ew=ws.widthMm*fs; drawWallCutout(ctx,wallData[ws.id],wallFloating[ws.id],curX,startY,ew,effH,0,1,0,1,mm);
-        const ly=startY+effH*(1-hL/H); ctx.save(); ctx.strokeStyle='#d97706'; ctx.setLineDash([mm(1.6),mm(1.2)]); ctx.lineWidth=mm(0.4); ctx.beginPath(); ctx.moveTo(mm(curX+1),mm(ly)); ctx.lineTo(mm(curX+ew-1),mm(ly)); ctx.stroke(); ctx.restore();
-        ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.6)}px sans-serif`; ctx.textAlign='center'; ctx.fillText(ws.name,mm(curX+ew/2),mm(startY+effH+4.4)); curX+=ew;
-        ctx.save(); ctx.strokeStyle='#0284c7'; ctx.setLineDash([mm(2.2),mm(1.4)]); ctx.lineWidth=mm(0.45); ctx.beginPath(); ctx.moveTo(mm(curX),mm(startY)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.stroke(); ctx.restore();
+    // Subtle outer print safe border
+    ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=mm(0.25);
+    ctx.strokeRect(mm(5), mm(5), mm(sp.pageW-10), mm(sp.pageH-10));
+
+    // ---- HEADER BAR ----
+    ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(4.6)}px sans-serif`;
+    ctx.fillText(`${(state.projectName||'MY SHADOW LAMP').toUpperCase()}  —  ${idx+1}/${specs.length}`, mm(9), mm(11));
+    ctx.fillStyle='#475569'; ctx.font=`700 ${mm(2.75)}px sans-serif`;
+    const modeLbl = state.cornerPillars ? (bn?'পিলারসহ':'With Pillars') : (state.ohpMode ? (bn?'OHP প্লাস্টিক মোড':'Clear OHP Mode') : (bn?'পিলার ছাড়া ক্লিন শ্যাডো':'Clean Open-Top (No Pillars)'));
+    ctx.fillText(`${sp.label}  •  ${state.paper} (Print at 100% Scale)  •  ${modeLbl}`, mm(9), mm(15.6));
+
+    // 50 mm Calibration Bar (top-right)
+    const rx=sp.pageW-62, ry=9.2;
+    ctx.strokeStyle='#0f172a'; ctx.lineWidth=mm(0.5);
+    ctx.beginPath(); ctx.moveTo(mm(rx),mm(ry)); ctx.lineTo(mm(rx+50),mm(ry));
+    for(let t=0;t<=50;t+=10){ ctx.moveTo(mm(rx+t),mm(ry-2.4)); ctx.lineTo(mm(rx+t),mm(ry+1.6)); }
+    ctx.stroke();
+    ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.3)}px sans-serif`;
+    ctx.fillText('0', mm(rx-0.8), mm(ry-3.0));
+    ctx.fillText('50 mm', mm(rx+43.5), mm(ry-3.0));
+    ctx.fillStyle='#dc2626'; ctx.font=`700 ${mm(2.25)}px sans-serif`;
+    ctx.fillText(bn?'স্কেল চেক (ঠিক 5 cm হতে হবে)':'Check with ruler: MUST equal 5 cm', mm(rx-4), mm(ry+5.2));
+
+    // ---- VISUAL LEGEND STRIP (Top) ----
+    const legY=18.5, legH=8.5, legX=9, legW=sp.pageW-18;
+    ctx.fillStyle='#f8fafc'; ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=mm(0.3);
+    ctx.fillRect(mm(legX), mm(legY), mm(legW), mm(legH));
+    ctx.strokeRect(mm(legX), mm(legY), mm(legW), mm(legH));
+
+    const items = [
+      { kind:'cut', label: bn?'লাল = কাটুন (OUTER CUT)':'CUT (Outer Edge)' },
+      { kind:'fold', label: bn?'নীল = ৯০° ভাঁজ (FOLD)':'FOLD 90° (Crease)' },
+      { kind:'glue', label: bn?'সবুজ = আঠা লাগান (GLUE)':'GLUE TAB (Paste)' },
+      { kind:'waste', label: bn?'ডোরা = কেটে বাদ দিন':'CUT OUT & REMOVE' },
+      { kind:'led', label: bn?'হলুদ = LED উচ্চতা':'LED Height Line' }
+    ];
+    const stepW = legW / items.length;
+    items.forEach((it, i)=>{
+      const ix = legX + i*stepW + 3, iy = legY + legH/2;
+      if(it.kind==='cut'){
+        ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.65); ctx.beginPath(); ctx.moveTo(mm(ix),mm(iy)); ctx.lineTo(mm(ix+7),mm(iy)); ctx.stroke();
+      } else if(it.kind==='fold'){
+        ctx.save(); ctx.strokeStyle='#0284c7'; ctx.setLineDash([mm(1.8),mm(1.1)]); ctx.lineWidth=mm(0.6); ctx.beginPath(); ctx.moveTo(mm(ix),mm(iy)); ctx.lineTo(mm(ix+7),mm(iy)); ctx.stroke(); ctx.restore();
+      } else if(it.kind==='glue'){
+        ctx.fillStyle = makeHatchPattern(ctx, '#dcfce7', '#16a34a', mm(2.0), mm(0.35));
+        ctx.strokeStyle='#15803d'; ctx.lineWidth=mm(0.35);
+        ctx.fillRect(mm(ix),mm(iy-2.1),mm(7),mm(4.2)); ctx.strokeRect(mm(ix),mm(iy-2.1),mm(7),mm(4.2));
+      } else if(it.kind==='waste'){
+        ctx.fillStyle = makeHatchPattern(ctx, '#e2e8f0', '#64748b', mm(2.2), mm(0.3));
+        ctx.strokeStyle='#334155'; ctx.lineWidth=mm(0.35);
+        ctx.fillRect(mm(ix),mm(iy-2.1),mm(7),mm(4.2)); ctx.strokeRect(mm(ix),mm(iy-2.1),mm(7),mm(4.2));
+      } else {
+        ctx.save(); ctx.strokeStyle='#d97706'; ctx.setLineDash([mm(1.5),mm(1.0)]); ctx.lineWidth=mm(0.6); ctx.beginPath(); ctx.moveTo(mm(ix),mm(iy)); ctx.lineTo(mm(ix+7),mm(iy)); ctx.stroke(); ctx.restore();
+      }
+      ctx.fillStyle='#0f172a'; ctx.font=`700 ${mm(2.25)}px sans-serif`; ctx.textAlign='left';
+      ctx.fillText(it.label, mm(ix+9), mm(iy+0.8));
+    });
+
+    const guideH = state.showSheetGuide ? 38 : 6;
+    const drawTop = 30.5;
+    const drawH = sp.pageH - drawTop - guideH - 6;
+    const drawW = sp.pageW - 24;
+
+    if (sp.basePlate) {
+      // ---- ENHANCED BASE PLATE SHEET ----
+      const bw = state.boxW, bd = state.boxShape==='rect' ? state.boxD : state.boxW;
+      const fs = Math.min(1.55, drawW/(bw+42), drawH/(bd+42));
+      const ew = bw*fs, ed = bd*fs, cx = sp.pageW/2, cy = drawTop + drawH/2;
+      const glueW = Math.min(8, ew*0.1);
+
+      // Outer shape
+      ctx.fillStyle='#ffffff';
+      ctx.strokeStyle='#dc2626';
+      ctx.lineWidth=mm(0.65);
+
+      if (state.boxShape === 'hex') {
+        const R = ew*0.58;
+        const pts = [];
+        for(let i=0;i<6;i++){
+          const a = i*Math.PI/3 - Math.PI/6;
+          pts.push([cx + R*Math.cos(a), cy + R*Math.sin(a)]);
+        }
+        ctx.beginPath(); pts.forEach(([px,py],i)=> i===0?ctx.moveTo(mm(px),mm(py)):ctx.lineTo(mm(px),mm(py))); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Inner green glue border guide
+        const Rin = Math.max(8, R - glueW);
+        ctx.save(); ctx.strokeStyle='#16a34a'; ctx.setLineDash([mm(2),mm(1.3)]); ctx.lineWidth=mm(0.45);
+        ctx.beginPath();
+        for(let i=0;i<6;i++){ const a=i*Math.PI/3-Math.PI/6; const px=cx+Rin*Math.cos(a), py=cy+Rin*Math.sin(a); i===0?ctx.moveTo(mm(px),mm(py)):ctx.lineTo(mm(px),mm(py)); }
+        ctx.closePath(); ctx.stroke(); ctx.restore();
+
+        // Edge labels
+        const ws = getWallSpecs();
+        for(let i=0;i<6;i++){
+          const p0=pts[i], p1=pts[(i+1)%6];
+          const mx=(p0[0]+p1[0])/2, my=(p0[1]+p1[1])/2;
+          const dx=mx-cx, dy=my-cy, dl=Math.hypot(dx,dy)||1;
+          const lx=mx+dx/dl*9, ly=my+dy/dl*9;
+          ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.8)}px sans-serif`; ctx.textAlign='center';
+          ctx.fillText(ws[i]?ws[i].name:`S${i+1}`, mm(lx), mm(ly+1));
+        }
+      } else {
+        const x0=cx-ew/2, y0=cy-ed/2;
+        // Subtle green inner glue margin frame
+        ctx.fillStyle = makeHatchPattern(ctx, '#f0fdf4', '#86efac', mm(2.6), mm(0.3));
+        ctx.fillRect(mm(x0), mm(y0), mm(ew), mm(ed));
+        ctx.fillStyle='#ffffff';
+        ctx.fillRect(mm(x0+glueW), mm(y0+glueW), mm(Math.max(4,ew-glueW*2)), mm(Math.max(4,ed-glueW*2)));
+        // Dashed inner glue guide
+        ctx.save(); ctx.strokeStyle='#16a34a'; ctx.setLineDash([mm(2),mm(1.3)]); ctx.lineWidth=mm(0.45);
+        ctx.strokeRect(mm(x0+glueW), mm(y0+glueW), mm(Math.max(4,ew-glueW*2)), mm(Math.max(4,ed-glueW*2)));
+        ctx.restore();
+        // Outer red cut box
+        ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.65);
+        ctx.strokeRect(mm(x0), mm(y0), mm(ew), mm(ed));
+
+        // 4 crystal-clear wall alignment labels matching Sheet 1/2
+        ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(3.0)}px sans-serif`; ctx.textAlign='center';
+        ctx.fillText(`FRONT (+Z) — ${Math.round(bw)} mm`, mm(cx), mm(y0+ed+7.5));
+        ctx.fillText(`BACK (-Z) — ${Math.round(bw)} mm`, mm(cx), mm(y0-4.5));
+        ctx.save(); ctx.translate(mm(x0-6.5), mm(cy)); ctx.rotate(-Math.PI/2);
+        ctx.fillText(`LEFT (-X) — ${Math.round(bd)} mm`, 0, 0); ctx.restore();
+        ctx.save(); ctx.translate(mm(x0+ew+6.5), mm(cy)); ctx.rotate(Math.PI/2);
+        ctx.fillText(`RIGHT (+X) — ${Math.round(bd)} mm`, 0, 0); ctx.restore();
+
+        // Glue margin note
+        ctx.fillStyle='#15803d'; ctx.font=`700 ${mm(2.2)}px sans-serif`;
+        ctx.fillText(bn?'সবুজ দাগের ওপর দেয়ালের নিচের অংশ আঠা দিয়ে বসান':'GLUE WALL BOTTOMS ON GREEN BORDER', mm(cx), mm(y0+ed-2.5));
+      }
+
+      // LED Center Crosshair + wire hole badge
+      ctx.strokeStyle='#d97706'; ctx.lineWidth=mm(0.6);
+      ctx.beginPath(); ctx.arc(mm(cx),mm(cy),mm(5.5),0,Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(mm(cx),mm(cy),mm(1.5),0,Math.PI*2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(mm(cx-15),mm(cy)); ctx.lineTo(mm(cx+15),mm(cy));
+      ctx.moveTo(mm(cx),mm(cy-15)); ctx.lineTo(mm(cx),mm(cy+15));
+      ctx.stroke();
+
+      ctx.textAlign='center';
+      ctx.fillStyle='#92400e'; ctx.font=`800 ${mm(3.4)}px sans-serif`;
+      ctx.fillText(bn?`ঠিক এখানে LED বসান`:'MOUNT 1 LED HERE', mm(cx), mm(cy+14));
+      ctx.fillStyle='#0f172a'; ctx.font=`700 ${mm(2.7)}px sans-serif`;
+      ctx.fillText(bn?`বেস থেকে উচ্চতা: ${hL} mm (${(hL/10).toFixed(1)} cm)`:`Height above base: ${hL} mm (${(hL/10).toFixed(1)} cm)`, mm(cx), mm(cy+19.2));
+      ctx.fillStyle='#64748b'; ctx.font=`600 ${mm(2.3)}px sans-serif`;
+      ctx.fillText(bn?'তার বের করার জন্য ছোট ছিদ্র করুন':'Make a small pinhole here for LED wire', mm(cx), mm(cy+24));
+      ctx.textAlign='left';
+
+    } else if (!sp.tile) {
+      // ---- ENHANCED WALLS NET SHEET ----
+      const tabMm = 11;
+      const sumW = sp.walls.reduce((a,w)=>a+w.widthMm,0);
+      const fs = Math.min(1.15, (drawW-14)/(sumW+tabMm), (drawH-18)/H);
+      const effH = H*fs, effTab = tabMm*fs;
+      const totalW = sumW*fs + effTab;
+      let curX = (sp.pageW - totalW)/2 + 1;
+      const startY = drawTop + (drawH - effH)/2 - 1;
+      const firstX = curX;
+
+      // Top "EDGE A" anchor badge on far-left edge
+      ctx.fillStyle='#15803d';
+      ctx.fillRect(mm(firstX-11), mm(startY+effH/2-5), mm(9.5), mm(10));
+      ctx.fillStyle='#ffffff'; ctx.font=`800 ${mm(2.3)}px sans-serif`; ctx.textAlign='center';
+      ctx.fillText('EDGE', mm(firstX-6.25), mm(startY+effH/2-0.8));
+      ctx.fillText('A', mm(firstX-6.25), mm(startY+effH/2+2.8));
+
+      // Draw each wall
+      sp.walls.forEach((ws, wi)=>{
+        const ew = ws.widthMm*fs;
+        drawWallCutout(ctx, wallData[ws.id], wallFloating[ws.id], curX, startY, ew, effH, 0,1,0,1, mm);
+
+        // Amber LED height reference line
+        const ly = startY + effH*(1 - hL/H);
+        ctx.save(); ctx.strokeStyle='#d97706'; ctx.setLineDash([mm(1.8),mm(1.2)]); ctx.lineWidth=mm(0.45);
+        ctx.beginPath(); ctx.moveTo(mm(curX+0.8),mm(ly)); ctx.lineTo(mm(curX+ew-0.8),mm(ly)); ctx.stroke(); ctx.restore();
+
+        // Dimension & Name label below each wall
+        ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.9)}px sans-serif`; ctx.textAlign='center';
+        ctx.fillText(ws.name, mm(curX+ew/2), mm(startY+effH+5.2));
+        ctx.fillStyle='#64748b'; ctx.font=`600 ${mm(2.15)}px sans-serif`;
+        ctx.fillText(`${Math.round(ws.widthMm)} mm`, mm(curX+ew/2), mm(startY+effH+8.8));
+
+        // Top subtle fold label above blue lines
+        if(wi === 0){
+          ctx.fillStyle='#b45309'; ctx.font=`700 ${mm(2.15)}px sans-serif`; ctx.textAlign='left';
+          ctx.fillText(`↑ LED: ${hL} mm`, mm(curX+1.5), mm(ly-1.8));
+        }
+
+        curX += ew;
+        // Blue dashed fold line between walls
+        if(wi < sp.walls.length - 1){
+          ctx.save(); ctx.strokeStyle='#0284c7'; ctx.setLineDash([mm(2.4),mm(1.4)]); ctx.lineWidth=mm(0.6);
+          ctx.beginPath(); ctx.moveTo(mm(curX),mm(startY)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.stroke(); ctx.restore();
+          ctx.fillStyle='#0284c7'; ctx.font=`800 ${mm(2.0)}px sans-serif`; ctx.textAlign='center';
+          ctx.fillText('FOLD 90°', mm(curX), mm(startY-2.2));
+        }
       });
-      const sl=Math.min(4.5,effH*0.12); ctx.fillStyle='#f1f5f9'; ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.4);
-      ctx.beginPath(); ctx.moveTo(mm(curX),mm(startY)); ctx.lineTo(mm(curX+effTab),mm(startY+sl)); ctx.lineTo(mm(curX+effTab),mm(startY+effH-sl)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.5); ctx.beginPath(); ctx.moveTo(mm(firstX),mm(startY+effH)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.stroke(); ctx.textAlign='left';
+
+      // Right-end GREEN HATCHED GLUE TAB
+      const sl = Math.min(5.0, effH*0.12);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(mm(curX), mm(startY));
+      ctx.lineTo(mm(curX+effTab), mm(startY+sl));
+      ctx.lineTo(mm(curX+effTab), mm(startY+effH-sl));
+      ctx.lineTo(mm(curX), mm(startY+effH));
+      ctx.closePath();
+      ctx.fillStyle = makeHatchPattern(ctx, '#dcfce7', '#16a34a', mm(2.6), mm(0.45));
+      ctx.fill();
+      ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.55); ctx.stroke();
+      ctx.restore();
+
+      // Rotated clear label inside GLUE TAB
+      ctx.save();
+      ctx.translate(mm(curX + effTab*0.56), mm(startY + effH/2));
+      ctx.rotate(-Math.PI/2);
+      ctx.fillStyle='#14532d'; ctx.font=`800 ${mm(2.55)}px sans-serif`; ctx.textAlign='center';
+      ctx.fillText(bn?'আঠা লাগান → EDGE A':'GLUE TAB → EDGE A', 0, 0);
+      ctx.restore();
+
+      // Blue fold line before glue tab
+      ctx.save(); ctx.strokeStyle='#0284c7'; ctx.setLineDash([mm(2.4),mm(1.4)]); ctx.lineWidth=mm(0.6);
+      ctx.beginPath(); ctx.moveTo(mm(curX),mm(startY)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.stroke(); ctx.restore();
+
+      // Solid RED outer cut lines (left edge + bottom edge)
+      ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.65);
+      ctx.beginPath();
+      ctx.moveTo(mm(firstX), mm(startY));
+      ctx.lineTo(mm(firstX), mm(startY+effH));
+      ctx.lineTo(mm(curX), mm(startY+effH));
+      ctx.stroke();
+
+      // Scissor mark on bottom-left cut line
+      drawScissorMark(ctx, mm(firstX+4), mm(startY+effH), mm(4.2), '#dc2626');
+      ctx.textAlign='left';
+
     } else {
-      const ws=sp.walls[0], {rows,cols,r,c:col}=sp.tile, tw=ws.widthMm/cols, th=H/rows, fs=Math.min(1,(drawW-10)/tw,(drawH-6)/th);
+      // ---- TILED WALL SHEET ----
+      const ws=sp.walls[0], {rows,cols,r,c:col}=sp.tile, tw=ws.widthMm/cols, th=H/rows, fs=Math.min(1.2,(drawW-14)/tw,(drawH-12)/th);
       const ew=tw*fs, eh=th*fs, sx=(sp.pageW-ew)/2, sy=drawTop+(drawH-eh)/2;
-      drawWallCutout(ctx,wallData[ws.id],wallFloating[ws.id],sx,sy,ew,eh,col/cols,(col+1)/cols,r/rows,(r+1)/rows,mm);
-      ctx.strokeStyle='#16a34a'; ctx.lineWidth=mm(0.55); [[sx,sy],[sx+ew,sy],[sx,sy+eh],[sx+ew,sy+eh]].forEach(([x,y])=>{ ctx.beginPath(); ctx.moveTo(mm(x-3.5),mm(y)); ctx.lineTo(mm(x+3.5),mm(y)); ctx.moveTo(mm(x),mm(y-3.5)); ctx.lineTo(mm(x),mm(y+3.5)); ctx.stroke(); });
+      drawWallCutout(ctx, wallData[ws.id], wallFloating[ws.id], sx, sy, ew, eh, col/cols,(col+1)/cols, r/rows,(r+1)/rows, mm);
+      ctx.strokeStyle='#16a34a'; ctx.lineWidth=mm(0.6);
+      [[sx,sy],[sx+ew,sy],[sx,sy+eh],[sx+ew,sy+eh]].forEach(([x,y])=>{
+        ctx.beginPath(); ctx.moveTo(mm(x-4),mm(y)); ctx.lineTo(mm(x+4),mm(y)); ctx.moveTo(mm(x),mm(y-4)); ctx.lineTo(mm(x),mm(y+4)); ctx.stroke();
+      });
+      ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.8)}px sans-serif`; ctx.textAlign='center';
+      ctx.fillText(`${ws.name} — Tile R${r+1}C${col+1} (Align GREEN crosshairs)`, mm(sp.pageW/2), mm(sy+eh+6.5));
+      ctx.textAlign='left';
     }
-    if(state.showSheetGuide){
-      const gx=9, gy=sp.pageH-guideH-2, gw=sp.pageW-18, gh=guideH-2;
-      ctx.fillStyle='#f8fafc'; ctx.strokeStyle='#64748b'; ctx.lineWidth=mm(0.35); ctx.fillRect(mm(gx),mm(gy),mm(gw),mm(gh)); ctx.strokeRect(mm(gx),mm(gy),mm(gw),mm(gh));
-      ctx.fillStyle='#fef3c7'; ctx.fillRect(mm(gx+1.5),mm(gy+1.5),mm(gw*0.42),mm(gh-3));
-      ctx.fillStyle='#92400e'; ctx.font=`800 ${mm(2.5)}px sans-serif`; ctx.fillText(bn?'সঠিক লাইট দূরত্ব ও মাপ':'EXACT LIGHT DISTANCE', mm(gx+3), mm(gy+5.6));
-      ctx.fillStyle='#0f172a'; ctx.font=`700 ${mm(2.3)}px sans-serif`;
-      ctx.fillText(bn?`• LED উচ্চতা: ${hL} mm (${(hL/10).toFixed(1)} cm)`:`• LED Height: ${hL} mm (${(hL/10).toFixed(1)} cm)`, mm(gx+3), mm(gy+10.2));
-      ctx.fillText(`• Shadow: ${state.shadowAreaCm}×${state.shadowAreaCm} cm | ${state.ohpMode?'Clear OHP Film':'200-300 GSM'}`, mm(gx+3), mm(gy+14.5));
-      ctx.fillText(`• ${state.brandName}`, mm(gx+3), mm(gy+22));
-      const rx0=gx+gw*0.44+2.5;
-      ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.45)}px sans-serif`; ctx.fillText(bn?'কাটিং ও তৈরির নিয়ম':'CUT & BUILD STEPS', mm(rx0), mm(gy+5.6));
-      ctx.fillStyle='#1e293b'; ctx.font=`600 ${mm(2.15)}px sans-serif`;
-      ctx.fillText(bn?'১. ১০০% স্কেলে প্রিন্ট করে 50mm মাপুন।':'1. Print 100% & check 50mm bar.', mm(rx0), mm(gy+10));
-      ctx.fillText(bn?'২. গাঢ় ধূসর (Gray) অংশগুলো কেটে ফেলুন।':'2. Cut out all GRAY shaded areas.', mm(rx0), mm(gy+14));
-      ctx.fillText(bn?'৩. নীল ড্যাশ লাইনে ভাঁজ করে বেস জুড়ুন।':'3. Fold BLUE lines & glue base ring.', mm(rx0), mm(gy+18));
-      ctx.fillText(bn?'৪. হলুদ উচ্চতায় ১টি ছোট LED বসান।':'4. Center 1 bare LED at AMBER line.', mm(rx0), mm(gy+22));
+
+    // ---- ENHANCED PROFESSIONAL FOOTER GUIDE ----
+    if (state.showSheetGuide) {
+      const gx=9, gy=sp.pageH-guideH-3, gw=sp.pageW-18, gh=guideH-1;
+      ctx.fillStyle='#f8fafc'; ctx.strokeStyle='#475569'; ctx.lineWidth=mm(0.4);
+      ctx.fillRect(mm(gx), mm(gy), mm(gw), mm(gh));
+      ctx.strokeRect(mm(gx), mm(gy), mm(gw), mm(gh));
+
+      // Col 1: Exact Specs (Amber card)
+      const c1w = gw * 0.31;
+      ctx.fillStyle='#fef3c7';
+      ctx.fillRect(mm(gx+1.5), mm(gy+1.5), mm(c1w), mm(gh-3));
+      ctx.strokeStyle='#f59e0b'; ctx.lineWidth=mm(0.3);
+      ctx.strokeRect(mm(gx+1.5), mm(gy+1.5), mm(c1w), mm(gh-3));
+
+      ctx.fillStyle='#92400e'; ctx.font=`800 ${mm(2.85)}px sans-serif`;
+      ctx.fillText(bn?'সঠিক লাইট দূরত্ব ও মাপ':'EXACT LIGHT DISTANCE', mm(gx+3.8), mm(gy+6.8));
+      ctx.fillStyle='#0f172a'; ctx.font=`700 ${mm(2.65)}px sans-serif`;
+      ctx.fillText(bn?`• LED উচ্চতা: ${hL} mm (${(hL/10).toFixed(1)} cm)`:`• LED Height: ${hL} mm (${(hL/10).toFixed(1)} cm)`, mm(gx+3.8), mm(gy+12.2));
+      ctx.fillText(`• Shadow: ${state.shadowAreaCm} × ${state.shadowAreaCm} cm`, mm(gx+3.8), mm(gy+17.2));
+      ctx.fillText(`• Paper: ${state.ohpMode?'Clear OHP Sheet':'200–300 GSM Card'}`, mm(gx+3.8), mm(gy+22.2));
+      ctx.fillStyle='#475569'; ctx.font=`700 ${mm(2.35)}px sans-serif`;
+      ctx.fillText(`${state.brandName}`, mm(gx+3.8), mm(gy+29.5));
+
+      // Col 2: Step-by-Step Build Instructions
+      const c2x = gx + c1w + 4.5, c2w = gw * 0.36;
+      ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.85)}px sans-serif`;
+      ctx.fillText(bn?'সহজ কাটিং ও তৈরির নিয়ম':'STEP-BY-STEP CUT & BUILD', mm(c2x), mm(gy+6.8));
+      ctx.fillStyle='#1e293b'; ctx.font=`600 ${mm(2.45)}px sans-serif`;
+      const steps = bn ? [
+        '১. ১০০% স্কেলে প্রিন্ট করে 50 mm স্কেল মাপুন।',
+        '২. ডোরা (Hatched) অংশগুলো কেটে বাদ দিন।',
+        '৩. নীল ড্যাশ লাইনে ৯০° ভাঁজ করে বক্স বানান।',
+        '৪. সবুজ GLUE TAB-এ আঠা দিয়ে EDGE A জুড়ুন।',
+        '৫. বেস প্লেটের সবুজ বর্ডারে বসিয়ে ১টি LED জ্বালান।'
+      ] : [
+        '1. Print at 100% scale; verify 50 mm bar.',
+        '2. Cut out all HATCHED GRAY waste zones.',
+        '3. Fold BLUE dashed lines cleanly at 90°.',
+        '4. Glue GREEN tab to matching EDGE A.',
+        '5. Mount onto Base Plate & center 1 bare LED.'
+      ];
+      steps.forEach((line, si)=> ctx.fillText(line, mm(c2x), mm(gy + 12.0 + si*5.1)));
+
+      // Col 3: Visual Mini Assembly Diagram
+      const c3x = c2x + c2w + 2, c3w = gx + gw - c3x - 2;
+      if(c3w > 28) drawMiniAssemblyDiagram(ctx, c3x, gy+1.8, c3w, gh-3.6, mm, state.boxShape, bn);
     }
+
     return { canvas:c, spec:sp, label:`${idx+1}/${specs.length} — ${sp.label}` };
   });
 }
@@ -1217,24 +1562,74 @@ function generateSheetCanvases(pxPerMm=4.2) {
 function drawWallCutout(ctx, arr, fl, px0, py0, wMm, hMm, u0,u1,v0,v1, mm) {
   const c0=Math.floor(u0*WALL_RES), c1=Math.ceil(u1*WALL_RES), r0=Math.floor(v0*WALL_RES), r1=Math.ceil(v1*WALL_RES);
   const cw=wMm/Math.max(1,c1-c0), ch=hMm/Math.max(1,r1-r0);
-  ctx.fillStyle='#94a3b8';
-  for(let r=r0;r<r1;r++) for(let c=c0;c<c1;c++){
-    const sc=state.mirror?(WALL_RES-1-c):c;
-    if(arr[r*WALL_RES+sc]===0) ctx.fillRect(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch),mm(cw)+0.6,mm(ch)+0.6);
-    else if(state.highlightIslands&&fl[r*WALL_RES+sc]===1&&state.ohpMode){ ctx.fillStyle='#fca5a5'; ctx.fillRect(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch),mm(cw)+0.5,mm(ch)+0.5); ctx.fillStyle='#94a3b8'; }
+
+  // Diagonal hatch fill for CUT OUT & REMOVE waste zones
+  ctx.fillStyle = makeHatchPattern(ctx, '#cbd5e1', '#64748b', mm(2.6), mm(0.32));
+  for(let r=r0;r<r1;r++){
+    for(let c=c0;c<c1;c++){
+      const sc = state.mirror ? (WALL_RES-1-c) : c;
+      if(arr[r*WALL_RES+sc]===0){
+        ctx.fillRect(mm(px0+(c-c0)*cw), mm(py0+(r-r0)*ch), mm(cw)+0.4, mm(ch)+0.4);
+      }
+    }
   }
-  ctx.strokeStyle='#1e293b'; ctx.lineWidth=mm(0.22); ctx.beginPath();
-  for(let r=r0+1;r<r1;r++) for(let c=c0+1;c<c1;c++){
-    const sc=state.mirror?(WALL_RES-1-c):c, scp=state.mirror?(WALL_RES-1-(c-1)):(c-1), v=arr[r*WALL_RES+sc];
-    if(v!==arr[r*WALL_RES+scp]){ ctx.moveTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch)); ctx.lineTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0+1)*ch)); }
-    if(v!==arr[(r-1)*WALL_RES+sc]){ ctx.moveTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch)); ctx.lineTo(mm(px0+(c-c0+1)*cw),mm(py0+(r-r0)*ch)); }
+
+  // Highlight floating islands in soft coral when OHP mode is active
+  if(state.highlightIslands && state.ohpMode){
+    ctx.fillStyle='#fca5a5';
+    for(let r=r0;r<r1;r++){
+      for(let c=c0;c<c1;c++){
+        const sc = state.mirror ? (WALL_RES-1-c) : c;
+        if(arr[r*WALL_RES+sc]!==0 && fl[r*WALL_RES+sc]===1){
+          ctx.fillRect(mm(px0+(c-c0)*cw), mm(py0+(r-r0)*ch), mm(cw)+0.35, mm(ch)+0.35);
+        }
+      }
+    }
+  }
+
+  // Crisp dark red-slate cut contour outline between KEEP (white) and CUT OUT (hatched)
+  ctx.strokeStyle='#1e293b'; ctx.lineWidth=mm(0.36); ctx.beginPath();
+  for(let r=r0+1;r<r1;r++){
+    for(let c=c0+1;c<c1;c++){
+      const sc=state.mirror?(WALL_RES-1-c):c, scp=state.mirror?(WALL_RES-1-(c-1)):(c-1), v=arr[r*WALL_RES+sc];
+      if(v!==arr[r*WALL_RES+scp]){ ctx.moveTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch)); ctx.lineTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0+1)*ch)); }
+      if(v!==arr[(r-1)*WALL_RES+sc]){ ctx.moveTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch)); ctx.lineTo(mm(px0+(c-c0+1)*cw),mm(py0+(r-r0)*ch)); }
+    }
   }
   ctx.stroke();
+
+  // Smart "CUT OUT" pill stamp inside largest open waste area of each panel
+  let bestSum=0, bestX=0, bestY=0;
+  for(let r=r0; r<r1-8; r+=8){
+    for(let c=c0; c<c1-12; c+=12){
+      let ok=true;
+      for(let dr=0;dr<8&&ok;dr++) for(let dc=0;dc<12&&ok;dc++){
+        const sc=state.mirror?(WALL_RES-1-(c+dc)):(c+dc);
+        if(arr[(r+dr)*WALL_RES+sc]!==0) ok=false;
+      }
+      if(ok){
+        const cy=(r+4), cx=(c+6);
+        // Prefer upper/middle waste area away from edges
+        const score = 100 - Math.abs(cy - (r0+r1)*0.28);
+        if(score > bestSum){ bestSum=score; bestX=px0+(cx-c0)*cw; bestY=py0+(cy-r0)*ch; }
+      }
+    }
+  }
+  if(bestSum > 0 && wMm > 24){
+    ctx.save();
+    ctx.fillStyle='rgba(255,255,255,0.88)';
+    ctx.strokeStyle='#475569'; ctx.lineWidth=mm(0.28);
+    ctx.fillRect(mm(bestX-9.5), mm(bestY-3.1), mm(19), mm(6.2));
+    ctx.strokeRect(mm(bestX-9.5), mm(bestY-3.1), mm(19), mm(6.2));
+    ctx.fillStyle='#dc2626'; ctx.font=`800 ${mm(2.2)}px sans-serif`; ctx.textAlign='center';
+    ctx.fillText('✂ CUT OUT', mm(bestX), mm(bestY+0.8));
+    ctx.restore();
+  }
 }
 
 function renderSheetsView(){
   const list=document.getElementById('sheets-list'); list.innerHTML='';
-  generateSheetCanvases(4.0).forEach(s=>{
+  generateSheetCanvases(5.5).forEach(s=>{
     const card=document.createElement('div'); card.className='sheet-card';
     card.style.width=`${Math.round(Math.min(820,s.spec.pageW*2.5)*state.sheetZoom)}px`;
     const meta=document.createElement('div'); meta.className='sheet-meta';
@@ -1394,7 +1789,7 @@ function bindEvents(){
 
   const printNow=()=>{ setView('sheets'); setTimeout(()=>{ if(isAndroid()&&window.AndroidBridge.printPage) window.AndroidBridge.printPage(state.projectName); else window.print(); },200); };
   ['btn-print-top','exp-print','tpl-print'].forEach(id=>document.getElementById(id).addEventListener('click',printNow));
-  ['exp-png','tpl-png'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{ const s=generateSheetCanvases(6.5); s.forEach((x,i)=>saveDataUrl(`${safeName()}_${i+1}of${s.length}.png`,x.canvas.toDataURL('image/png'),'image/png')); }));
+  ['exp-png','tpl-png'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{ const s=generateSheetCanvases(8.0); s.forEach((x,i)=>saveDataUrl(`${safeName()}_${i+1}of${s.length}.png`,x.canvas.toDataURL('image/png'),'image/png')); }));
   document.getElementById('exp-svg').addEventListener('click',()=>{ const s=generateSheetCanvases(4.0); s.forEach((x,i)=>saveDataUrl(`${safeName()}_${i+1}of${s.length}.svg`,'data:image/svg+xml;base64,'+btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="${x.spec.pageW}mm" height="${x.spec.pageH}mm"><image href="${x.canvas.toDataURL('image/png')}" width="${x.spec.pageW}mm" height="${x.spec.pageH}mm"/></svg>`),'image/svg+xml')); });
   document.getElementById('exp-client-card').addEventListener('click',exportClientCard);
   document.getElementById('exp-share').addEventListener('click',()=>{ const s=generateSheetCanvases(5.5)[0]; if(s) shareDataUrl(`${safeName()}_sheet1.png`,s.canvas.toDataURL('image/png'),'image/png'); });
