@@ -23,8 +23,12 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
+import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
+import kotlin.concurrent.thread
 
 class MainActivity : AppCompatActivity() {
 
@@ -108,6 +112,146 @@ class MainActivity : AppCompatActivity() {
         private val context: Context,
         private val webView: WebView
     ) {
+        private val repoApi = "https://api.github.com/repos/streetzone/ShadowBoxPro/releases/latest"
+
+        @JavascriptInterface
+        fun getAppVersion(): String {
+            return try {
+                val pInfo = context.packageManager.getPackageInfo(context.packageName, 0)
+                (pInfo.versionName ?: "1.1.0").removeSuffix("-debug")
+            } catch (e: Exception) {
+                "1.1.0"
+            }
+        }
+
+        @JavascriptInterface
+        fun checkAppUpdate() {
+            thread {
+                val current = getAppVersion()
+                val res = JSONObject()
+                res.put("currentVersion", "v$current")
+                try {
+                    val conn = (URL(repoApi).openConnection() as HttpURLConnection).apply {
+                        requestMethod = "GET"
+                        setRequestProperty("Accept", "application/vnd.github+json")
+                        connectTimeout = 9000
+                        readTimeout = 9000
+                    }
+                    val code = conn.responseCode
+                    if (code != 200) {
+                        res.put("hasUpdate", false)
+                        res.put("error", if (code == 404) "No release published yet" else "HTTP $code")
+                    } else {
+                        val body = conn.inputStream.bufferedReader().readText()
+                        val json = JSONObject(body)
+                        val tag = json.optString("tag_name", "").trim()
+                        val latestClean = tag.removePrefix("v").removePrefix("V")
+                        val notes = json.optString("body", "").replace("\r", " ").replace("\n", " ")
+                        var apkUrl = ""
+                        val assets = json.optJSONArray("assets")
+                        if (assets != null) {
+                            for (i in 0 until assets.length()) {
+                                val a = assets.getJSONObject(i)
+                                val name = a.optString("name", "")
+                                if (name.endsWith(".apk", ignoreCase = true)) {
+                                    apkUrl = a.optString("browser_download_url", "")
+                                    break
+                                }
+                            }
+                        }
+                        val hasUpdate = isNewerVersion(latestClean, current) && apkUrl.isNotEmpty()
+                        res.put("hasUpdate", hasUpdate)
+                        res.put("latestVersion", if (tag.isNotEmpty()) tag else "v$latestClean")
+                        res.put("apkUrl", apkUrl)
+                        res.put("notes", notes)
+                    }
+                    conn.disconnect()
+                } catch (e: Exception) {
+                    res.put("hasUpdate", false)
+                    res.put("error", "Offline or unreachable")
+                }
+                val escaped = JSONObject.quote(res.toString())
+                webView.post {
+                    webView.evaluateJavascript("window.onUpdateCheckResult && window.onUpdateCheckResult($escaped);", null)
+                }
+            }
+        }
+
+        private fun isNewerVersion(latest: String, current: String): Boolean {
+            if (latest.isBlank()) return false
+            val lParts = latest.split(".").mapNotNull { it.toIntOrNull() }
+            val cParts = current.split(".").mapNotNull { it.toIntOrNull() }
+            val maxLen = maxOf(lParts.size, cParts.size)
+            for (i in 0 until maxLen) {
+                val lv = lParts.getOrElse(i) { 0 }
+                val cv = cParts.getOrElse(i) { 0 }
+                if (lv > cv) return true
+                if (lv < cv) return false
+            }
+            return false
+        }
+
+        @JavascriptInterface
+        fun downloadAndInstallUpdate(apkUrl: String, versionLabel: String) {
+            thread {
+                try {
+                    postProgress(5, "Starting download...")
+                    val conn = (URL(apkUrl).openConnection() as HttpURLConnection).apply {
+                        instanceFollowRedirects = true
+                        connectTimeout = 15000
+                        readTimeout = 30000
+                    }
+                    val total = conn.contentLength.coerceAtLeast(1)
+                    val dir = File(context.cacheDir, "updates").apply { mkdirs() }
+                    val safeVer = versionLabel.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                    val outFile = File(dir, "ShadowBoxPro-$safeVer.apk")
+
+                    conn.inputStream.use { input ->
+                        FileOutputStream(outFile).use { output ->
+                            val buf = ByteArray(8192)
+                            var read: Int
+                            var sum = 0L
+                            var lastPct = -1
+                            while (input.read(buf).also { read = it } != -1) {
+                                output.write(buf, 0, read)
+                                sum += read
+                                val pct = ((sum * 100) / total).toInt().coerceIn(0, 100)
+                                if (pct != lastPct && pct % 4 == 0) {
+                                    lastPct = pct
+                                    postProgress(pct, "Downloading $versionLabel... $pct%")
+                                }
+                            }
+                        }
+                    }
+                    conn.disconnect()
+                    postProgress(100, "Opening Android Installer...")
+
+                    val uri = FileProvider.getUriForFile(
+                        context,
+                        "${context.packageName}.fileprovider",
+                        outFile
+                    )
+                    val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                        setDataAndType(uri, "application/vnd.android.package-archive")
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    webView.post {
+                        context.startActivity(installIntent)
+                    }
+                } catch (e: Exception) {
+                    postProgress(0, "Download failed: ${e.message}")
+                }
+            }
+        }
+
+        private fun postProgress(pct: Int, msg: String) {
+            val qMsg = JSONObject.quote(msg)
+            webView.post {
+                webView.evaluateJavascript("window.onUpdateProgress && window.onUpdateProgress($pct, $qMsg);", null)
+            }
+        }
+
         @JavascriptInterface
         fun saveBase64File(filename: String, base64Data: String, mimeType: String): Boolean {
             return try {
@@ -137,7 +281,6 @@ class MainActivity : AppCompatActivity() {
                 }
                 true
             } catch (e: Exception) {
-                e.printStackTrace()
                 false
             }
         }
@@ -149,12 +292,7 @@ class MainActivity : AppCompatActivity() {
                 val cacheDir = File(context.cacheDir, "shared_sheets").apply { mkdirs() }
                 val outFile = File(cacheDir, filename)
                 FileOutputStream(outFile).use { it.write(bytes) }
-
-                val uri = FileProvider.getUriForFile(
-                    context,
-                    "${context.packageName}.fileprovider",
-                    outFile
-                )
+                val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
                 val shareIntent = Intent(Intent.ACTION_SEND).apply {
                     type = mimeType
                     putExtra(Intent.EXTRA_STREAM, uri)
