@@ -3,190 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ShadowBox Pro v1.1.0 — Paper Shadow Lamp Studio</title>
+  <title>ShadowBox Pro v1.2.0 — Precision Studio</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #131722;
-      --surface-2: #1b2130;
-      --surface-3: #242b3d;
-      --border: #2c3549;
+      --bg: #080a0f;
+      --surface: #0f131b;
+      --card: #151a25;
+      --card-2: #1c2332;
+      --border: #252e41;
+      --border-light: #313c54;
       --amber: #f59e0b;
-      --amber-2: #fbbf24;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --danger: #ef4444;
-      --sky: #38bdf8;
+      --amber-hi: #fbbf24;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --text: #f1f5f9;
+      --sub: #94a3b8;
+      --muted: #64748b;
       --green: #22c55e;
-      --radius: 11px;
+      --red: #ef4444;
+      --radius: 12px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
-      background: var(--bg);
-      color: var(--text);
+      background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif;
       font-size: 13px; line-height: 1.4;
       height: 100%; overflow: hidden;
     }
-    button, input, select { font-family: inherit; }
+    button, input { font-family: inherit; }
+    .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 
     .app-shell { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
 
-    /* Top Header */
+    /* Top Studio Bar */
     header.topbar {
-      height: 50px; flex-shrink: 0;
-      padding: 0 10px;
-      background: #0f131c;
+      height: 52px; flex-shrink: 0; padding: 0 12px;
+      background: linear-gradient(180deg, #111622 0%, #0d111a 100%);
       border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       z-index: 30;
     }
-    .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .brand-icon {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: var(--amber-soft); border: 1px solid rgba(245,158,11,0.45);
+      width: 31px; height: 31px; border-radius: 9px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(245,158,11,0.06));
+      border: 1px solid rgba(245,158,11,0.45);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-title { font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .brand-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
     .ver-pill {
-      font-size: 9.5px; font-weight: 700; color: var(--amber-2);
-      background: var(--amber-soft); border: 1px solid rgba(245,158,11,0.35);
-      padding: 1px 5px; border-radius: 99px; display: none;
+      font-size: 9.5px; font-weight: 700; color: var(--amber-hi);
+      background: var(--amber-dim); border: 1px solid rgba(245,158,11,0.35);
+      padding: 1px 6px; border-radius: 99px; display: none;
     }
     .nav-pills {
-      display: flex; gap: 2px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 8px; padding: 2px; flex-shrink: 0;
+      display: flex; gap: 2px; background: #090c12;
+      border: 1px solid var(--border); border-radius: 9px; padding: 3px; flex-shrink: 0;
     }
     .nav-btn {
-      border: none; background: transparent; color: #cbd5e1;
-      padding: 5px 8px; border-radius: 6px;
-      font-size: 10.5px; font-weight: 700;
-      display: flex; align-items: center; gap: 4px; cursor: pointer;
+      border: none; background: transparent; color: var(--sub);
+      padding: 5px 9px; border-radius: 6px; font-size: 10.5px; font-weight: 700;
+      cursor: pointer; transition: 0.15s;
     }
-    .nav-btn.active { background: var(--amber); color: #090b0f; }
+    .nav-btn.active { background: var(--amber); color: #090b0f; box-shadow: 0 2px 8px rgba(245,158,11,0.35); }
 
     .btn-primary {
-      border: none; background: var(--amber); color: #090b0f;
-      font-weight: 700; font-size: 11.5px; padding: 8px 12px;
+      border: none; background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #090b0f; font-weight: 800; font-size: 11.5px; padding: 8px 13px;
       border-radius: 9px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 2px 10px rgba(245,158,11,0.22); transition: 0.15s;
     }
-    .btn-primary:hover { background: var(--amber-2); }
+    .btn-primary:active { transform: scale(0.98); }
     .btn-secondary {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border-light); background: var(--card-2); color: var(--text);
       font-weight: 600; font-size: 11.5px; padding: 8px 11px;
       border-radius: 9px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-danger {
-      border: 1px solid rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.4); background: rgba(239,68,68,0.12); color: #fca5a5;
       font-weight: 700; font-size: 11px; padding: 6px 10px; border-radius: 8px; cursor: pointer;
     }
     .hide-mobile { display: none; }
 
-    /* Split Sticky Mobile Workspace */
-    .workspace {
-      flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
-    }
-
-    /* Main Viewport (Top fixed on mobile in 3D view, full area in Sheets/Settings/Projects) */
-    main.viewport {
-      order: 1; flex-shrink: 0;
-      background: var(--bg);
-      position: relative;
-      display: flex; flex-direction: column;
-      min-height: 0;
-    }
+    /* Workspace */
+    .workspace { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    main.viewport { order: 1; flex-shrink: 0; background: var(--bg); position: relative; display: flex; flex-direction: column; min-height: 0; }
     main.viewport.full-mode { flex: 1; height: 100%; }
-
     .view-section { display: none; flex-direction: column; width: 100%; height: 100%; min-height: 0; }
     .view-section.active { display: flex; }
 
-    /* 3D Preview Stage — Sticky on mobile! */
+    /* Sticky 3D Preview Stage */
     #preview-stage {
-      position: relative;
-      width: 100%;
-      height: 36vh;
-      min-height: 235px;
-      max-height: 380px;
-      background: var(--bg);
-      overflow: hidden;
-      touch-action: none;
+      position: relative; width: 100%; height: 37vh; min-height: 240px; max-height: 390px;
+      background: var(--bg); overflow: hidden; touch-action: none;
       border-bottom: 1px solid var(--border);
     }
     #canvas-3d { width: 100%; height: 100%; display: block; cursor: grab; }
     #canvas-3d:active { cursor: grabbing; }
 
     .stage-top {
-      position: absolute; top: 8px; left: 8px; right: 8px;
-      display: flex; justify-content: space-between; align-items: center; gap: 5px;
+      position: absolute; top: 9px; left: 9px; right: 9px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
       pointer-events: none; z-index: 5; flex-wrap: wrap;
     }
     .mode-group {
       pointer-events: auto; display: flex; gap: 2px;
-      background: rgba(15,19,28,0.88); border: 1px solid var(--border);
-      border-radius: 99px; padding: 2px;
+      background: rgba(11,15,23,0.88); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-light); border-radius: 99px; padding: 3px;
     }
     .mode-pill {
-      border: none; background: transparent; color: #cbd5e1;
-      font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 99px; cursor: pointer;
+      border: none; background: transparent; color: var(--sub);
+      font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 99px; cursor: pointer;
     }
     .mode-pill.active { background: var(--amber); color: #090b0f; }
     .dist-badge {
       pointer-events: auto;
-      background: rgba(15,19,28,0.9); border: 1px solid rgba(245,158,11,0.45);
-      color: #fde68a; font-size: 9.5px; font-weight: 700;
-      padding: 4px 8px; border-radius: 99px;
+      background: rgba(11,15,23,0.9); backdrop-filter: blur(8px);
+      border: 1px solid rgba(245,158,11,0.42); color: #fde68a;
+      font-size: 9.5px; font-weight: 700; padding: 4px 9px; border-radius: 99px;
     }
     .stage-dock {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 16px); max-width: 500px;
-      background: rgba(15,19,28,0.9); border: 1px solid var(--border);
-      border-radius: 11px; padding: 6px 9px;
-      display: flex; align-items: center; gap: 8px; z-index: 5;
+      position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 18px); max-width: 520px;
+      background: rgba(13,17,26,0.92); backdrop-filter: blur(10px);
+      border: 1px solid var(--border-light); border-radius: 12px;
+      padding: 7px 10px; display: flex; align-items: center; gap: 10px; z-index: 5;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
-    .dock-slider { flex: 1; min-width: 0; }
-    .dock-lbl { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); }
 
-    /* Controls Sidebar (Scrollable bottom half on mobile!) */
+    /* Controls Sidebar */
     aside.sidebar {
       order: 2; flex: 1; min-height: 0;
-      background: var(--surface);
-      display: flex; flex-direction: column; overflow: hidden;
+      background: var(--surface); display: flex; flex-direction: column; overflow: hidden;
     }
     aside.sidebar.hidden-mobile { display: none; }
 
     .ctrl-tabs {
       display: grid; grid-template-columns: repeat(4, 1fr);
-      border-bottom: 1px solid var(--border); background: #0f131c; flex-shrink: 0;
+      border-bottom: 1px solid var(--border); background: #0c1018; flex-shrink: 0;
     }
     .ctrl-tab {
       border: none; background: transparent; color: var(--muted);
-      padding: 8px 2px; font-size: 10px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      cursor: pointer; border-bottom: 2px solid transparent;
+      padding: 9px 2px; font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; border-bottom: 2px solid transparent; transition: 0.15s;
     }
-    .ctrl-tab.active { color: var(--amber); border-bottom-color: var(--amber); }
+    .ctrl-tab.active { color: var(--amber-hi); border-bottom-color: var(--amber); background: rgba(245,158,11,0.04); }
 
-    .tab-body {
-      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-      padding: 12px; display: flex; flex-direction: column; gap: 11px;
-    }
-    .panel { display: none; flex-direction: column; gap: 11px; padding-bottom: 18px; }
+    .tab-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px; display: flex; flex-direction: column; gap: 11px; }
+    .panel { display: none; flex-direction: column; gap: 11px; padding-bottom: 22px; }
     .panel.active { display: flex; }
 
-    /* Inputs */
-    .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; font-size: 11px; }
-    .label-title { font-size: 11px; font-weight: 700; color: #e5e7eb; margin-bottom: 5px; display: block; }
-    .muted { color: var(--muted); }
-    .amber { color: var(--amber-2); font-weight: 700; }
-
+    .section-lbl {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 5px; display: block;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 11px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
     .upload-box {
-      border: 1.5px dashed #3b4661; background: var(--surface-2);
-      border-radius: var(--radius); padding: 12px 10px; text-align: center;
+      border: 1.5px dashed var(--border-light); background: var(--card);
+      border-radius: var(--radius); padding: 13px 10px; text-align: center;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
@@ -194,115 +175,138 @@
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 
     .chip-btn {
-      border: 1px solid var(--border); background: var(--surface-2); color: #d1d5db;
-      border-radius: 8px; padding: 7px 4px; font-size: 10.5px; font-weight: 700;
-      cursor: pointer; text-align: center;
+      border: 1px solid var(--border); background: var(--card-2); color: #cbd5e1;
+      border-radius: 9px; padding: 7px 4px; font-size: 10.5px; font-weight: 700;
+      cursor: pointer; text-align: center; transition: 0.14s;
     }
-    .chip-btn.active { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-2); }
-    .chip-sub { font-size: 9px; opacity: 0.78; display: block; font-weight: 500; margin-top: 1px; }
+    .chip-btn.active { border-color: var(--amber); background: var(--amber-dim); color: var(--amber-hi); }
+    .chip-sub { font-size: 9px; opacity: 0.72; display: block; font-weight: 500; margin-top: 1px; }
 
     .text-input {
-      width: 100%; background: #0d1017; border: 1px solid var(--border);
-      color: var(--text); border-radius: 8px; padding: 7px 9px; font-size: 12px; outline: none;
+      width: 100%; background: #0a0d14; border: 1px solid var(--border-light);
+      color: var(--text); border-radius: 9px; padding: 8px 10px; font-size: 12px; outline: none;
     }
     .text-input:focus { border-color: var(--amber); }
 
-    input[type="range"] {
-      -webkit-appearance: none; appearance: none;
-      width: 100%; height: 5px; background: #273045; border-radius: 99px; outline: none;
+    /* ================================================================
+       LIGHTROOM-STYLE PRECISION CUSTOM SLIDER
+       - Tap left/right of thumb = NUDGE ±1 step (NEVER jumps!)
+       - Slide/drag = smooth proportional relative tracking
+       - Double-tap = reset to default value
+    ================================================================ */
+    .lr-slider-wrap { display: flex; flex-direction: column; gap: 5px; user-select: none; -webkit-user-select: none; }
+    .lr-slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+    .lr-slider-name { color: #cbd5e1; font-weight: 600; }
+    .lr-slider-val {
+      color: var(--amber-hi); font-weight: 700; font-size: 10.5px;
+      background: #0b0f17; border: 1px solid var(--border);
+      padding: 1px 6px; border-radius: 5px; font-variant-numeric: tabular-nums;
+      min-width: 44px; text-align: right;
     }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none;
-      width: 16px; height: 16px; border-radius: 50%;
-      background: var(--amber); border: 2px solid #0b0e14; cursor: pointer;
+    .lr-track {
+      position: relative; height: 26px; display: flex; align-items: center;
+      cursor: pointer; touch-action: pan-y;
     }
-    .card {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 10px;
-      display: flex; flex-direction: column; gap: 7px;
+    .lr-rail {
+      position: relative; width: 100%; height: 4px; border-radius: 99px;
+      background: #252f45; overflow: visible;
     }
-    .toggle-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      cursor: pointer; font-size: 11px;
+    .lr-fill {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+      border-radius: 99px; pointer-events: none;
     }
-    .toggle-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--amber); }
-    .spec-row { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; }
+    .lr-thumb {
+      position: absolute; top: 50%; width: 16px; height: 16px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2.5px solid var(--amber);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+      pointer-events: none;
+      transition: transform 0.1s ease, box-shadow 0.12s ease;
+    }
+    .lr-track.dragging .lr-thumb {
+      transform: translate(-50%, -50%) scale(1.22);
+      box-shadow: 0 0 0 6px rgba(245,158,11,0.22), 0 3px 10px rgba(0,0,0,0.65);
+    }
+    .lr-track.dock { height: 22px; }
+    .lr-hint { font-size: 9.5px; color: var(--muted); text-align: center; }
+
+    /* Modern iOS/Studio Toggle Switch */
+    .sw-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; font-size: 11.5px; color: #e2e8f0;
+    }
+    .sw-desc { font-size: 9.5px; color: var(--muted); display: block; margin-top: 1px; }
+    .sw {
+      position: relative; width: 38px; height: 21px; flex-shrink: 0;
+    }
+    .sw input { opacity: 0; width: 0; height: 0; }
+    .sw-slider {
+      position: absolute; inset: 0; background: #263044; border-radius: 99px;
+      border: 1px solid var(--border-light); transition: 0.18s;
+    }
+    .sw-slider::before {
+      content: ""; position: absolute; width: 15px; height: 15px; left: 2px; top: 2px;
+      border-radius: 50%; background: #cbd5e1; transition: 0.18s;
+    }
+    .sw input:checked + .sw-slider { background: var(--amber); border-color: var(--amber); }
+    .sw input:checked + .sw-slider::before { transform: translateX(17px); background: #090b0f; }
+
+    .spec-row { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; }
     .callout-amber {
-      background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.35);
-      border-radius: 10px; padding: 9px 10px; font-size: 11px; color: #fde68a; line-height: 1.45;
+      background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(245,158,11,0.05));
+      border: 1px solid rgba(245,158,11,0.38);
+      border-radius: 11px; padding: 10px 11px; font-size: 11px; color: #fde68a; line-height: 1.5;
     }
 
-    /* Sheets View with Zoom Toolbar */
+    /* Sheets & Saved & Settings */
     .sheets-toolbar {
-      flex-shrink: 0;
-      padding: 8px 12px;
-      background: #10141f; border-bottom: 1px solid var(--border);
+      flex-shrink: 0; padding: 8px 12px;
+      background: #0d111a; border-bottom: 1px solid var(--border);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
     #sheets-scroll {
       flex: 1; overflow: auto; -webkit-overflow-scrolling: touch;
       padding: 12px; display: flex; flex-direction: column; gap: 12px; align-items: center;
-      touch-action: pan-x pan-y;
     }
-    .sheet-card {
-      background: #fff; border-radius: 8px; padding: 8px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
-      transform-origin: top center;
-      max-width: 100%;
-    }
-    .sheet-meta {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      font-size: 10.5px; font-weight: 700; color: #374151; padding: 0 2px 6px;
-    }
+    .sheet-card { background: #fff; border-radius: 8px; padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.5); max-width: 100%; }
+    .sheet-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 10.5px; font-weight: 700; color: #334155; padding: 0 2px 6px; }
     .sheet-card canvas { display: block; height: auto; border: 1px solid #cbd5e1; border-radius: 3px; }
 
-    /* Projects & Settings Views */
-    .page-scroll {
-      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-      padding: 14px; display: flex; flex-direction: column; gap: 12px;
-      max-width: 780px; width: 100%; margin: 0 auto;
-    }
-    .proj-item {
-      display: flex; gap: 10px; align-items: center;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 11px; padding: 9px;
-    }
+    .page-scroll { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; max-width: 780px; width: 100%; margin: 0 auto; }
+    .proj-item { display: flex; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 9px; }
     .proj-thumb { width: 52px; height: 52px; border-radius: 8px; background: #fff; border: 1px solid var(--border); flex-shrink: 0; }
     .prog-bar { height: 7px; background: #1e2536; border-radius: 99px; overflow: hidden; }
     .prog-fill { height: 100%; width: 0%; background: var(--amber); transition: width 0.2s; }
 
-    /* Toast */
     #toast {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 99;
-      background: #1f2739; border: 1px solid rgba(245,158,11,0.55);
-      color: #fff; font-size: 11.5px; font-weight: 700;
-      padding: 8px 14px; border-radius: 99px;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.5);
-      opacity: 0; pointer-events: none; transition: 0.2s; max-width: calc(100% - 24px); text-align: center;
+      background: #1b2233; border: 1px solid rgba(245,158,11,0.55);
+      color: #fff; font-size: 11.5px; font-weight: 700; padding: 8px 15px; border-radius: 99px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.55); opacity: 0; pointer-events: none; transition: 0.2s;
     }
     #toast.show { opacity: 1; }
 
-    /* Desktop Split */
     @media (min-width: 960px) {
       .ver-pill, .hide-mobile { display: inline-flex; }
       .workspace { flex-direction: row; }
       aside.sidebar, aside.sidebar.hidden-mobile {
-        order: 1; width: 356px; flex-shrink: 0;
-        display: flex !important; border-right: 1px solid var(--border); height: 100%;
+        order: 1; width: 364px; flex-shrink: 0; display: flex !important;
+        border-right: 1px solid var(--border); height: 100%;
       }
       main.viewport { order: 2; flex: 1; height: 100%; }
       #preview-stage { height: 100%; max-height: none; border-bottom: none; }
     }
-
-    /* Native Print */
     @media print {
       body, html { height: auto !important; overflow: visible !important; background: #fff !important; }
       header.topbar, aside.sidebar, .sheets-toolbar, .sheet-meta, #toast { display: none !important; }
       .app-shell, .workspace, main.viewport, #view-sheets, #sheets-scroll {
         display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; margin: 0 !important;
       }
-      .sheet-card { box-shadow: none !important; padding: 0 !important; margin: 0 !important; page-break-after: always; break-after: page; }
-      .sheet-card:last-child { page-break-after: auto; break-after: auto; }
+      .sheet-card { box-shadow: none !important; padding: 0 !important; margin: 0 !important; page-break-after: always; }
+      .sheet-card:last-child { page-break-after: auto; }
       .sheet-card canvas { width: 100% !important; border: none !important; }
     }
   </style>
@@ -310,7 +314,6 @@
 <body>
 <div class="app-shell">
 
-  <!-- TOP HEADER -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">
@@ -319,7 +322,7 @@
         </svg>
       </div>
       <div class="brand-title">ShadowBox Pro</div>
-      <span class="ver-pill" id="hdr-ver">v1.1.0</span>
+      <span class="ver-pill" id="hdr-ver">v1.2.0</span>
     </div>
 
     <div class="nav-pills">
@@ -329,12 +332,11 @@
       <button class="nav-btn" id="nav-settings" data-i18n="nav_settings">Settings</button>
     </div>
 
-    <button class="btn-primary hide-mobile" id="btn-print-top" data-i18n="print_btn">Print PDF</button>
+    <button class="btn-primary hide-mobile" id="btn-print-top">Print PDF</button>
   </header>
 
   <div class="workspace">
 
-    <!-- LEFT / BOTTOM SCROLLABLE CONTROLS -->
     <aside class="sidebar" id="main-sidebar">
       <div class="ctrl-tabs">
         <button class="ctrl-tab active" data-tab="artwork">
@@ -346,7 +348,7 @@
           <span data-i18n="tab_box">Box &amp; Pages</span>
         </button>
         <button class="ctrl-tab" data-tab="light">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/></svg>
           <span data-i18n="tab_light">Light</span>
         </button>
         <button class="ctrl-tab" data-tab="export">
@@ -366,12 +368,12 @@
           <label class="upload-box" for="file-upload">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             <span style="font-weight:700;font-size:11.5px;" data-i18n="upload_title">Upload Any Photo (B&amp;W or Color)</span>
-            <span class="muted" style="font-size:10px;" data-i18n="upload_sub">Auto converts to sharp cutout mask</span>
+            <span style="font-size:10px;color:var(--muted);" data-i18n="upload_sub">Auto converts to sharp cutout mask</span>
             <input id="file-upload" type="file" accept="image/*" style="display:none;" />
           </label>
 
           <div>
-            <span class="label-title" data-i18n="conv_mode">B&amp;W Conversion Mode</span>
+            <span class="section-lbl" data-i18n="conv_mode">B&amp;W Conversion Mode</span>
             <div class="grid-3">
               <button class="chip-btn active" data-artmode="silhouette">Silhouette</button>
               <button class="chip-btn" data-artmode="portrait">Portrait</button>
@@ -380,7 +382,7 @@
           </div>
 
           <div>
-            <span class="label-title" data-i18n="presets_lbl">Quick Presets</span>
+            <span class="section-lbl" data-i18n="presets_lbl">Quick Presets</span>
             <div class="grid-3">
               <button class="chip-btn preset-btn active" data-preset="guardian">Guardian</button>
               <button class="chip-btn preset-btn" data-preset="lotus">Lotus</button>
@@ -392,7 +394,7 @@
           </div>
 
           <div class="card">
-            <span class="label-title" style="margin:0;" data-i18n="custom_txt_lbl">Custom Text Shadow</span>
+            <span class="section-lbl" style="margin:0;" data-i18n="custom_txt_lbl">Custom Text Shadow</span>
             <div style="display:flex;gap:6px;">
               <input id="custom-text" class="text-input" type="text" placeholder="MAA, LOVE, OM" maxlength="16" />
               <button id="btn-apply-text" class="btn-primary">Apply</button>
@@ -401,33 +403,22 @@
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:11px;font-weight:700;" data-i18n="mask_lbl">B&amp;W Cutout Mask</span>
+              <span class="section-lbl" style="margin:0;" data-i18n="mask_lbl">Precision Mask Tuning</span>
               <button id="btn-invert" class="chip-btn" style="padding:3px 9px;font-size:10px;">Invert</button>
             </div>
-            <div style="display:flex;gap:9px;align-items:center;">
-              <canvas id="mask-mini" width="96" height="96" style="width:74px;height:74px;border-radius:7px;border:1px solid var(--border);background:#fff;flex-shrink:0;"></canvas>
-              <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
-                <div>
-                  <div class="label-row"><span class="muted">Threshold</span><span id="val-thr">128</span></div>
-                  <input id="sl-thr" type="range" min="25" max="235" value="128" />
-                </div>
-                <div>
-                  <div class="label-row"><span class="muted">Contrast</span><span id="val-con">130%</span></div>
-                  <input id="sl-con" type="range" min="60" max="260" value="130" />
-                </div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <canvas id="mask-mini" width="96" height="96" style="width:72px;height:72px;border-radius:8px;border:1px solid var(--border);background:#fff;flex-shrink:0;"></canvas>
+              <div style="flex:1;font-size:10px;color:var(--muted);line-height:1.45;">
+                Lightroom-style sliders: <strong style="color:#cbd5e1;">tap left/right = ±1 step</strong>. Drag smoothly to adjust. Double-tap to reset.
               </div>
             </div>
-            <div>
-              <div class="label-row"><span class="muted">Photo Scale</span><span id="val-scale">88%</span></div>
-              <input id="sl-scale" type="range" min="45" max="115" value="88" />
-            </div>
-            <div>
-              <div class="label-row"><span class="muted">Rotate</span><span id="val-rot">0°</span></div>
-              <input id="sl-rot" type="range" min="-180" max="180" value="0" />
-            </div>
-            <label class="toggle-row">
-              <span data-i18n="smooth_lbl">Smooth Noise (easier cutting)</span>
-              <input id="chk-smooth" type="checkbox" checked />
+            <div id="mount-sl-thr"></div>
+            <div id="mount-sl-con"></div>
+            <div id="mount-sl-scale"></div>
+            <div id="mount-sl-rot"></div>
+            <label class="sw-row">
+              <div><span>Smooth Noise</span><span class="sw-desc">Removes tiny specks for easy cutting</span></div>
+              <span class="sw"><input id="chk-smooth" type="checkbox" checked /><span class="sw-slider"></span></span>
             </label>
           </div>
         </div>
@@ -435,7 +426,7 @@
         <!-- BOX & PAGES TAB -->
         <div class="panel" id="panel-paper">
           <div>
-            <span class="label-title" data-i18n="box_shape">Lamp Box Shape</span>
+            <span class="section-lbl" data-i18n="box_shape">Lamp Box Shape</span>
             <div class="grid-3">
               <button class="chip-btn shape-btn active" data-shape="square">Square<span class="chip-sub">4 walls</span></button>
               <button class="chip-btn shape-btn" data-shape="rect">Rectangle<span class="chip-sub">Wide box</span></button>
@@ -443,8 +434,24 @@
             </div>
           </div>
 
+          <div class="card" style="border-color:rgba(34,197,94,0.35);background:rgba(34,197,94,0.06);">
+            <span class="section-lbl" style="margin:0;color:#86efac;">Clean Shadow Mode (Zero Spoke Lines)</span>
+            <label class="sw-row">
+              <div><span>Corner Pillars</span><span class="sw-desc">OFF removes straight black ray lines!</span></div>
+              <span class="sw"><input id="chk-pillars" type="checkbox" /><span class="sw-slider"></span></span>
+            </label>
+            <label class="sw-row">
+              <div><span>Top Frame Rim</span><span class="sw-desc">OFF gives sculpted open-top lamp</span></div>
+              <span class="sw"><input id="chk-rim" type="checkbox" /><span class="sw-slider"></span></span>
+            </label>
+            <label class="sw-row">
+              <div><span>Clear Plastic / OHP Mode</span><span class="sw-desc">Removes ALL bridges for clear film backing</span></div>
+              <span class="sw"><input id="chk-ohp" type="checkbox" /><span class="sw-slider"></span></span>
+            </label>
+          </div>
+
           <div>
-            <span class="label-title" data-i18n="shadow_area_lbl">Target Shadow Area (on Table/Floor)</span>
+            <span class="section-lbl" data-i18n="shadow_area_lbl">Target Shadow Area (on Table/Floor)</span>
             <div class="grid-5">
               <button class="chip-btn area-btn" data-area="30">30<span class="chip-sub">cm</span></button>
               <button class="chip-btn area-btn active" data-area="60">60<span class="chip-sub">cm</span></button>
@@ -454,13 +461,17 @@
             </div>
           </div>
 
-          <div>
-            <div class="label-row"><span class="muted">Custom Shadow Span</span><span class="amber" id="val-area">60 × 60 cm</span></div>
-            <input id="sl-area" type="range" min="25" max="200" step="5" value="60" />
+          <div class="card">
+            <div id="mount-sl-area"></div>
+            <div id="mount-sl-box-w"></div>
+            <div id="mount-sl-box-d" style="display:none;"></div>
+            <div id="mount-sl-box-h"></div>
+            <div id="mount-sl-border"></div>
+            <div id="mount-sl-bridge"></div>
           </div>
 
           <div>
-            <span class="label-title" data-i18n="paper_size_lbl">Paper Size</span>
+            <span class="section-lbl" data-i18n="paper_size_lbl">Paper Size</span>
             <div class="grid-2">
               <button class="chip-btn paper-btn active" data-paper="A4">A4<span class="chip-sub">210×297 mm</span></button>
               <button class="chip-btn paper-btn" data-paper="A3">A3<span class="chip-sub">297×420 mm</span></button>
@@ -470,7 +481,7 @@
           </div>
 
           <div>
-            <span class="label-title" data-i18n="pages_lbl">How Many Pages?</span>
+            <span class="section-lbl" data-i18n="pages_lbl">How Many Pages?</span>
             <div class="grid-5">
               <button class="chip-btn layout-btn active" data-layout="1">1<span class="chip-sub">Mini</span></button>
               <button class="chip-btn layout-btn" data-layout="2">2<span class="chip-sub">Med</span></button>
@@ -481,52 +492,21 @@
           </div>
 
           <div class="card">
-            <div>
-              <div class="label-row"><span class="muted">Box Width</span><span id="val-box-w">64 mm</span></div>
-              <input id="sl-box-w" type="range" min="40" max="360" value="64" />
-            </div>
-            <div id="row-box-d" style="display:none;">
-              <div class="label-row"><span class="muted">Box Depth (Rectangle)</span><span id="val-box-d">48 mm</span></div>
-              <input id="sl-box-d" type="range" min="36" max="280" value="48" />
-            </div>
-            <div>
-              <div class="label-row"><span class="muted">Wall Height</span><span id="val-box-h">64 mm</span></div>
-              <input id="sl-box-h" type="range" min="40" max="360" value="64" />
-            </div>
-            <div>
-              <div class="label-row"><span class="muted">Frame &amp; Corner Border</span><span id="val-border">4 mm</span></div>
-              <input id="sl-border" type="range" min="2" max="14" value="4" />
-            </div>
-            <div>
-              <div class="label-row"><span class="muted">Bridge Thickness</span><span id="val-bridge-mm">1.5 mm</span></div>
-              <input id="sl-bridge-mm" type="range" min="10" max="40" value="15" />
-            </div>
-          </div>
-
-          <div class="card">
-            <label class="toggle-row">
-              <span>Keep Top Frame Rim</span>
-              <input id="chk-rim" type="checkbox" checked />
+            <label class="sw-row">
+              <div><span>Highlight Floating Islands (Red)</span><span class="sw-desc">Shows detached parts needing support</span></div>
+              <span class="sw"><input id="chk-highlight-islands" type="checkbox" checked /><span class="sw-slider"></span></span>
             </label>
-            <label class="toggle-row">
-              <span>Auto Support Bridges</span>
-              <input id="chk-bridges" type="checkbox" checked />
+            <label class="sw-row">
+              <div><span>Bottom Base Plate (+ LED Mark)</span><span class="sw-desc">Adds center crosshair sheet</span></div>
+              <span class="sw"><input id="chk-base-plate" type="checkbox" checked /><span class="sw-slider"></span></span>
             </label>
-            <label class="toggle-row">
-              <span>Highlight Floating Islands (Red)</span>
-              <input id="chk-highlight-islands" type="checkbox" checked />
+            <label class="sw-row">
+              <div><span>Mirror for Inside Print</span><span class="sw-desc">Hides printed lines inside the lamp</span></div>
+              <span class="sw"><input id="chk-mirror" type="checkbox" /><span class="sw-slider"></span></span>
             </label>
-            <label class="toggle-row">
-              <span>Include Bottom Base Plate (+ LED Mark)</span>
-              <input id="chk-base-plate" type="checkbox" checked />
-            </label>
-            <label class="toggle-row">
-              <span>Mirror for Inside Print</span>
-              <input id="chk-mirror" type="checkbox" />
-            </label>
-            <label class="toggle-row">
-              <span>On-Paper Guidance Box</span>
-              <input id="chk-sheet-guide" type="checkbox" checked />
+            <label class="sw-row">
+              <div><span>On-Paper Guidance Box</span><span class="sw-desc">Prints specs &amp; steps on every sheet</span></div>
+              <span class="sw"><input id="chk-sheet-guide" type="checkbox" checked /><span class="sw-slider"></span></span>
             </label>
           </div>
         </div>
@@ -536,7 +516,7 @@
           <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;">
             <div>
               <div style="font-weight:700;font-size:12px;">Point LED Bulb</div>
-              <div class="muted" style="font-size:10px;">Toggle ON/OFF to inspect cuts</div>
+              <div style="font-size:10px;color:var(--muted);">Toggle ON/OFF to inspect cuts</div>
             </div>
             <button id="btn-led" class="btn-primary">ON</button>
           </div>
@@ -545,42 +525,30 @@
             <div style="font-weight:800;margin-bottom:4px;color:#fbbf24;">Exact Light Distance Specs</div>
             <div class="spec-row"><span>LED height from table:</span><strong id="calc-led-h">55 mm</strong></div>
             <div class="spec-row"><span>From each wall:</span><strong id="calc-wall-d">32 mm</strong></div>
-            <div class="spec-row"><span>Gap below top rim:</span><strong id="calc-top-gap">9 mm</strong></div>
+            <div class="spec-row"><span>Gap below top edge:</span><strong id="calc-top-gap">9 mm</strong></div>
             <div class="spec-row"><span>Shadow area:</span><strong id="calc-area">60 × 60 cm</strong></div>
           </div>
 
           <div class="card">
-            <div>
-              <div class="label-row"><span class="muted">LED Height Inside Box</span><span class="amber" id="val-lh">86% (55 mm)</span></div>
-              <input id="sl-lh" type="range" min="45" max="96" value="86" />
-            </div>
-            <div>
-              <div class="label-row"><span class="muted">Color Temperature</span><span id="val-k">3200K Warm</span></div>
-              <input id="sl-k" type="range" min="2700" max="6500" step="100" value="3200" />
-            </div>
-            <div>
-              <div class="label-row"><span class="muted">Brightness</span><span id="val-bri">95%</span></div>
-              <input id="sl-bri" type="range" min="25" max="135" value="95" />
-            </div>
-            <div>
-              <div class="label-row"><span class="muted">Paper Opacity</span><span id="val-opa">90%</span></div>
-              <input id="sl-opa" type="range" min="55" max="100" value="90" />
-            </div>
+            <div id="mount-sl-lh"></div>
+            <div id="mount-sl-k"></div>
+            <div id="mount-sl-bri"></div>
+            <div id="mount-sl-opa"></div>
           </div>
         </div>
 
         <!-- EXPORT TAB -->
         <div class="panel" id="panel-export">
           <div class="card">
-            <div class="spec-row"><span class="muted">Project:</span><strong id="exp-name">My Shadow Lamp</strong></div>
-            <div class="spec-row"><span class="muted">Shape:</span><strong id="exp-shape">Square (4 walls)</strong></div>
-            <div class="spec-row"><span class="muted">Paper:</span><strong id="exp-paper">A4</strong></div>
-            <div class="spec-row"><span class="muted">Total Sheets:</span><strong class="amber" id="exp-sheets">2 sheets</strong></div>
-            <div class="spec-row"><span class="muted">LED Height:</span><strong id="exp-led">55 mm</strong></div>
+            <div class="spec-row"><span style="color:var(--sub);">Project:</span><strong id="exp-name">My Shadow Lamp</strong></div>
+            <div class="spec-row"><span style="color:var(--sub);">Shape:</span><strong id="exp-shape">SQUARE</strong></div>
+            <div class="spec-row"><span style="color:var(--sub);">Clean Mode:</span><strong id="exp-clean" style="color:#86efac;">No Pillars (Pure)</strong></div>
+            <div class="spec-row"><span style="color:var(--sub);">Total Sheets:</span><strong style="color:var(--amber-hi);" id="exp-sheets">2 sheets</strong></div>
+            <div class="spec-row"><span style="color:var(--sub);">LED Height:</span><strong id="exp-led">55 mm</strong></div>
           </div>
 
-          <button class="btn-primary" id="exp-print" style="width:100%;padding:10px;">Print / Save PDF (100% Scale)</button>
-          <button class="btn-secondary" id="exp-client-card" style="width:100%;padding:10px;border-color:rgba(245,158,11,0.5);color:#fde68a;">Generate Client Preview Card (WhatsApp)</button>
+          <button class="btn-primary" id="exp-print" style="width:100%;padding:11px;">Print / Save PDF (100% Scale)</button>
+          <button class="btn-secondary" id="exp-client-card" style="width:100%;padding:10px;border-color:rgba(245,158,11,0.5);color:#fde68a;">Client Preview Card (WhatsApp)</button>
           <button class="btn-secondary" id="exp-png" style="width:100%;padding:10px;">Download All PNG Sheets</button>
           <button class="btn-secondary" id="exp-svg" style="width:100%;padding:10px;">Download SVG Cut Files</button>
           <button class="btn-secondary" id="exp-share" style="width:100%;padding:10px;border-color:rgba(56,189,248,0.45);color:#7dd3fc;">Share Sheet 1</button>
@@ -590,7 +558,6 @@
 
     <!-- MAIN VIEWPORT -->
     <main class="viewport" id="main-viewport">
-
       <!-- 3D PREVIEW -->
       <section class="view-section active" id="view-preview">
         <div id="preview-stage">
@@ -600,29 +567,26 @@
               <button class="mode-pill" data-mode="lamp">Lamp</button>
               <button class="mode-pill" data-mode="exploded">Exploded</button>
             </div>
-            <div class="dist-badge" id="stage-dist-badge">LED: 5.5 cm | 60×60 cm</div>
+            <div class="dist-badge num" id="stage-dist-badge">LED: 5.5 cm | 60×60 cm</div>
           </div>
 
           <canvas id="canvas-3d"></canvas>
 
           <div class="stage-dock">
-            <button id="dock-led" class="btn-primary" style="padding:5px 9px;font-size:10.5px;">ON</button>
-            <div class="dock-slider">
-              <div class="dock-lbl"><span>LED Height</span><span id="dock-lh-txt" class="amber">86%</span></div>
-              <input id="dock-lh" type="range" min="45" max="96" value="86" />
-            </div>
-            <button id="dock-zoom-in" class="btn-secondary" style="padding:4px 8px;">+</button>
-            <button id="dock-zoom-out" class="btn-secondary" style="padding:4px 8px;">−</button>
+            <button id="dock-led" class="btn-primary" style="padding:5px 9px;font-size:10.5px;flex-shrink:0;">ON</button>
+            <div id="mount-dock-lh" style="flex:1;min-width:0;"></div>
+            <button id="dock-zoom-in" class="btn-secondary" style="padding:5px 9px;">+</button>
+            <button id="dock-zoom-out" class="btn-secondary" style="padding:5px 9px;">−</button>
           </div>
         </div>
       </section>
 
-      <!-- SHEETS VIEW WITH ZOOM -->
+      <!-- SHEETS -->
       <section class="view-section" id="view-sheets">
         <div class="sheets-toolbar">
           <div style="display:flex;align-items:center;gap:6px;">
             <button class="btn-secondary" id="sheet-z-out" style="padding:5px 10px;">−</button>
-            <span id="sheet-z-val" style="font-size:11px;font-weight:700;min-width:42px;text-align:center;">100%</span>
+            <span id="sheet-z-val" class="num" style="font-size:11px;font-weight:700;min-width:42px;text-align:center;">100%</span>
             <button class="btn-secondary" id="sheet-z-in" style="padding:5px 10px;">+</button>
             <button class="btn-secondary" id="sheet-z-fit" style="padding:5px 9px;font-size:10.5px;">Fit</button>
           </div>
@@ -636,13 +600,13 @@
         </div>
       </section>
 
-      <!-- SAVED PROJECTS VIEW -->
+      <!-- SAVED PROJECTS -->
       <section class="view-section" id="view-projects">
         <div class="page-scroll">
           <div class="card" style="flex-direction:row;justify-content:space-between;align-items:center;">
             <div>
-              <div style="font-weight:800;font-size:15px;" data-i18n="saved_title">Saved Shadow Box Projects</div>
-              <div class="muted" style="font-size:11px;" data-i18n="saved_sub">Reopen or print your past designs anytime offline</div>
+              <div style="font-weight:800;font-size:15px;" data-i18n="saved_title">Saved Projects</div>
+              <div style="font-size:11px;color:var(--sub);" data-i18n="saved_sub">Reopen or print your past designs anytime offline</div>
             </div>
             <button class="btn-primary" id="btn-save-proj-2">+ Save Current</button>
           </div>
@@ -650,26 +614,26 @@
         </div>
       </section>
 
-      <!-- SETTINGS & AUTO-UPDATE VIEW -->
+      <!-- SETTINGS & AUTO-UPDATE -->
       <section class="view-section" id="view-settings">
         <div class="page-scroll">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div>
                 <div style="font-weight:800;font-size:15px;" data-i18n="upd_title">App Updates</div>
-                <div class="muted" style="font-size:11px;">ShadowBox Pro · Installed Version: <strong class="amber" id="set-ver">v1.1.0</strong></div>
+                <div style="font-size:11px;color:var(--sub);">ShadowBox Pro · Version <strong style="color:var(--amber-hi);" id="set-ver">v1.2.0</strong></div>
               </div>
               <button class="btn-primary" id="btn-check-update" data-i18n="chk_upd_btn">Check for Update</button>
             </div>
-            <div id="upd-status" class="muted" style="font-size:11.5px;margin-top:2px;">Connected to GitHub Releases: streetzone/ShadowBoxPro</div>
+            <div id="upd-status" style="font-size:11.5px;color:var(--sub);">GitHub Releases: streetzone/ShadowBoxPro</div>
             <div id="upd-progress-wrap" style="display:none;flex-direction:column;gap:4px;">
               <div class="prog-bar"><div class="prog-fill" id="upd-prog-fill"></div></div>
-              <div class="muted" style="font-size:10.5px;" id="upd-prog-text">Downloading update...</div>
+              <div style="font-size:10.5px;color:var(--sub);" id="upd-prog-text">Downloading...</div>
             </div>
             <button class="btn-primary" id="btn-install-update" style="display:none;background:#22c55e;">Download &amp; Install New APK</button>
-            <label class="toggle-row" style="margin-top:4px;">
+            <label class="sw-row" style="margin-top:2px;">
               <span data-i18n="auto_chk_lbl">Auto-check for updates on app open</span>
-              <input id="chk-auto-update" type="checkbox" checked />
+              <span class="sw"><input id="chk-auto-update" type="checkbox" checked /><span class="sw-slider"></span></span>
             </label>
           </div>
 
@@ -683,12 +647,10 @@
 
           <div class="card">
             <div style="font-weight:800;font-size:13.5px;" data-i18n="brand_title">Your Shop / Brand Name (Client Card)</div>
-            <input id="brand-name-input" class="text-input" type="text" placeholder="e.g. Sudip Craft Studio" maxlength="36" value="ShadowBox Pro Studio" />
-            <div class="muted" style="font-size:10.5px;">Printed on WhatsApp Client Preview Cards &amp; sheet footer.</div>
+            <input id="brand-name-input" class="text-input" type="text" value="ShadowBox Pro Studio" maxlength="36" />
           </div>
         </div>
       </section>
-
     </main>
   </div>
 </div>
@@ -697,224 +659,255 @@
 
 <script>
 // =========================================================================
-// I18N STRINGS (English + Bengali)
+// LIGHTROOM-STYLE PRECISION SLIDER ENGINE
+// - Single tap left/right of thumb: nudges ±1 step (NEVER jumps!)
+// - Slide/drag anywhere on track: smooth relative delta tracking
+// - Double-tap: resets to default value
+// =========================================================================
+const sliderInstances = {};
+
+function createLRSlider(opts) {
+  // opts: { mountId, label, min, max, step, def, value, format, onChange, compact }
+  const host = document.getElementById(opts.mountId);
+  if (!host) return null;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'lr-slider-wrap';
+
+  const head = document.createElement('div');
+  head.className = 'lr-slider-head';
+  const lbl = document.createElement('span');
+  lbl.className = 'lr-slider-name';
+  lbl.textContent = opts.label;
+  const valEl = document.createElement('span');
+  valEl.className = 'lr-slider-val';
+  head.appendChild(lbl);
+  head.appendChild(valEl);
+
+  const track = document.createElement('div');
+  track.className = opts.compact ? 'lr-track dock' : 'lr-track';
+  const rail = document.createElement('div');
+  rail.className = 'lr-rail';
+  const fill = document.createElement('div');
+  fill.className = 'lr-fill';
+  const thumb = document.createElement('div');
+  thumb.className = 'lr-thumb';
+  rail.appendChild(fill);
+  rail.appendChild(thumb);
+  track.appendChild(rail);
+
+  wrap.appendChild(head);
+  wrap.appendChild(track);
+  host.innerHTML = '';
+  host.appendChild(wrap);
+
+  let current = opts.value;
+
+  const clamp = v => Math.max(opts.min, Math.min(opts.max, Math.round(v / opts.step) * opts.step));
+  const paint = v => {
+    current = clamp(v);
+    const pct = ((current - opts.min) / (opts.max - opts.min)) * 100;
+    fill.style.width = `${pct}%`;
+    thumb.style.left = `${pct}%`;
+    valEl.textContent = opts.format ? opts.format(current) : String(current);
+  };
+  paint(current);
+
+  let startX = 0, startVal = 0, moved = false, dragging = false, lastTap = 0;
+
+  track.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    startX = e.clientX;
+    startVal = current;
+    moved = false;
+    dragging = true;
+    track.classList.add('dragging');
+    try { track.setPointerCapture(e.pointerId); } catch {}
+  });
+
+  track.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 4) moved = true;
+    if (!moved) return;
+    const w = Math.max(60, rail.getBoundingClientRect().width);
+    const deltaVal = (dx / w) * (opts.max - opts.min);
+    const next = clamp(startVal + deltaVal);
+    if (next !== current) {
+      paint(next);
+      opts.onChange(current);
+    }
+  });
+
+  const endPointer = e => {
+    if (!dragging) return;
+    dragging = false;
+    track.classList.remove('dragging');
+    if (!moved) {
+      // Single tap! Check double-tap reset first
+      const now = Date.now();
+      if (now - lastTap < 280) {
+        paint(opts.def);
+        opts.onChange(current);
+        lastTap = 0;
+        return;
+      }
+      lastTap = now;
+      // Nudge strictly ±1 step relative to current thumb position (Lightroom behavior!)
+      const rect = rail.getBoundingClientRect();
+      const thumbX = rect.left + ((current - opts.min) / (opts.max - opts.min)) * rect.width;
+      const dir = e.clientX >= thumbX ? 1 : -1;
+      const next = clamp(current + dir * opts.step);
+      if (next !== current) {
+        paint(next);
+        opts.onChange(current);
+      }
+    }
+  };
+  track.addEventListener('pointerup', endPointer);
+  track.addEventListener('pointercancel', () => { dragging = false; track.classList.remove('dragging'); });
+
+  const api = { setValue: paint };
+  sliderInstances[opts.mountId] = api;
+  return api;
+}
+
+// =========================================================================
+// I18N & CONSTANTS
 // =========================================================================
 const I18N = {
   en: {
-    nav_3d: '3D', nav_sheets: 'Sheets', nav_projects: 'Saved', nav_settings: 'Settings',
-    print_btn: 'Print PDF', tab_photo: 'Photo', tab_box: 'Box & Pages', tab_light: 'Light', tab_export: 'Export',
-    save_btn: 'Save', upload_title: 'Upload Any Photo (B&W or Color)', upload_sub: 'Auto converts to sharp cutout mask',
-    conv_mode: 'B&W Conversion Mode', presets_lbl: 'Quick Presets', custom_txt_lbl: 'Custom Text Shadow',
-    mask_lbl: 'B&W Cutout Mask', smooth_lbl: 'Smooth Noise (easier cutting)',
-    box_shape: 'Lamp Box Shape', shadow_area_lbl: 'Target Shadow Area (on Table/Floor)',
-    paper_size_lbl: 'Paper Size', pages_lbl: 'How Many Pages?',
-    saved_title: 'Saved Shadow Box Projects', saved_sub: 'Reopen or print your past designs anytime offline',
-    upd_title: 'App Updates', chk_upd_btn: 'Check for Update', auto_chk_lbl: 'Auto-check for updates on app open',
-    lang_title: 'Language (UI & Printed Paper Guide)', brand_title: 'Your Shop / Brand Name (Client Card)'
+    nav_3d:'3D', nav_sheets:'Sheets', nav_projects:'Saved', nav_settings:'Settings',
+    tab_photo:'Photo', tab_box:'Box & Pages', tab_light:'Light', tab_export:'Export',
+    save_btn:'Save', upload_title:'Upload Any Photo (B&W or Color)', upload_sub:'Auto converts to sharp cutout mask',
+    conv_mode:'B&W Conversion Mode', presets_lbl:'Quick Presets', custom_txt_lbl:'Custom Text Shadow',
+    mask_lbl:'Precision Mask Tuning', box_shape:'Lamp Box Shape', shadow_area_lbl:'Target Shadow Area',
+    paper_size_lbl:'Paper Size', pages_lbl:'How Many Pages?',
+    saved_title:'Saved Projects', saved_sub:'Reopen or print your past designs anytime offline',
+    upd_title:'App Updates', chk_upd_btn:'Check for Update', auto_chk_lbl:'Auto-check for updates on app open',
+    lang_title:'Language (UI & Printed Paper Guide)', brand_title:'Your Shop / Brand Name (Client Card)'
   },
   bn: {
-    nav_3d: '3D', nav_sheets: 'পেজ', nav_projects: 'সেভড', nav_settings: 'সেটিংস',
-    print_btn: 'প্রিন্ট PDF', tab_photo: 'ফটো', tab_box: 'বক্স ও পেজ', tab_light: 'লাইট', tab_export: 'এক্সপোর্ট',
-    save_btn: 'সেভ', upload_title: 'যেকোনো ফটো আপলোড করুন', upload_sub: 'অটো ব্ল্যাক-অ্যান্ড-হোয়াইট কাটআউট হবে',
-    conv_mode: 'B&W কনভার্সন মোড', presets_lbl: 'রেডি প্রিসেট', custom_txt_lbl: 'কাস্টম টেক্সট শ্যাডো',
-    mask_lbl: 'B&W কাটআউট মাস্ক', smooth_lbl: 'নয়েজ স্মুথ (কাটা সহজ হবে)',
-    box_shape: 'ল্যাম্প বক্সের শেপ', shadow_area_lbl: 'শ্যাডো এরিয়া সাইজ (টেবিল/মেঝে)',
-    paper_size_lbl: 'পেপার সাইজ', pages_lbl: 'কতগুলো পেজ?',
-    saved_title: 'সেভ করা প্রজেক্টসমূহ', saved_sub: 'আগের ডিজাইনগুলো যেকোনো সময় ওপেন বা প্রিন্ট করুন',
-    upd_title: 'অ্যাপ আপডেট', chk_upd_btn: 'আপডেট চেক করুন', auto_chk_lbl: 'অ্যাপ খুললে অটো আপডেট চেক করবে',
-    lang_title: 'ভাষা (অ্যাপ ও প্রিন্ট গাইডেন্স)', brand_title: 'আপনার শপ / ব্র্যান্ডের নাম'
+    nav_3d:'3D', nav_sheets:'পেজ', nav_projects:'সেভড', nav_settings:'সেটিংস',
+    tab_photo:'ফটো', tab_box:'বক্স ও পেজ', tab_light:'লাইট', tab_export:'এক্সপোর্ট',
+    save_btn:'সেভ', upload_title:'যেকোনো ফটো আপলোড করুন', upload_sub:'অটো ব্ল্যাক-অ্যান্ড-হোয়াইট কাটআউট হবে',
+    conv_mode:'B&W কনভার্সন মোড', presets_lbl:'রেডি প্রিসেট', custom_txt_lbl:'কাস্টম টেক্সট শ্যাডো',
+    mask_lbl:'প্রিসিশন মাস্ক টিউনিং', box_shape:'ল্যাম্প বক্সের শেপ', shadow_area_lbl:'শ্যাডো এরিয়া সাইজ',
+    paper_size_lbl:'পেপার সাইজ', pages_lbl:'কতগুলো পেজ?',
+    saved_title:'সেভ করা প্রজেক্টসমূহ', saved_sub:'আগের ডিজাইনগুলো যেকোনো সময় ওপেন বা প্রিন্ট করুন',
+    upd_title:'অ্যাপ আপডেট', chk_upd_btn:'আপডেট চেক করুন', auto_chk_lbl:'অ্যাপ খুললে অটো আপডেট চেক করবে',
+    lang_title:'ভাষা (অ্যাপ ও প্রিন্ট গাইডেন্স)', brand_title:'আপনার শপ / ব্র্যান্ডের নাম'
   }
 };
 
-// =========================================================================
-// CONSTANTS & STATE
-// =========================================================================
-const APP_VERSION = 'v1.1.0';
+const APP_VERSION = 'v1.2.0';
 const PAPER_MM = {
-  A4:     { name: 'A4',     w: 210, h: 297 },
-  A3:     { name: 'A3',     w: 297, h: 420 },
-  Letter: { name: 'Letter', w: 215.9, h: 279.4 },
-  Legal:  { name: 'Legal',  w: 215.9, h: 355.6 }
+  A4: { name:'A4', w:210, h:297 }, A3: { name:'A3', w:297, h:420 },
+  Letter: { name:'Letter', w:215.9, h:279.4 }, Legal: { name:'Legal', w:215.9, h:355.6 }
 };
 
 const state = {
-  lang: 'en',
-  view: 'preview',
-  previewMode: 'shadow',
-  projectName: 'My Shadow Lamp',
-  brandName: 'ShadowBox Pro Studio',
+  lang: 'en', view: 'preview', previewMode: 'shadow',
+  projectName: 'My Shadow Lamp', brandName: 'ShadowBox Pro Studio',
   autoUpdateCheck: true,
 
-  artMode: 'silhouette',
-  preset: 'guardian',
-  customText: '',
-  uploadedImg: null,
-  threshold: 128,
-  contrast: 130,
-  artScale: 88,
-  artRotate: 0,
-  invert: false,
-  smooth: true,
+  artMode: 'silhouette', preset: 'guardian', customText: '', uploadedImg: null,
+  threshold: 128, contrast: 130, artScale: 88, artRotate: 0, invert: false, smooth: true,
 
-  boxShape: 'square',      // 'square' | 'rect' | 'hex'
-  shadowAreaCm: 60,
-  paper: 'A4',
-  layout: 1,
-  boxW: 64,
-  boxD: 64,
-  boxH: 64,
-  borderMm: 4,
-  bridgeMm: 1.5,
-  topRim: true,
-  bridges: true,
-  highlightIslands: true,
-  basePlate: true,
-  mirror: false,
-  showSheetGuide: true,
+  boxShape: 'square', shadowAreaCm: 60, paper: 'A4', layout: 1,
+  boxW: 64, boxD: 64, boxH: 64, borderMm: 3, bridgeMm: 1.5,
+  cornerPillars: false,    // DEFAULT OFF: Zero ugly spoke lines in shadow!
+  topRim: false,           // DEFAULT OFF: Clean sculpted open-top lamp!
+  ohpMode: false,          // Clear Plastic / OHP film backing (no bridges at all!)
+  highlightIslands: true, basePlate: true, mirror: false, showSheetGuide: true,
 
-  ledOn: true,
-  lightHeightPct: 86,
-  kelvin: 3200,
-  brightness: 95,
-  paperOpacity: 90,
-
+  ledOn: true, lightHeightPct: 86, kelvin: 3200, brightness: 95, paperOpacity: 92,
   sheetZoom: 1.0
 };
 
-const MASK_RES = 360;
-const WALL_RES = 160;
-const FLOOR_RES = 280;
-
-const maskCanvas = document.createElement('canvas');
-maskCanvas.width = MASK_RES; maskCanvas.height = MASK_RES;
-const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
-let maskBits = new Uint8Array(MASK_RES * MASK_RES);
-
-// Support up to 6 walls (Square/Rect use 4, Hexagon uses 6)
-let wallData = [0,1,2,3,4,5].map(() => new Uint8Array(WALL_RES * WALL_RES));
-let wallFloating = [0,1,2,3,4,5].map(() => new Uint8Array(WALL_RES * WALL_RES));
-const wallCanvases = [0,1,2,3,4,5].map(() => {
-  const c = document.createElement('canvas'); c.width = WALL_RES; c.height = WALL_RES; return c;
-});
-const floorCanvas = document.createElement('canvas');
-floorCanvas.width = FLOOR_RES; floorCanvas.height = FLOOR_RES;
+const MASK_RES = 360, WALL_RES = 160, FLOOR_RES = 280;
+const maskCanvas = document.createElement('canvas'); maskCanvas.width=MASK_RES; maskCanvas.height=MASK_RES;
+const maskCtx = maskCanvas.getContext('2d', { willReadFrequently:true });
+let maskBits = new Uint8Array(MASK_RES*MASK_RES);
+let wallData = [0,1,2,3,4,5].map(()=>new Uint8Array(WALL_RES*WALL_RES));
+let wallFloating = [0,1,2,3,4,5].map(()=>new Uint8Array(WALL_RES*WALL_RES));
+const wallCanvases = [0,1,2,3,4,5].map(()=>{ const c=document.createElement('canvas'); c.width=WALL_RES; c.height=WALL_RES; return c; });
+const floorCanvas = document.createElement('canvas'); floorCanvas.width=FLOOR_RES; floorCanvas.height=FLOOR_RES;
 const floorCtx = floorCanvas.getContext('2d');
-
-// Orbit & Pinch state (FIXED natural horizontal drag!)
-const orbit = { yaw: 0.62, pitch: 0.66, dist: 1.0, down: false, lx: 0, ly: 0, pinchDist: 0 };
-
+const orbit = { yaw:0.62, pitch:0.66, dist:1.0, down:false, lx:0, ly:0, pinchDist:0 };
 let pendingUpdateInfo = null;
 
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg; el.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove('show'), 2500);
 }
-
 function kelvinToRGB(k) {
-  const t = k / 100;
-  let r, g, b;
-  if (t <= 66) {
-    r = 255; g = 99.4708 * Math.log(t) - 161.1196;
-    b = t <= 19 ? 0 : 138.5177 * Math.log(t - 10) - 305.0448;
-  } else {
-    r = 329.6987 * Math.pow(t - 60, -0.1332);
-    g = 288.1221 * Math.pow(t - 60, -0.0755); b = 255;
-  }
+  const t = k/100; let r,g,b;
+  if (t<=66){ r=255; g=99.4708*Math.log(t)-161.1196; b=t<=19?0:138.5177*Math.log(t-10)-305.0448; }
+  else { r=329.6987*Math.pow(t-60,-0.1332); g=288.1221*Math.pow(t-60,-0.0755); b=255; }
   return [Math.max(0,Math.min(255,Math.round(r))), Math.max(0,Math.min(255,Math.round(g))), Math.max(0,Math.min(255,Math.round(b)))];
 }
-
-function isAndroid() { return typeof window.AndroidBridge !== 'undefined' && window.AndroidBridge !== null; }
-
-function saveDataUrl(fn, dataUrl, mime) {
-  if (isAndroid() && typeof window.AndroidBridge.saveBase64File === 'function') {
-    const ok = window.AndroidBridge.saveBase64File(fn, dataUrl.split(',')[1] || '', mime);
-    toast(ok ? `Saved to Downloads/ShadowBoxPro/${fn}` : 'Save failed');
-    return;
-  }
-  const a = document.createElement('a'); a.href = dataUrl; a.download = fn;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  toast(`Downloaded ${fn}`);
+function isAndroid(){ return typeof window.AndroidBridge!=='undefined' && window.AndroidBridge!==null; }
+function saveDataUrl(fn,url,mime){
+  if(isAndroid()&&window.AndroidBridge.saveBase64File){ toast(window.AndroidBridge.saveBase64File(fn,url.split(',')[1]||'',mime)?`Saved: ${fn}`:'Save failed'); return; }
+  const a=document.createElement('a'); a.href=url; a.download=fn; document.body.appendChild(a); a.click(); document.body.removeChild(a); toast(`Downloaded ${fn}`);
 }
-
-function shareDataUrl(fn, dataUrl, mime) {
-  if (isAndroid() && typeof window.AndroidBridge.shareBase64File === 'function') {
-    window.AndroidBridge.shareBase64File(fn, dataUrl.split(',')[1] || '', mime);
-    return;
-  }
-  saveDataUrl(fn, dataUrl, mime);
+function shareDataUrl(fn,url,mime){
+  if(isAndroid()&&window.AndroidBridge.shareBase64File){ window.AndroidBridge.shareBase64File(fn,url.split(',')[1]||'',mime); return; }
+  saveDataUrl(fn,url,mime);
 }
 
 // =========================================================================
-// GEOMETRY HELPERS (Square / Rectangle / Hexagon walls)
+// GEOMETRY, PRESETS, MASK, WALLS (with Pillar-Free Clean Shadow Mode!)
 // =========================================================================
 function getWallSpecs() {
-  const W = state.boxW;
-  const D = state.boxShape === 'rect' ? state.boxD : state.boxW;
+  const W = state.boxW, D = state.boxShape==='rect' ? state.boxD : state.boxW;
   if (state.boxShape === 'hex') {
-    const R = W * 0.56;
-    const specs = [];
-    for (let i = 0; i < 6; i++) {
-      const a0 = (i * Math.PI) / 3 - Math.PI / 6;
-      const a1 = ((i + 1) * Math.PI) / 3 - Math.PI / 6;
-      const p0 = [R * Math.cos(a0), R * Math.sin(a0)];
-      const p1 = [R * Math.cos(a1), R * Math.sin(a1)];
-      const wLen = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
-      specs.push({ id: i, name: `SIDE ${i+1}`, widthMm: wLen, p0, p1 });
+    const R = W*0.56, sp=[];
+    for(let i=0;i<6;i++){
+      const a0=i*Math.PI/3-Math.PI/6, a1=(i+1)*Math.PI/3-Math.PI/6;
+      const p0=[R*Math.cos(a0),R*Math.sin(a0)], p1=[R*Math.cos(a1),R*Math.sin(a1)];
+      sp.push({ id:i, name:`SIDE ${i+1}`, widthMm:Math.hypot(p1[0]-p0[0],p1[1]-p0[1]), p0, p1 });
     }
-    return specs;
+    return sp;
   }
   return [
-    { id: 0, name: 'FRONT (+Z)', widthMm: W, p0: [-W/2,  D/2], p1: [ W/2,  D/2] },
-    { id: 1, name: 'RIGHT (+X)', widthMm: D, p0: [ W/2,  D/2], p1: [ W/2, -D/2] },
-    { id: 2, name: 'BACK (-Z)',  widthMm: W, p0: [ W/2, -D/2], p1: [-W/2, -D/2] },
-    { id: 3, name: 'LEFT (-X)',  widthMm: D, p0: [-W/2, -D/2], p1: [-W/2,  D/2] }
+    { id:0, name:'FRONT (+Z)', widthMm:W, p0:[-W/2, D/2], p1:[ W/2, D/2] },
+    { id:1, name:'RIGHT (+X)', widthMm:D, p0:[ W/2, D/2], p1:[ W/2,-D/2] },
+    { id:2, name:'BACK (-Z)',  widthMm:W, p0:[ W/2,-D/2], p1:[-W/2,-D/2] },
+    { id:3, name:'LEFT (-X)',  widthMm:D, p0:[-W/2,-D/2], p1:[-W/2, D/2] }
   ];
 }
 
-// =========================================================================
-// PRESETS & MASK
-// =========================================================================
 function drawPreset(ctx, name, sz) {
-  ctx.save(); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,sz,sz);
-  ctx.fillStyle = '#000'; ctx.strokeStyle = '#000';
-  ctx.translate(sz/2, sz/2); ctx.scale(sz/512, sz/512);
-  if (name === 'guardian') {
-    ctx.beginPath(); ctx.moveTo(-18,-50); ctx.quadraticCurveTo(-110,-85,-185,-15);
-    ctx.quadraticCurveTo(-130,5,-90,45); ctx.quadraticCurveTo(-145,75,-195,135);
-    ctx.quadraticCurveTo(-110,120,-45,65); ctx.lineTo(-10,-10); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.arc(0,-110,32,0,Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-26,-125); ctx.lineTo(0,-195); ctx.lineTo(26,-125); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.fillStyle='#fff'; ctx.fillRect(0,0,sz,sz); ctx.fillStyle='#000'; ctx.strokeStyle='#000';
+  ctx.translate(sz/2,sz/2); ctx.scale(sz/512,sz/512);
+  if(name==='guardian'){
+    ctx.beginPath(); ctx.moveTo(-18,-50); ctx.quadraticCurveTo(-110,-85,-185,-15); ctx.quadraticCurveTo(-130,5,-90,45); ctx.quadraticCurveTo(-145,75,-195,135); ctx.quadraticCurveTo(-110,120,-45,65); ctx.lineTo(-10,-10); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(0,-110,32,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.moveTo(-26,-125); ctx.lineTo(0,-195); ctx.lineTo(26,-125); ctx.closePath(); ctx.fill();
     ctx.lineWidth=14; ctx.beginPath(); ctx.arc(0,-110,62,0,Math.PI*2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-48,-72); ctx.lineTo(48,-72); ctx.lineTo(32,32); ctx.lineTo(-32,32); ctx.closePath(); ctx.fill();
-    ctx.lineWidth=26; ctx.lineCap='round'; ctx.lineJoin='round';
-    ctx.beginPath(); ctx.moveTo(40,-58); ctx.lineTo(108,-95); ctx.lineTo(138,-148); ctx.stroke();
-    ctx.beginPath(); ctx.arc(155,-172,36,0,Math.PI*2); ctx.fill();
-    ctx.lineWidth=12; ctx.beginPath(); ctx.moveTo(118,-125); ctx.lineTo(185,-205); ctx.stroke();
+    ctx.lineWidth=26; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath(); ctx.moveTo(40,-58); ctx.lineTo(108,-95); ctx.lineTo(138,-148); ctx.stroke();
+    ctx.beginPath(); ctx.arc(155,-172,36,0,Math.PI*2); ctx.fill(); ctx.lineWidth=12; ctx.beginPath(); ctx.moveTo(118,-125); ctx.lineTo(185,-205); ctx.stroke();
     ctx.lineWidth=24; ctx.beginPath(); ctx.moveTo(-42,-55); ctx.lineTo(-105,-20); ctx.lineTo(-148,22); ctx.stroke();
     ctx.lineWidth=30; ctx.beginPath(); ctx.moveTo(-22,24); ctx.lineTo(-75,118); ctx.lineTo(-115,185); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(22,24); ctx.lineTo(95,92); ctx.lineTo(148,178); ctx.stroke();
     ctx.lineWidth=18; ctx.beginPath(); ctx.moveTo(-18,18); ctx.bezierCurveTo(-150,15,-210,-140,-125,-190); ctx.bezierCurveTo(-75,-215,-60,-165,-88,-145); ctx.stroke();
-  } else if (name === 'lotus') {
-    for (let i=0;i<8;i++){ ctx.save(); ctx.rotate(i*Math.PI/4); ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(48,-95,0,-205); ctx.quadraticCurveTo(-48,-95,0,0); ctx.fill(); ctx.restore(); }
-    ctx.fillStyle='#fff';
-    for (let i=0;i<8;i++){ ctx.save(); ctx.rotate(i*Math.PI/4+Math.PI/8); ctx.beginPath(); ctx.moveTo(0,-18); ctx.quadraticCurveTo(22,-75,0,-135); ctx.quadraticCurveTo(-22,-75,0,-18); ctx.fill(); ctx.restore(); }
-    ctx.fillStyle='#000'; ctx.beginPath(); ctx.arc(0,0,42,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,20,0,Math.PI*2); ctx.fill();
-  } else if (name === 'wolf') {
-    ctx.beginPath(); ctx.arc(0,-10,185,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(46,-42,148,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#000';
+  } else if(name==='lotus'){
+    for(let i=0;i<8;i++){ ctx.save(); ctx.rotate(i*Math.PI/4); ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(48,-95,0,-205); ctx.quadraticCurveTo(-48,-95,0,0); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle='#fff'; for(let i=0;i<8;i++){ ctx.save(); ctx.rotate(i*Math.PI/4+Math.PI/8); ctx.beginPath(); ctx.moveTo(0,-18); ctx.quadraticCurveTo(22,-75,0,-135); ctx.quadraticCurveTo(-22,-75,0,-18); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle='#000'; ctx.beginPath(); ctx.arc(0,0,42,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,20,0,Math.PI*2); ctx.fill();
+  } else if(name==='wolf'){
+    ctx.beginPath(); ctx.arc(0,-10,185,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(46,-42,148,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#000';
     ctx.beginPath(); ctx.moveTo(-175,110); ctx.lineTo(-90,40); ctx.lineTo(-20,75); ctx.lineTo(50,15); ctx.lineTo(155,110); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(-35,35); ctx.lineTo(-15,-55); ctx.lineTo(8,-98); ctx.lineTo(25,-58); ctx.lineTo(42,-102); ctx.lineTo(44,-45); ctx.lineTo(82,-25); ctx.lineTo(55,-2); ctx.lineTo(68,42); ctx.closePath(); ctx.fill();
-  } else if (name === 'heart') {
+  } else if(name==='heart'){
     ctx.beginPath(); ctx.moveTo(0,165); ctx.bezierCurveTo(-220,35,-210,-170,-85,-170); ctx.bezierCurveTo(-20,-170,0,-105,0,-90); ctx.bezierCurveTo(0,-105,20,-170,85,-170); ctx.bezierCurveTo(210,-170,220,35,0,165); ctx.fill();
     ctx.fillStyle='#fff'; ctx.beginPath(); ctx.moveTo(0,98); ctx.bezierCurveTo(-125,22,-120,-102,-50,-102); ctx.bezierCurveTo(-12,-102,0,-66,0,-54); ctx.bezierCurveTo(0,-66,12,-102,50,-102); ctx.bezierCurveTo(120,-102,125,22,0,98); ctx.fill();
-  } else if (name === 'mandala') {
-    ctx.lineWidth=14; ctx.beginPath(); ctx.arc(0,0,192,0,Math.PI*2); ctx.stroke();
-    ctx.lineWidth=8; ctx.beginPath(); ctx.arc(0,0,130,0,Math.PI*2); ctx.stroke();
-    for (let i=0;i<12;i++){ ctx.save(); ctx.rotate(i*Math.PI/6); ctx.beginPath(); ctx.moveTo(0,-35); ctx.quadraticCurveTo(38,-115,0,-190); ctx.quadraticCurveTo(-38,-115,0,-35); ctx.lineWidth=11; ctx.stroke(); ctx.beginPath(); ctx.arc(0,-158,12,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+  } else if(name==='mandala'){
+    ctx.lineWidth=14; ctx.beginPath(); ctx.arc(0,0,192,0,Math.PI*2); ctx.stroke(); ctx.lineWidth=8; ctx.beginPath(); ctx.arc(0,0,130,0,Math.PI*2); ctx.stroke();
+    for(let i=0;i<12;i++){ ctx.save(); ctx.rotate(i*Math.PI/6); ctx.beginPath(); ctx.moveTo(0,-35); ctx.quadraticCurveTo(38,-115,0,-190); ctx.quadraticCurveTo(-38,-115,0,-35); ctx.lineWidth=11; ctx.stroke(); ctx.beginPath(); ctx.arc(0,-158,12,0,Math.PI*2); ctx.fill(); ctx.restore(); }
     ctx.beginPath(); ctx.arc(0,0,34,0,Math.PI*2); ctx.fill();
   } else {
     [-1,1].forEach(d=>{ ctx.save(); ctx.scale(d,1); ctx.beginPath(); ctx.moveTo(8,-22); ctx.bezierCurveTo(115,-185,225,-115,175,-10); ctx.bezierCurveTo(145,45,65,25,14,15); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(12,18); ctx.bezierCurveTo(125,35,175,145,78,178); ctx.bezierCurveTo(25,195,12,110,8,25); ctx.closePath(); ctx.fill(); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.ellipse(98,-68,34,22,-0.45,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.ellipse(76,98,24,34,0.35,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#000'; ctx.restore(); });
@@ -924,898 +917,515 @@ function drawPreset(ctx, name, sz) {
 }
 
 function drawCustomText(ctx, text, sz) {
-  ctx.fillStyle='#fff'; ctx.fillRect(0,0,sz,sz);
-  ctx.fillStyle='#000'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  const c = text.trim() || 'SHADOW';
-  const fs = Math.min(190, Math.max(50, Math.floor(380 / Math.max(2.2, c.length * 0.6))));
-  ctx.font = `800 ${fs}px sans-serif`; ctx.fillText(c, sz/2, sz/2 - 6);
-  ctx.strokeStyle='#000'; ctx.lineWidth=16; ctx.beginPath(); ctx.arc(sz/2, sz/2, sz*0.43, 0, Math.PI*2); ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,sz,sz); ctx.fillStyle='#000'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  const c = text.trim()||'SHADOW', fs = Math.min(190, Math.max(50, Math.floor(380/Math.max(2.2, c.length*0.6))));
+  ctx.font=`800 ${fs}px sans-serif`; ctx.fillText(c, sz/2, sz/2-6);
+  ctx.strokeStyle='#000'; ctx.lineWidth=16; ctx.beginPath(); ctx.arc(sz/2,sz/2,sz*0.43,0,Math.PI*2); ctx.stroke();
 }
 
 function rebuildMask() {
-  const tmp = document.createElement('canvas'); tmp.width = MASK_RES; tmp.height = MASK_RES;
-  const tctx = tmp.getContext('2d', { willReadFrequently: true });
+  const tmp=document.createElement('canvas'); tmp.width=MASK_RES; tmp.height=MASK_RES;
+  const tctx=tmp.getContext('2d',{willReadFrequently:true});
   tctx.fillStyle='#fff'; tctx.fillRect(0,0,MASK_RES,MASK_RES);
-  tctx.save(); tctx.translate(MASK_RES/2, MASK_RES/2); tctx.rotate(state.artRotate * Math.PI/180);
-  const sc = state.artScale / 100; tctx.scale(sc, sc); tctx.translate(-MASK_RES/2, -MASK_RES/2);
-  if (state.uploadedImg) {
-    const img = state.uploadedImg, r = Math.min(MASK_RES/img.width, MASK_RES/img.height);
-    const dw = img.width*r, dh = img.height*r;
-    tctx.drawImage(img, (MASK_RES-dw)/2, (MASK_RES-dh)/2, dw, dh);
-  } else if (state.customText) drawCustomText(tctx, state.customText, MASK_RES);
-  else drawPreset(tctx, state.preset, MASK_RES);
+  tctx.save(); tctx.translate(MASK_RES/2,MASK_RES/2); tctx.rotate(state.artRotate*Math.PI/180);
+  const sc=state.artScale/100; tctx.scale(sc,sc); tctx.translate(-MASK_RES/2,-MASK_RES/2);
+  if(state.uploadedImg){ const im=state.uploadedImg, r=Math.min(MASK_RES/im.width,MASK_RES/im.height); tctx.drawImage(im,(MASK_RES-im.width*r)/2,(MASK_RES-im.height*r)/2,im.width*r,im.height*r); }
+  else if(state.customText) drawCustomText(tctx,state.customText,MASK_RES);
+  else drawPreset(tctx,state.preset,MASK_RES);
   tctx.restore();
 
-  const imgData = tctx.getImageData(0,0,MASK_RES,MASK_RES);
-  const d = imgData.data;
-  const gray = new Float32Array(MASK_RES * MASK_RES);
-  const cf = state.contrast / 100;
-  for (let i=0;i<MASK_RES*MASK_RES;i++){
-    const p=i*4; let l = d[p+3]<40 ? 255 : (0.299*d[p]+0.587*d[p+1]+0.114*d[p+2]);
-    gray[i] = Math.max(0, Math.min(255, (l-128)*cf + 128));
-  }
-  const out = new Uint8Array(MASK_RES * MASK_RES);
-  if (state.artMode === 'edge') {
-    for (let y=1;y<MASK_RES-1;y++) for (let x=1;x<MASK_RES-1;x++){
-      const i = y*MASK_RES+x;
-      const gx = -gray[i-MASK_RES-1]+gray[i-MASK_RES+1]-2*gray[i-1]+2*gray[i+1]-gray[i+MASK_RES-1]+gray[i+MASK_RES+1];
-      const gy = -gray[i-MASK_RES-1]-2*gray[i-MASK_RES]-gray[i-MASK_RES+1]+gray[i+MASK_RES-1]+2*gray[i+MASK_RES]+gray[i+MASK_RES+1];
-      out[i] = Math.hypot(gx,gy) > (255-state.threshold)*0.75 ? 1 : 0;
-    }
-  } else if (state.artMode === 'portrait') {
-    for (let y=0;y<MASK_RES;y++) for (let x=0;x<MASK_RES;x++){
+  const imgData=tctx.getImageData(0,0,MASK_RES,MASK_RES), d=imgData.data, gray=new Float32Array(MASK_RES*MASK_RES), cf=state.contrast/100;
+  for(let i=0;i<MASK_RES*MASK_RES;i++){ const p=i*4; const l=d[p+3]<40?255:(0.299*d[p]+0.587*d[p+1]+0.114*d[p+2]); gray[i]=Math.max(0,Math.min(255,(l-128)*cf+128)); }
+  const out=new Uint8Array(MASK_RES*MASK_RES);
+  if(state.artMode==='edge'){
+    for(let y=1;y<MASK_RES-1;y++) for(let x=1;x<MASK_RES-1;x++){
       const i=y*MASK_RES+x;
-      const l = (gray[Math.max(0,y-6)*MASK_RES+x]+gray[Math.min(MASK_RES-1,y+6)*MASK_RES+x]+gray[y*MASK_RES+Math.max(0,x-6)]+gray[y*MASK_RES+Math.min(MASK_RES-1,x+6)])*0.25;
-      out[i] = (gray[i]*0.65 + (gray[i]-l+128)*0.35) < state.threshold ? 1 : 0;
+      const gx=-gray[i-MASK_RES-1]+gray[i-MASK_RES+1]-2*gray[i-1]+2*gray[i+1]-gray[i+MASK_RES-1]+gray[i+MASK_RES+1];
+      const gy=-gray[i-MASK_RES-1]-2*gray[i-MASK_RES]-gray[i-MASK_RES+1]+gray[i+MASK_RES-1]+2*gray[i+MASK_RES]+gray[i+MASK_RES+1];
+      out[i]=Math.hypot(gx,gy)>(255-state.threshold)*0.75?1:0;
     }
-  } else {
-    for (let i=0;i<MASK_RES*MASK_RES;i++) out[i] = gray[i] < state.threshold ? 1 : 0;
-  }
-
-  if (state.smooth) {
-    const sm = new Uint8Array(MASK_RES * MASK_RES);
-    for (let y=1;y<MASK_RES-1;y++) for (let x=1;x<MASK_RES-1;x++){
-      const i=y*MASK_RES+x;
-      const s = out[i-MASK_RES-1]+out[i-MASK_RES]+out[i-MASK_RES+1]+out[i-1]+out[i]+out[i+1]+out[i+MASK_RES-1]+out[i+MASK_RES]+out[i+MASK_RES+1];
-      sm[i] = s >= 5 ? 1 : 0;
+  } else if(state.artMode==='portrait'){
+    for(let y=0;y<MASK_RES;y++) for(let x=0;x<MASK_RES;x++){
+      const i=y*MASK_RES+x, l=(gray[Math.max(0,y-6)*MASK_RES+x]+gray[Math.min(MASK_RES-1,y+6)*MASK_RES+x]+gray[y*MASK_RES+Math.max(0,x-6)]+gray[y*MASK_RES+Math.min(MASK_RES-1,x+6)])*0.25;
+      out[i]=(gray[i]*0.65+(gray[i]-l+128)*0.35)<state.threshold?1:0;
     }
-    maskBits = sm;
-  } else maskBits = out;
+  } else { for(let i=0;i<MASK_RES*MASK_RES;i++) out[i]=gray[i]<state.threshold?1:0; }
 
-  if (state.invert) for (let i=0;i<maskBits.length;i++) maskBits[i] = 1 - maskBits[i];
-
-  for (let i=0;i<MASK_RES*MASK_RES;i++){
-    const p=i*4, c = maskBits[i] ? 18 : 246;
-    d[p]=c; d[p+1]=c; d[p+2]=c; d[p+3]=255;
-  }
-  maskCtx.putImageData(imgData, 0, 0);
-  const mini = document.getElementById('mask-mini');
-  if (mini) { const mc = mini.getContext('2d'); mc.clearRect(0,0,96,96); mc.drawImage(maskCanvas,0,0,96,96); }
+  if(state.smooth){
+    const sm=new Uint8Array(MASK_RES*MASK_RES);
+    for(let y=1;y<MASK_RES-1;y++) for(let x=1;x<MASK_RES-1;x++){
+      const i=y*MASK_RES+x, s=out[i-MASK_RES-1]+out[i-MASK_RES]+out[i-MASK_RES+1]+out[i-1]+out[i]+out[i+1]+out[i+MASK_RES-1]+out[i+MASK_RES]+out[i+MASK_RES+1];
+      sm[i]=s>=5?1:0;
+    }
+    maskBits=sm;
+  } else maskBits=out;
+  if(state.invert) for(let i=0;i<maskBits.length;i++) maskBits[i]=1-maskBits[i];
+  for(let i=0;i<MASK_RES*MASK_RES;i++){ const p=i*4, c=maskBits[i]?18:246; d[p]=c; d[p+1]=c; d[p+2]=c; d[p+3]=255; }
+  maskCtx.putImageData(imgData,0,0);
+  const mini=document.getElementById('mask-mini'); if(mini){ const mc=mini.getContext('2d'); mc.clearRect(0,0,96,96); mc.drawImage(maskCanvas,0,0,96,96); }
 }
 
 function sampleMaskTable(xT, zT) {
-  const half = (state.shadowAreaCm * 10) / 2;
-  const u = (xT / (2*half)) + 0.5, v = (zT / (2*half)) + 0.5;
-  if (u<0 || u>=1 || v<0 || v>=1) return 0;
+  const half = (state.shadowAreaCm*10)/2;
+  const u = (xT/(2*half))+0.5, v = (zT/(2*half))+0.5;
+  if(u<0||u>=1||v<0||v>=1) return 0;
   return maskBits[Math.floor(v*(MASK_RES-1))*MASK_RES + Math.floor(u*(MASK_RES-1))];
 }
 
 function rebuildWalls() {
-  const specs = getWallSpecs();
-  const H = state.boxH, hL = (state.lightHeightPct/100)*H, border = state.borderMm;
-
+  const specs=getWallSpecs(), H=state.boxH, hL=(state.lightHeightPct/100)*H, border=state.borderMm;
   specs.forEach(sp => {
-    const arr = wallData[sp.id], fl = wallFloating[sp.id];
-    fl.fill(0);
-    for (let r=0; r<WALL_RES; r++) {
-      const yMm = (1 - r/(WALL_RES-1)) * H;
-      for (let c=0; c<WALL_RES; c++) {
-        const u = c/(WALL_RES-1);
-        const xLoc = u * sp.widthMm;
-        const xP = sp.p0[0] + (sp.p1[0]-sp.p0[0])*u;
-        const zP = sp.p0[1] + (sp.p1[1]-sp.p0[1])*u;
-        const inFrame = (yMm <= border) || (xLoc <= border) || (xLoc >= sp.widthMm-border)
-                     || (state.topRim && yMm >= H - Math.max(2.4, border*0.72));
-        let isPaper = 0;
-        if (inFrame) isPaper = 1;
-        else if (yMm < hL - 0.8) {
-          const t = hL / (hL - yMm);
-          isPaper = sampleMaskTable(xP*t, zP*t);
-        }
-        arr[r*WALL_RES+c] = isPaper;
+    const arr=wallData[sp.id], fl=wallFloating[sp.id]; fl.fill(0);
+    for(let r=0;r<WALL_RES;r++){
+      const yMm=(1-r/(WALL_RES-1))*H;
+      for(let c=0;c<WALL_RES;c++){
+        const u=c/(WALL_RES-1), xLoc=u*sp.widthMm;
+        const xP=sp.p0[0]+(sp.p1[0]-sp.p0[0])*u, zP=sp.p0[1]+(sp.p1[1]-sp.p0[1])*u;
+        const inBottom = yMm <= border;
+        const inCorner = state.cornerPillars && (xLoc <= border || xLoc >= sp.widthMm - border);
+        const inTop    = state.topRim && yMm >= H - Math.max(2.2, border * 0.72);
+        let isPaper=0;
+        if(inBottom || inCorner || inTop) isPaper=1;
+        else if(yMm < hL - 0.8){ const t=hL/(hL-yMm); isPaper=sampleMaskTable(xP*t, zP*t); }
+        arr[r*WALL_RES+c]=isPaper;
       }
     }
     detectAndBridgeIslands(arr, fl, WALL_RES, sp.widthMm);
-
-    const wctx = wallCanvases[sp.id].getContext('2d');
-    const img = wctx.createImageData(WALL_RES, WALL_RES);
-    for (let i=0;i<WALL_RES*WALL_RES;i++){
+    const wc=wallCanvases[sp.id].getContext('2d'), img=wc.createImageData(WALL_RES,WALL_RES);
+    for(let i=0;i<WALL_RES*WALL_RES;i++){
       const p=i*4;
-      if (arr[i]===1) {
-        if (state.highlightIslands && fl[i]===1 && !state.bridges) {
-          img.data[p]=239; img.data[p+1]=68; img.data[p+2]=68; img.data[p+3]=255;
-        } else {
-          img.data[p]=246; img.data[p+1]=242; img.data[p+2]=234; img.data[p+3]=255;
-        }
+      if(arr[i]===1){
+        if(state.highlightIslands && fl[i]===1 && state.ohpMode){ img.data[p]=239; img.data[p+1]=68; img.data[p+2]=68; img.data[p+3]=255; }
+        else { img.data[p]=246; img.data[p+1]=242; img.data[p+2]=234; img.data[p+3]=255; }
       } else img.data[p+3]=0;
     }
-    wctx.putImageData(img, 0, 0);
+    wc.putImageData(img,0,0);
   });
 }
 
 function detectAndBridgeIslands(arr, fl, res, wMm) {
-  const vis = new Uint8Array(res*res), q = new Int32Array(res*res);
-  let qh=0, qt=0;
-  const push = i => { if (!vis[i] && arr[i]===1) { vis[i]=1; q[qt++]=i; } };
-  for (let c=0;c<res;c++){ push(c); push((res-1)*res+c); push(c*res); push(c*res+res-1); }
-  while (qh<qt){
+  const vis=new Uint8Array(res*res), q=new Int32Array(res*res); let qh=0, qt=0;
+  const push=i=>{ if(!vis[i]&&arr[i]===1){ vis[i]=1; q[qt++]=i; } };
+  // Seed from bottom row (always connected!) + sides if pillars ON + top if rim ON
+  for(let c=0;c<res;c++) push((res-1)*res+c);
+  if(state.cornerPillars) for(let r=0;r<res;r++){ push(r*res); push(r*res+res-1); }
+  if(state.topRim) for(let c=0;c<res;c++) push(c);
+  while(qh<qt){
     const k=q[qh++], r=Math.floor(k/res), c=k%res;
-    if (r>0) push(k-res); if (r<res-1) push(k+res); if (c>0) push(k-1); if (c<res-1) push(k+1);
+    if(r>0) push(k-res); if(r<res-1) push(k+res); if(c>0) push(k-1); if(c<res-1) push(k+1);
   }
-  const thick = Math.max(1, Math.round(((state.bridgeMm/2)/wMm)*res));
-  for (let r=1;r<res-1;r++) for (let c=1;c<res-1;c++){
-    const s = r*res+c;
-    if (arr[s]===1 && !vis[s]) {
+  const addBridgesNow = !state.ohpMode;
+  const thick=Math.max(1, Math.round(((state.bridgeMm/2)/wMm)*res));
+  for(let r=1;r<res-1;r++) for(let c=1;c<res-1;c++){
+    const s=r*res+c;
+    if(arr[s]===1 && !vis[s]){
       const iq=[s]; vis[s]=1; let bR=r, bC=c;
-      for (let h=0;h<iq.length;h++){
-        const k=iq[h], kr=Math.floor(k/res), kc=k%res;
-        fl[k]=1;
-        if (kr>bR){ bR=kr; bC=kc; }
-        [k-res,k+res,k-1,k+1].forEach(n=>{ if(n>=0 && n<res*res && arr[n]===1 && !vis[n]){ vis[n]=1; iq.push(n); } });
+      for(let h=0;h<iq.length;h++){
+        const k=iq[h], kr=Math.floor(k/res), kc=k%res; fl[k]=1;
+        if(kr>bR){ bR=kr; bC=kc; }
+        [k-res,k+res,k-1,k+1].forEach(n=>{ if(n>=0&&n<res*res&&arr[n]===1&&!vis[n]){ vis[n]=1; iq.push(n); } });
       }
-      if (state.bridges && iq.length>=6) {
-        for (let br=bR; br<res; br++) {
+      if(addBridgesNow && iq.length>=6){
+        for(let br=bR;br<res;br++){
           let hit=false;
-          for (let t=-thick; t<=thick; t++){
-            const cc = Math.min(res-1, Math.max(0, bC+t));
-            if (br>bR+2 && arr[br*res+cc]===1) hit=true;
+          for(let t=-thick;t<=thick;t++){
+            const cc=Math.min(res-1,Math.max(0,bC+t));
+            if(br>bR+2&&arr[br*res+cc]===1) hit=true;
             arr[br*res+cc]=1; vis[br*res+cc]=1;
           }
-          if (hit) break;
+          if(hit) break;
         }
       }
     }
   }
 }
 
-// =========================================================================
-// RAY-TRACED FLOOR SHADOW + 3D PERSPECTIVE RENDERER (FIXED ORBIT!)
-// =========================================================================
-function rayIntersectSegment2D(dx, dz, p0, p1) {
-  // Ray from (0,0) -> (dx,dz) intersecting segment p0->p1
-  const sx = p1[0]-p0[0], sz = p1[1]-p0[1];
-  const denom = dx*sz - dz*sx;
-  if (Math.abs(denom) < 1e-6) return null;
-  const t = (p0[0]*sz - p0[1]*sx) / denom;
-  const u = (p0[0]*dz - p0[1]*dx) / denom;
-  if (t > 0 && t < 1 && u >= 0 && u <= 1) return { t, u };
-  return null;
+function rayIntersectSegment2D(dx,dz,p0,p1){
+  const sx=p1[0]-p0[0], sz=p1[1]-p0[1], denom=dx*sz-dz*sx;
+  if(Math.abs(denom)<1e-6) return null;
+  const t=(p0[0]*sz-p0[1]*sx)/denom, u=(p0[0]*dz-p0[1]*dx)/denom;
+  return (t>0&&t<1&&u>=0&&u<=1) ? {t,u} : null;
 }
 
 function rebuildFloorShadow() {
-  const img = floorCtx.createImageData(FLOOR_RES, FLOOR_RES);
-  const d = img.data;
-  const specs = getWallSpecs();
-  const H = state.boxH, hL = (state.lightHeightPct/100)*H;
-  const half = (state.shadowAreaCm*10)*0.58;
-  const [lr,lg,lb] = kelvinToRGB(state.kelvin);
-  const bri = state.ledOn ? state.brightness/100 : 0;
-  const leak = 1 - state.paperOpacity/100;
-
-  for (let row=0; row<FLOOR_RES; row++){
-    const zT = ((row/(FLOOR_RES-1))-0.5)*2*half;
-    for (let col=0; col<FLOOR_RES; col++){
-      const xT = ((col/(FLOOR_RES-1))-0.5)*2*half;
-      const o = (row*FLOOR_RES+col)*4;
-      if (!state.ledOn){ d[o]=11; d[o+1]=14; d[o+2]=20; d[o+3]=255; continue; }
-
-      const dist2 = xT*xT + zT*zT + hL*hL;
-      const normD = Math.hypot(xT,zT)/half;
-      const vig = normD>=0.98 ? 0 : Math.max(0, 1 - Math.pow(normD/0.98, 2.2));
-      let I = Math.min(1.25, ((hL*hL*2.4)/(dist2+hL*hL*0.45))*1.45+0.14)*vig*bri;
-
-      let bestT = 1.0, bestHit = null, bestW = -1;
-      for (let i=0; i<specs.length; i++){
-        const hit = rayIntersectSegment2D(xT, zT, specs[i].p0, specs[i].p1);
-        if (hit && hit.t < bestT) { bestT = hit.t; bestHit = hit; bestW = specs[i].id; }
-      }
-      let block = 0;
-      if (bestHit) {
-        const yHit = hL*(1 - bestHit.t);
-        if (yHit>=0 && yHit<=H) {
-          const fx = Math.min(WALL_RES-1.001, Math.max(0, bestHit.u*(WALL_RES-1)));
-          const fy = Math.min(WALL_RES-1.001, Math.max(0, (1-yHit/H)*(WALL_RES-1)));
+  const img=floorCtx.createImageData(FLOOR_RES,FLOOR_RES), d=img.data;
+  const specs=getWallSpecs(), H=state.boxH, hL=(state.lightHeightPct/100)*H, half=(state.shadowAreaCm*10)*0.58;
+  const [lr,lg,lb]=kelvinToRGB(state.kelvin), bri=state.ledOn?state.brightness/100:0, leak=1-state.paperOpacity/100;
+  for(let row=0;row<FLOOR_RES;row++){
+    const zT=((row/(FLOOR_RES-1))-0.5)*2*half;
+    for(let col=0;col<FLOOR_RES;col++){
+      const xT=((col/(FLOOR_RES-1))-0.5)*2*half, o=(row*FLOOR_RES+col)*4;
+      if(!state.ledOn){ d[o]=8; d[o+1]=10; d[o+2]=15; d[o+3]=255; continue; }
+      const dist2=xT*xT+zT*zT+hL*hL, normD=Math.hypot(xT,zT)/half;
+      const vig=normD>=0.98?0:Math.max(0,1-Math.pow(normD/0.98,2.2));
+      let I=Math.min(1.25,((hL*hL*2.4)/(dist2+hL*hL*0.45))*1.45+0.14)*vig*bri;
+      let bestT=1, bestHit=null, bestW=-1;
+      for(let i=0;i<specs.length;i++){ const h=rayIntersectSegment2D(xT,zT,specs[i].p0,specs[i].p1); if(h&&h.t<bestT){ bestT=h.t; bestHit=h; bestW=specs[i].id; } }
+      let block=0;
+      if(bestHit){
+        const yH=hL*(1-bestHit.t);
+        if(yH>=0&&yH<=H){
+          const fx=Math.min(WALL_RES-1.001,Math.max(0,bestHit.u*(WALL_RES-1)));
+          const fy=Math.min(WALL_RES-1.001,Math.max(0,(1-yH/H)*(WALL_RES-1)));
           const x0=fx|0, y0=fy|0, dx=fx-x0, dy=fy-y0, wd=wallData[bestW];
-          block = (wd[y0*WALL_RES+x0]*(1-dx)+wd[y0*WALL_RES+x0+1]*dx)*(1-dy)
-                + (wd[(y0+1)*WALL_RES+x0]*(1-dx)+wd[(y0+1)*WALL_RES+x0+1]*dx)*dy;
+          block=(wd[y0*WALL_RES+x0]*(1-dx)+wd[y0*WALL_RES+x0+1]*dx)*(1-dy)+(wd[(y0+1)*WALL_RES+x0]*(1-dx)+wd[(y0+1)*WALL_RES+x0+1]*dx)*dy;
         }
       }
-      if (block>0) I *= (1 - block*(1 - (0.04 + leak*0.25)));
-      d[o] = Math.min(255, Math.round(11 + lr*I*0.92));
-      d[o+1] = Math.min(255, Math.round(14 + lg*I*0.85));
-      d[o+2] = Math.min(255, Math.round(20 + lb*I*0.70));
-      d[o+3] = 255;
+      if(block>0) I*=(1-block*(1-(0.04+leak*0.24)));
+      d[o]=Math.min(255,Math.round(8+lr*I*0.92)); d[o+1]=Math.min(255,Math.round(10+lg*I*0.85)); d[o+2]=Math.min(255,Math.round(15+lb*I*0.70)); d[o+3]=255;
     }
   }
-  floorCtx.putImageData(img, 0, 0);
+  floorCtx.putImageData(img,0,0);
 }
 
-function project3D(x, y, z, cw, ch) {
-  const half = (state.shadowAreaCm*10)*0.58;
-  const scaleBase = Math.min(cw, ch)*0.52 / Math.max(half*0.52, state.boxW*1.45);
-  const cy = Math.cos(orbit.yaw), sy = Math.sin(orbit.yaw);
-  const cp = Math.cos(orbit.pitch), sp = Math.sin(orbit.pitch);
-  const rx = x*cy - z*sy, rz = x*sy + z*cy, ry = y - state.boxH*0.35;
-  const ty = ry*cp - rz*sp, tz = ry*sp + rz*cp;
-  const camD = (state.shadowAreaCm*10)*1.35*orbit.dist;
-  const persp = camD / Math.max(60, camD + tz);
-  return { sx: cw/2 + rx*persp*scaleBase, sy: ch/2 - ty*persp*scaleBase, depth: tz };
+function project3D(x,y,z,cw,ch){
+  const half=(state.shadowAreaCm*10)*0.58, scaleBase=Math.min(cw,ch)*0.52/Math.max(half*0.52,state.boxW*1.45);
+  const cy=Math.cos(orbit.yaw), sy=Math.sin(orbit.yaw), cp=Math.cos(orbit.pitch), sp=Math.sin(orbit.pitch);
+  const rx=x*cy-z*sy, rz=x*sy+z*cy, ry=y-state.boxH*0.35;
+  const ty=ry*cp-rz*sp, tz=ry*sp+rz*cp, camD=(state.shadowAreaCm*10)*1.35*orbit.dist, p=camD/Math.max(60,camD+tz);
+  return { sx:cw/2+rx*p*scaleBase, sy:ch/2-ty*p*scaleBase, depth:tz };
 }
 
-function render3DCanvas() {
-  const c = document.getElementById('canvas-3d'); if (!c) return;
-  const rect = c.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const cw = Math.max(80, Math.round(rect.width*dpr)), ch = Math.max(80, Math.round(rect.height*dpr));
-  if (c.width!==cw || c.height!==ch){ c.width=cw; c.height=ch; }
-  const ctx = c.getContext('2d');
-  ctx.fillStyle='#0b0e14'; ctx.fillRect(0,0,cw,ch);
-
-  const H = state.boxH, hL = (state.lightHeightPct/100)*H;
-  const halfF = (state.shadowAreaCm*10)*0.58;
-
-  if (state.previewMode === 'shadow') {
-    const N = 16, stepF = (halfF*2)/N, stepT = FLOOR_RES/N;
-    for (let j=0;j<N;j++) for (let i=0;i<N;i++){
-      const x0=-halfF+i*stepF, z0=-halfF+j*stepF;
-      const p00=project3D(x0,0,z0,cw,ch), p10=project3D(x0+stepF,0,z0,cw,ch);
-      const p01=project3D(x0,0,z0+stepF,cw,ch), p11=project3D(x0+stepF,0,z0+stepF,cw,ch);
-      drawTexturedTri(ctx,floorCanvas,i*stepT,j*stepT,(i+1)*stepT,j*stepT,i*stepT,(j+1)*stepT,p00.sx,p00.sy,p10.sx,p10.sy,p01.sx,p01.sy);
-      drawTexturedTri(ctx,floorCanvas,(i+1)*stepT,j*stepT,(i+1)*stepT,(j+1)*stepT,i*stepT,(j+1)*stepT,p10.sx,p10.sy,p11.sx,p11.sy,p01.sx,p01.sy);
+function render3DCanvas(){
+  const c=document.getElementById('canvas-3d'); if(!c) return;
+  const rect=c.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+  const cw=Math.max(80,Math.round(rect.width*dpr)), ch=Math.max(80,Math.round(rect.height*dpr));
+  if(c.width!==cw||c.height!==ch){ c.width=cw; c.height=ch; }
+  const ctx=c.getContext('2d'); ctx.fillStyle='#080a0f'; ctx.fillRect(0,0,cw,ch);
+  const H=state.boxH, hL=(state.lightHeightPct/100)*H, halfF=(state.shadowAreaCm*10)*0.58;
+  if(state.previewMode==='shadow'){
+    const N=16, sf=(halfF*2)/N, st=FLOOR_RES/N;
+    for(let j=0;j<N;j++) for(let i=0;i<N;i++){
+      const x0=-halfF+i*sf, z0=-halfF+j*sf;
+      const p00=project3D(x0,0,z0,cw,ch), p10=project3D(x0+sf,0,z0,cw,ch), p01=project3D(x0,0,z0+sf,cw,ch), p11=project3D(x0+sf,0,z0+sf,cw,ch);
+      drawTri(ctx,floorCanvas,i*st,j*st,(i+1)*st,j*st,i*st,(j+1)*st,p00.sx,p00.sy,p10.sx,p10.sy,p01.sx,p01.sy);
+      drawTri(ctx,floorCanvas,(i+1)*st,j*st,(i+1)*st,(j+1)*st,i*st,(j+1)*st,p10.sx,p10.sy,p11.sx,p11.sy,p01.sx,p01.sy);
     }
   }
-
-  const specs = getWallSpecs();
-  const ex = state.previewMode === 'exploded' ? state.boxW*0.58 : 0;
-  const walls = specs.map(sp => {
-    const mx=(sp.p0[0]+sp.p1[0])/2, mz=(sp.p0[1]+sp.p1[1])/2;
-    const len = Math.hypot(mx,mz) || 1;
-    const ox = (mx/len)*ex, oz = (mz/len)*ex;
-    return {
-      id: sp.id, type: 'wall',
-      a:[sp.p0[0]+ox,H,sp.p0[1]+oz], b:[sp.p1[0]+ox,H,sp.p1[1]+oz],
-      c:[sp.p0[0]+ox,0,sp.p0[1]+oz], d:[sp.p1[0]+ox,0,sp.p1[1]+oz],
-      depth: project3D(mx+ox, H/2, mz+oz, cw, ch).depth
-    };
+  const specs=getWallSpecs(), ex=state.previewMode==='exploded'?state.boxW*0.58:0;
+  const walls=specs.map(sp=>{
+    const mx=(sp.p0[0]+sp.p1[0])/2, mz=(sp.p0[1]+sp.p1[1])/2, l=Math.hypot(mx,mz)||1, ox=(mx/l)*ex, oz=(mz/l)*ex;
+    return { id:sp.id, type:'wall', a:[sp.p0[0]+ox,H,sp.p0[1]+oz], b:[sp.p1[0]+ox,H,sp.p1[1]+oz], c:[sp.p0[0]+ox,0,sp.p0[1]+oz], d:[sp.p1[0]+ox,0,sp.p1[1]+oz], depth:project3D(mx+ox,H/2,mz+oz,cw,ch).depth };
   });
-  const items = [...walls, { type:'led', depth: project3D(0,hL*0.6,0,cw,ch).depth }].sort((a,b)=>b.depth-a.depth);
-
-  items.forEach(it => {
-    if (it.type==='led') {
+  [...walls, {type:'led', depth:project3D(0,hL*0.6,0,cw,ch).depth}].sort((a,b)=>b.depth-a.depth).forEach(it=>{
+    if(it.type==='led'){
       const base=project3D(0,0,0,cw,ch), top=project3D(0,hL,0,cw,ch);
-      ctx.strokeStyle='rgba(229,231,235,0.75)'; ctx.lineWidth=Math.max(2,3*dpr);
-      ctx.beginPath(); ctx.moveTo(base.sx,base.sy); ctx.lineTo(top.sx,top.sy); ctx.stroke();
+      ctx.strokeStyle='rgba(226,232,240,0.72)'; ctx.lineWidth=Math.max(2,3*dpr); ctx.beginPath(); ctx.moveTo(base.sx,base.sy); ctx.lineTo(top.sx,top.sy); ctx.stroke();
       const [lr,lg,lb]=kelvinToRGB(state.kelvin);
-      if (state.ledOn) {
-        const g=ctx.createRadialGradient(top.sx,top.sy,1,top.sx,top.sy,22*dpr);
-        g.addColorStop(0,`rgba(${lr},${lg},${lb},0.98)`); g.addColorStop(0.5,`rgba(${lr},${lg},${lb},0.32)`); g.addColorStop(1,`rgba(${lr},${lg},${lb},0)`);
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(top.sx,top.sy,22*dpr,0,Math.PI*2); ctx.fill();
-      }
-      ctx.fillStyle=state.ledOn?`rgb(${lr},${lg},${lb})`:'#555c70';
-      ctx.beginPath(); ctx.arc(top.sx,top.sy,5*dpr,0,Math.PI*2); ctx.fill();
+      if(state.ledOn){ const g=ctx.createRadialGradient(top.sx,top.sy,1,top.sx,top.sy,22*dpr); g.addColorStop(0,`rgba(${lr},${lg},${lb},0.98)`); g.addColorStop(0.5,`rgba(${lr},${lg},${lb},0.3)`); g.addColorStop(1,`rgba(${lr},${lg},${lb},0)`); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(top.sx,top.sy,22*dpr,0,Math.PI*2); ctx.fill(); }
+      ctx.fillStyle=state.ledOn?`rgb(${lr},${lg},${lb})`:'#475569'; ctx.beginPath(); ctx.arc(top.sx,top.sy,5*dpr,0,Math.PI*2); ctx.fill();
     } else {
-      const pa=project3D(...it.a,cw,ch), pb=project3D(...it.b,cw,ch), pc=project3D(...it.c,cw,ch), pd=project3D(...it.d,cw,ch);
-      const wc=wallCanvases[it.id], N=4;
-      for (let j=0;j<N;j++) for (let i=0;i<N;i++){
+      const pa=project3D(...it.a,cw,ch), pb=project3D(...it.b,cw,ch), pc=project3D(...it.c,cw,ch), pd=project3D(...it.d,cw,ch), wc=wallCanvases[it.id], N=4;
+      for(let j=0;j<N;j++) for(let i=0;i<N;i++){
         const u0=i/N,u1=(i+1)/N,v0=j/N,v1=(j+1)/N;
-        const p00=bilerp(pa,pb,pc,pd,u0,v0), p10=bilerp(pa,pb,pc,pd,u1,v0);
-        const p01=bilerp(pa,pb,pc,pd,u0,v1), p11=bilerp(pa,pb,pc,pd,u1,v1);
-        drawTexturedTri(ctx,wc,u0*WALL_RES,v0*WALL_RES,u1*WALL_RES,v0*WALL_RES,u0*WALL_RES,v1*WALL_RES,p00.x,p00.y,p10.x,p10.y,p01.x,p01.y);
-        drawTexturedTri(ctx,wc,u1*WALL_RES,v0*WALL_RES,u1*WALL_RES,v1*WALL_RES,u0*WALL_RES,v1*WALL_RES,p10.x,p10.y,p11.x,p11.y,p01.x,p01.y);
+        const p00=blp(pa,pb,pc,pd,u0,v0), p10=blp(pa,pb,pc,pd,u1,v0), p01=blp(pa,pb,pc,pd,u0,v1), p11=blp(pa,pb,pc,pd,u1,v1);
+        drawTri(ctx,wc,u0*WALL_RES,v0*WALL_RES,u1*WALL_RES,v0*WALL_RES,u0*WALL_RES,v1*WALL_RES,p00.x,p00.y,p10.x,p10.y,p01.x,p01.y);
+        drawTri(ctx,wc,u1*WALL_RES,v0*WALL_RES,u1*WALL_RES,v1*WALL_RES,u0*WALL_RES,v1*WALL_RES,p10.x,p10.y,p11.x,p11.y,p01.x,p01.y);
       }
-      if (state.previewMode!=='shadow') {
-        ctx.strokeStyle='rgba(245,158,11,0.65)'; ctx.lineWidth=1.1*dpr;
-        ctx.beginPath(); ctx.moveTo(pa.sx,pa.sy); ctx.lineTo(pb.sx,pb.sy); ctx.lineTo(pd.sx,pd.sy); ctx.lineTo(pc.sx,pc.sy); ctx.closePath(); ctx.stroke();
-      }
+      if(state.previewMode!=='shadow'){ ctx.strokeStyle='rgba(245,158,11,0.6)'; ctx.lineWidth=1.1*dpr; ctx.beginPath(); ctx.moveTo(pa.sx,pa.sy); ctx.lineTo(pb.sx,pb.sy); ctx.lineTo(pd.sx,pd.sy); ctx.lineTo(pc.sx,pc.sy); ctx.closePath(); ctx.stroke(); }
     }
   });
 }
-
-function bilerp(a,b,c,d,u,v){ return { x:(1-v)*((1-u)*a.sx+u*b.sx)+v*((1-u)*c.sx+u*d.sx), y:(1-v)*((1-u)*a.sy+u*b.sy)+v*((1-u)*c.sy+u*d.sy) }; }
-function drawTexturedTri(ctx,img,u0,v0,u1,v1,u2,v2,x0,y0,x1,y1,x2,y2){
-  ctx.save();
-  const cx=(x0+x1+x2)/3, cy=(y0+y1+y2)/3;
-  const ex=(x,y)=>{ const dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy)||1; return [x+dx/l*0.75, y+dy/l*0.75]; };
-  const [ex0,ey0]=ex(x0,y0),[ex1,ey1]=ex(x1,y1),[ex2,ey2]=ex(x2,y2);
-  ctx.beginPath(); ctx.moveTo(ex0,ey0); ctx.lineTo(ex1,ey1); ctx.lineTo(ex2,ey2); ctx.closePath(); ctx.clip();
-  const det = u0*(v1-v2) - u1*(v0-v2) + u2*(v0-v1);
-  if (Math.abs(det)<1e-6){ ctx.restore(); return; }
-  const a=(x0*(v1-v2)-x1*(v0-v2)+x2*(v0-v1))/det, b=(y0*(v1-v2)-y1*(v0-v2)+y2*(v0-v1))/det;
-  const c=(u0*(x1-x2)-u1*(x0-x2)+u2*(x0-x1))/det, d=(u0*(y1-y2)-u1*(y0-y2)+u2*(y0-y1))/det;
-  const e=(u0*(v1*x2-v2*x1)-u1*(v0*x2-v2*x0)+u2*(v0*x1-v1*x0))/det;
-  const f=(u0*(v1*y2-v2*y1)-u1*(v0*y2-v2*y0)+u2*(v0*y1-v1*y0))/det;
-  ctx.transform(a,b,c,d,e,f); ctx.drawImage(img,0,0); ctx.restore();
+function blp(a,b,c,d,u,v){ return { x:(1-v)*((1-u)*a.sx+u*b.sx)+v*((1-u)*c.sx+u*d.sx), y:(1-v)*((1-u)*a.sy+u*b.sy)+v*((1-u)*c.sy+u*d.sy) }; }
+function drawTri(ctx,img,u0,v0,u1,v1,u2,v2,x0,y0,x1,y1,x2,y2){
+  ctx.save(); const cx=(x0+x1+x2)/3, cy=(y0+y1+y2)/3;
+  const ex=(x,y)=>{ const dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy)||1; return [x+dx/l*0.75,y+dy/l*0.75]; };
+  const [a0,b0]=ex(x0,y0),[a1,b1]=ex(x1,y1),[a2,b2]=ex(x2,y2);
+  ctx.beginPath(); ctx.moveTo(a0,b0); ctx.lineTo(a1,b1); ctx.lineTo(a2,b2); ctx.closePath(); ctx.clip();
+  const det=u0*(v1-v2)-u1*(v0-v2)+u2*(v0-v1); if(Math.abs(det)<1e-6){ ctx.restore(); return; }
+  ctx.transform((x0*(v1-v2)-x1*(v0-v2)+x2*(v0-v1))/det,(y0*(v1-v2)-y1*(v0-v2)+y2*(v0-v1))/det,(u0*(x1-x2)-u1*(x0-x2)+u2*(x0-x1))/det,(u0*(y1-y2)-u1*(y0-y2)+u2*(y0-y1))/det,(u0*(v1*x2-v2*x1)-u1*(v0*x2-v2*x0)+u2*(v0*x1-v1*x0))/det,(u0*(v1*y2-v2*y1)-u1*(v0*y2-v2*y0)+u2*(v0*y1-v1*y0))/det);
+  ctx.drawImage(img,0,0); ctx.restore();
 }
 
 // =========================================================================
-// PRINTABLE SHEETS (HIGH-CONTRAST + BASE PLATE + ON-PAPER GUIDANCE EN/BN)
+// SHEETS, BASE PLATE, CLIENT CARD, SAVED PROJECTS, AUTO-UPDATER
 // =========================================================================
 function buildSheetSpecs() {
-  const p = PAPER_MM[state.paper];
-  const wallSpecs = getWallSpecs();
-  const nW = wallSpecs.length;
-  const specs = [];
-  if (state.layout === 1) {
-    specs.push({ pageW: p.h, pageH: p.w, walls: wallSpecs, tile: null, label: `All ${nW} Walls (Connected Net)` });
-  } else if (state.layout === 2) {
-    const mid = Math.ceil(nW / 2);
-    specs.push({ pageW: p.h, pageH: p.w, walls: wallSpecs.slice(0, mid), tile: null, label: `Part 1 (${mid} walls)` });
-    specs.push({ pageW: p.h, pageH: p.w, walls: wallSpecs.slice(mid), tile: null, label: `Part 2 (${nW-mid} walls)` });
-  } else if (state.layout === 4) {
-    wallSpecs.forEach(ws => specs.push({ pageW: p.w, pageH: p.h, walls: [ws], tile: null, label: ws.name }));
-  } else if (state.layout === 8) {
-    wallSpecs.forEach(ws => {
-      for (let col=0;col<2;col++) specs.push({ pageW: p.w, pageH: p.h, walls: [ws], tile:{rows:1,cols:2,r:0,c:col}, label:`${ws.name} Tile ${col+1}/2` });
-    });
-  } else {
-    wallSpecs.forEach(ws => {
-      for (let r=0;r<2;r++) for (let col=0;col<2;col++) specs.push({ pageW: p.w, pageH: p.h, walls: [ws], tile:{rows:2,cols:2,r,c:col}, label:`${ws.name} R${r+1}C${col+1}` });
-    });
-  }
-  if (state.basePlate) {
-    specs.push({ pageW: p.w, pageH: p.h, walls: [], basePlate: true, label: 'BOTTOM BASE PLATE (LED CENTER)' });
-  }
-  return specs;
+  const p=PAPER_MM[state.paper], ws=getWallSpecs(), nW=ws.length, out=[];
+  if(state.layout===1) out.push({pageW:p.h,pageH:p.w,walls:ws,tile:null,label:`All ${nW} Walls (Net)`});
+  else if(state.layout===2){ const m=Math.ceil(nW/2); out.push({pageW:p.h,pageH:p.w,walls:ws.slice(0,m),tile:null,label:`Part 1`}); out.push({pageW:p.h,pageH:p.w,walls:ws.slice(m),tile:null,label:`Part 2`}); }
+  else if(state.layout===4) ws.forEach(w=>out.push({pageW:p.w,pageH:p.h,walls:[w],tile:null,label:w.name}));
+  else if(state.layout===8) ws.forEach(w=>{ for(let c=0;c<2;c++) out.push({pageW:p.w,pageH:p.h,walls:[w],tile:{rows:1,cols:2,r:0,c},label:`${w.name} T${c+1}/2`}); });
+  else ws.forEach(w=>{ for(let r=0;r<2;r++) for(let c=0;c<2;c++) out.push({pageW:p.w,pageH:p.h,walls:[w],tile:{rows:2,cols:2,r,c},label:`${w.name} R${r+1}C${c+1}`}); });
+  if(state.basePlate) out.push({pageW:p.w,pageH:p.h,walls:[],basePlate:true,label:'BASE PLATE (+ LED CENTER)'});
+  return out;
 }
 
-function generateSheetCanvases(pxPerMm = 4.2) {
-  const specs = buildSheetSpecs();
-  const H = state.boxH, hL = Math.round((state.lightHeightPct/100)*H);
-  const mm = v => v * pxPerMm;
-  const bn = state.lang === 'bn';
-
-  return specs.map((sp, sIdx) => {
-    const c = document.createElement('canvas');
-    c.width = Math.round(sp.pageW*pxPerMm); c.height = Math.round(sp.pageH*pxPerMm);
-    const ctx = c.getContext('2d');
-    ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
-
-    // Header
+function generateSheetCanvases(pxPerMm=4.2) {
+  const specs=buildSheetSpecs(), H=state.boxH, hL=Math.round((state.lightHeightPct/100)*H), mm=v=>v*pxPerMm, bn=state.lang==='bn';
+  return specs.map((sp,idx)=>{
+    const c=document.createElement('canvas'); c.width=Math.round(sp.pageW*pxPerMm); c.height=Math.round(sp.pageH*pxPerMm);
+    const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
     ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(4.2)}px sans-serif`;
-    ctx.fillText(`${(state.projectName||'Shadow Lamp').toUpperCase()} — ${sIdx+1}/${specs.length}`, mm(9), mm(9.5));
-    ctx.fillStyle='#334155'; ctx.font=`700 ${mm(2.7)}px sans-serif`;
-    ctx.fillText(`${sp.label}  |  ${state.paper}  |  ${bn ? '১০০% আসল সাইজে প্রিন্ট করুন' : 'Print at 100% Actual Size'}`, mm(9), mm(14));
-
-    // 50mm Scale Check
-    const rx=sp.pageW-61, ry=8.5;
-    ctx.strokeStyle='#0f172a'; ctx.lineWidth=mm(0.45);
-    ctx.beginPath(); ctx.moveTo(mm(rx),mm(ry)); ctx.lineTo(mm(rx+50),mm(ry));
-    for (let t=0;t<=50;t+=10){ ctx.moveTo(mm(rx+t),mm(ry-2.2)); ctx.lineTo(mm(rx+t),mm(ry+1.4)); }
-    ctx.stroke();
+    ctx.fillText(`${(state.projectName||'Shadow Lamp').toUpperCase()} — ${idx+1}/${specs.length}`, mm(9), mm(9.5));
+    ctx.fillStyle='#334155'; ctx.font=`700 ${mm(2.6)}px sans-serif`;
+    ctx.fillText(`${sp.label} | ${state.paper} | ${state.cornerPillars?'With Pillars':'Sculpted Clean (No Pillars)'}`, mm(9), mm(14));
+    const rx=sp.pageW-61, ry=8.5; ctx.strokeStyle='#0f172a'; ctx.lineWidth=mm(0.45);
+    ctx.beginPath(); ctx.moveTo(mm(rx),mm(ry)); ctx.lineTo(mm(rx+50),mm(ry)); for(let t=0;t<=50;t+=10){ ctx.moveTo(mm(rx+t),mm(ry-2.2)); ctx.lineTo(mm(rx+t),mm(ry+1.4)); } ctx.stroke();
     ctx.font=`700 ${mm(2.3)}px sans-serif`; ctx.fillText('50 mm Scale Check', mm(rx), mm(ry+4.5));
 
-    const guideH = state.showSheetGuide ? 35 : 8;
-    const drawTop = 19, drawH = sp.pageH - drawTop - guideH - 4, drawW = sp.pageW - 22;
-
-    if (sp.basePlate) {
-      // Dedicated Base Plate with exact center LED crosshair
-      const bw = state.boxW, bd = state.boxShape==='rect'?state.boxD:state.boxW;
-      const fs = Math.min(1, drawW/(bw+20), drawH/(bd+20));
-      const ew = bw*fs, ed = bd*fs, cx = sp.pageW/2, cy = drawTop + drawH/2;
+    const guideH=state.showSheetGuide?34:8, drawTop=19, drawH=sp.pageH-drawTop-guideH-4, drawW=sp.pageW-22;
+    if(sp.basePlate){
+      const bw=state.boxW, bd=state.boxShape==='rect'?state.boxD:state.boxW, fs=Math.min(1,drawW/(bw+20),drawH/(bd+20));
+      const ew=bw*fs, ed=bd*fs, cx=sp.pageW/2, cy=drawTop+drawH/2;
       ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.5);
-      if (state.boxShape==='hex') {
-        const R = ew*0.56;
-        ctx.beginPath();
-        for (let i=0;i<6;i++){
-          const a = i*Math.PI/3 - Math.PI/6;
-          const x=cx+R*Math.cos(a), y=cy+R*Math.sin(a);
-          if(i===0) ctx.moveTo(mm(x),mm(y)); else ctx.lineTo(mm(x),mm(y));
-        }
-        ctx.closePath(); ctx.stroke();
-      } else {
-        ctx.strokeRect(mm(cx-ew/2), mm(cy-ed/2), mm(ew), mm(ed));
-      }
-      // LED exact center crosshair
-      ctx.strokeStyle='#d97706'; ctx.lineWidth=mm(0.55);
-      ctx.beginPath(); ctx.arc(mm(cx), mm(cy), mm(4.5), 0, Math.PI*2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(mm(cx-12),mm(cy)); ctx.lineTo(mm(cx+12),mm(cy));
-      ctx.moveTo(mm(cx),mm(cy-12)); ctx.lineTo(mm(cx),mm(cy+12)); ctx.stroke();
-      ctx.textAlign='center'; ctx.fillStyle='#92400e'; ctx.font=`800 ${mm(3.4)}px sans-serif`;
-      ctx.fillText(bn ? `ঠিক এখানে LED লাগান (উচ্চতা: ${hL} mm)` : `MOUNT LED EXACTLY HERE (HEIGHT: ${hL} mm)`, mm(cx), mm(cy + 14));
-      ctx.fillStyle='#475569'; ctx.font=`600 ${mm(2.6)}px sans-serif`;
-      ctx.fillText(`Base Plate: ${bw} × ${bd} mm (${state.boxShape.toUpperCase()})`, mm(cx), mm(cy + 19));
-      ctx.textAlign='left';
-    } else if (!sp.tile) {
-      const tabMm = 9;
-      const sumW = sp.walls.reduce((a,w)=>a+w.widthMm, 0);
-      const fs = Math.min(1, drawW/(sumW+tabMm), drawH/H);
-      const effH = H*fs, effTab = tabMm*fs;
-      let curX = (sp.pageW - (sumW*fs + effTab))/2;
-      const startY = drawTop + (drawH - effH)/2;
-      const firstX = curX;
-
-      sp.walls.forEach(ws => {
-        const ew = ws.widthMm*fs;
-        drawWallCutout(ctx, wallData[ws.id], wallFloating[ws.id], curX, startY, ew, effH, 0,1,0,1, mm);
-        // LED height line
-        const ledY = startY + effH*(1-hL/H);
-        ctx.save(); ctx.strokeStyle='#d97706'; ctx.setLineDash([mm(1.6),mm(1.2)]); ctx.lineWidth=mm(0.4);
-        ctx.beginPath(); ctx.moveTo(mm(curX+1),mm(ledY)); ctx.lineTo(mm(curX+ew-1),mm(ledY)); ctx.stroke(); ctx.restore();
-        ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.6)}px sans-serif`; ctx.textAlign='center';
-        ctx.fillText(ws.name, mm(curX+ew/2), mm(startY+effH+4.4));
-        curX += ew;
-        // Fold line between walls
-        ctx.save(); ctx.strokeStyle='#0284c7'; ctx.setLineDash([mm(2.2),mm(1.4)]); ctx.lineWidth=mm(0.45);
-        ctx.beginPath(); ctx.moveTo(mm(curX),mm(startY)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.stroke(); ctx.restore();
+      if(state.boxShape==='hex'){ const R=ew*0.56; ctx.beginPath(); for(let i=0;i<6;i++){ const a=i*Math.PI/3-Math.PI/6; const x=cx+R*Math.cos(a),y=cy+R*Math.sin(a); i===0?ctx.moveTo(mm(x),mm(y)):ctx.lineTo(mm(x),mm(y)); } ctx.closePath(); ctx.stroke(); }
+      else ctx.strokeRect(mm(cx-ew/2),mm(cy-ed/2),mm(ew),mm(ed));
+      ctx.strokeStyle='#d97706'; ctx.lineWidth=mm(0.55); ctx.beginPath(); ctx.arc(mm(cx),mm(cy),mm(4.5),0,Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(mm(cx-12),mm(cy)); ctx.lineTo(mm(cx+12),mm(cy)); ctx.moveTo(mm(cx),mm(cy-12)); ctx.lineTo(mm(cx),mm(cy+12)); ctx.stroke();
+      ctx.textAlign='center'; ctx.fillStyle='#92400e'; ctx.font=`800 ${mm(3.3)}px sans-serif`;
+      ctx.fillText(bn?`ঠিক এখানে LED বসান (উচ্চতা: ${hL} mm)`:`MOUNT LED HERE (HEIGHT: ${hL} mm)`, mm(cx), mm(cy+14)); ctx.textAlign='left';
+    } else if(!sp.tile){
+      const tabMm=9, sumW=sp.walls.reduce((a,w)=>a+w.widthMm,0), fs=Math.min(1,drawW/(sumW+tabMm),drawH/H);
+      const effH=H*fs, effTab=tabMm*fs; let curX=(sp.pageW-(sumW*fs+effTab))/2; const startY=drawTop+(drawH-effH)/2, firstX=curX;
+      sp.walls.forEach(ws=>{
+        const ew=ws.widthMm*fs; drawWallCutout(ctx,wallData[ws.id],wallFloating[ws.id],curX,startY,ew,effH,0,1,0,1,mm);
+        const ly=startY+effH*(1-hL/H); ctx.save(); ctx.strokeStyle='#d97706'; ctx.setLineDash([mm(1.6),mm(1.2)]); ctx.lineWidth=mm(0.4); ctx.beginPath(); ctx.moveTo(mm(curX+1),mm(ly)); ctx.lineTo(mm(curX+ew-1),mm(ly)); ctx.stroke(); ctx.restore();
+        ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.6)}px sans-serif`; ctx.textAlign='center'; ctx.fillText(ws.name,mm(curX+ew/2),mm(startY+effH+4.4)); curX+=ew;
+        ctx.save(); ctx.strokeStyle='#0284c7'; ctx.setLineDash([mm(2.2),mm(1.4)]); ctx.lineWidth=mm(0.45); ctx.beginPath(); ctx.moveTo(mm(curX),mm(startY)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.stroke(); ctx.restore();
       });
-      // Glue tab
-      const sl = Math.min(4.5, effH*0.12);
-      ctx.fillStyle='#f1f5f9'; ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.4);
-      ctx.beginPath(); ctx.moveTo(mm(curX),mm(startY)); ctx.lineTo(mm(curX+effTab),mm(startY+sl));
-      ctx.lineTo(mm(curX+effTab),mm(startY+effH-sl)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.save(); ctx.translate(mm(curX+effTab*0.58),mm(startY+effH/2)); ctx.rotate(-Math.PI/2);
-      ctx.fillStyle='#334155'; ctx.font=`800 ${mm(2.3)}px sans-serif`; ctx.textAlign='center'; ctx.fillText('GLUE TAB',0,mm(0.8)); ctx.restore();
-      // Outer red cut
-      ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.5);
-      ctx.beginPath(); ctx.moveTo(mm(curX),mm(startY)); ctx.lineTo(mm(firstX),mm(startY)); ctx.lineTo(mm(firstX),mm(startY+effH)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.stroke();
-      ctx.textAlign='left';
+      const sl=Math.min(4.5,effH*0.12); ctx.fillStyle='#f1f5f9'; ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.4);
+      ctx.beginPath(); ctx.moveTo(mm(curX),mm(startY)); ctx.lineTo(mm(curX+effTab),mm(startY+sl)); ctx.lineTo(mm(curX+effTab),mm(startY+effH-sl)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.5); ctx.beginPath(); ctx.moveTo(mm(firstX),mm(startY+effH)); ctx.lineTo(mm(curX),mm(startY+effH)); ctx.stroke(); ctx.textAlign='left';
     } else {
-      const ws = sp.walls[0], {rows,cols,r,c:col}=sp.tile;
-      const u0=col/cols, u1=(col+1)/cols, v0=r/rows, v1=(r+1)/rows;
-      const tw=ws.widthMm/cols, th=H/rows;
-      const fs = Math.min(1, (drawW-10)/tw, (drawH-6)/th);
+      const ws=sp.walls[0], {rows,cols,r,c:col}=sp.tile, tw=ws.widthMm/cols, th=H/rows, fs=Math.min(1,(drawW-10)/tw,(drawH-6)/th);
       const ew=tw*fs, eh=th*fs, sx=(sp.pageW-ew)/2, sy=drawTop+(drawH-eh)/2;
-      drawWallCutout(ctx, wallData[ws.id], wallFloating[ws.id], sx, sy, ew, eh, u0,u1,v0,v1, mm);
-      ctx.strokeStyle='#dc2626'; ctx.lineWidth=mm(0.45); ctx.strokeRect(mm(sx),mm(sy),mm(ew),mm(eh));
-      ctx.strokeStyle='#16a34a'; ctx.lineWidth=mm(0.55);
-      [[sx,sy],[sx+ew,sy],[sx,sy+eh],[sx+ew,sy+eh]].forEach(([x,y])=>{ ctx.beginPath(); ctx.moveTo(mm(x-3.5),mm(y)); ctx.lineTo(mm(x+3.5),mm(y)); ctx.moveTo(mm(x),mm(y-3.5)); ctx.lineTo(mm(x),mm(y+3.5)); ctx.stroke(); });
-      ctx.textAlign='center'; ctx.fillStyle='#15803d'; ctx.font=`700 ${mm(2.4)}px sans-serif`;
-      ctx.fillText(bn ? 'সবুজ + চিহ্ন মিলিয়ে 10 mm ওভারল্যাপে গ্লু করুন' : 'Align green + crosshairs with 10 mm overlap margin', mm(sp.pageW/2), mm(sy+eh+4.2));
-      ctx.textAlign='left';
+      drawWallCutout(ctx,wallData[ws.id],wallFloating[ws.id],sx,sy,ew,eh,col/cols,(col+1)/cols,r/rows,(r+1)/rows,mm);
+      ctx.strokeStyle='#16a34a'; ctx.lineWidth=mm(0.55); [[sx,sy],[sx+ew,sy],[sx,sy+eh],[sx+ew,sy+eh]].forEach(([x,y])=>{ ctx.beginPath(); ctx.moveTo(mm(x-3.5),mm(y)); ctx.lineTo(mm(x+3.5),mm(y)); ctx.moveTo(mm(x),mm(y-3.5)); ctx.lineTo(mm(x),mm(y+3.5)); ctx.stroke(); });
     }
-
-    // On-Paper Guidance Footer
-    if (state.showSheetGuide) {
+    if(state.showSheetGuide){
       const gx=9, gy=sp.pageH-guideH-2, gw=sp.pageW-18, gh=guideH-2;
-      ctx.fillStyle='#f8fafc'; ctx.strokeStyle='#64748b'; ctx.lineWidth=mm(0.35);
-      ctx.fillRect(mm(gx),mm(gy),mm(gw),mm(gh)); ctx.strokeRect(mm(gx),mm(gy),mm(gw),mm(gh));
-      const b1w = gw*0.43;
-      ctx.fillStyle='#fef3c7'; ctx.fillRect(mm(gx+1.5),mm(gy+1.5),mm(b1w-2),mm(gh-3));
-      ctx.strokeStyle='#d97706'; ctx.strokeRect(mm(gx+1.5),mm(gy+1.5),mm(b1w-2),mm(gh-3));
-      ctx.fillStyle='#92400e'; ctx.font=`800 ${mm(2.55)}px sans-serif`;
-      ctx.fillText(bn ? 'সঠিক লাইট দূরত্ব ও মাপ' : 'EXACT LIGHT DISTANCE & SPECS', mm(gx+3), mm(gy+5.6));
-      ctx.fillStyle='#0f172a'; ctx.font=`700 ${mm(2.35)}px sans-serif`;
-      ctx.fillText(bn ? `• টেবিল থেকে LED উচ্চতা: ${hL} mm (${(hL/10).toFixed(1)} cm)` : `• LED Height from table: ${hL} mm (${(hL/10).toFixed(1)} cm)`, mm(gx+3), mm(gy+10.2));
-      ctx.fillText(bn ? `• দেওয়াল থেকে দূরত্ব: ${(state.boxW/2).toFixed(0)} mm` : `• Center from walls: ${(state.boxW/2).toFixed(0)} mm`, mm(gx+3), mm(gy+14.2));
-      ctx.fillText(`• ${state.boxShape.toUpperCase()} | ${state.boxW}×${state.boxH} mm | Shadow: ${state.shadowAreaCm}×${state.shadowAreaCm} cm`, mm(gx+3), mm(gy+18.2));
-      ctx.fillStyle='#b45309'; ctx.font=`700 ${mm(2.1)}px sans-serif`;
-      ctx.fillText(state.brandName || 'ShadowBox Pro Studio', mm(gx+3), mm(gy+25.5));
-
-      const rx0 = gx + b1w + 2.5;
-      ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.5)}px sans-serif`;
-      ctx.fillText(bn ? 'কাটিং ও তৈরির নিয়ম (180–250 GSM)' : 'HOW TO CUT & BUILD (180–250 GSM)', mm(rx0), mm(gy+5.6));
-      ctx.fillStyle='#1e293b'; ctx.font=`600 ${mm(2.2)}px sans-serif`;
-      ctx.fillText(bn ? '১. ১০০% স্কেলে প্রিন্ট করে 50 mm রুলার মাপুন।' : '1. Print 100% scale & verify 50 mm ruler.', mm(rx0), mm(gy+9.9));
-      ctx.fillText(bn ? '২. গাঢ় ধূসর (Gray) অংশগুলো ব্লেড দিয়ে কেটে ফেলুন।' : '2. Cut out all GRAY shaded areas carefully.', mm(rx0), mm(gy+13.8));
-      ctx.fillText(bn ? '৩. সাদা ব্রিজগুলো কাটবেন না (ভেতরের অংশ আটকে থাকবে)।' : '3. Keep white support bridges intact.', mm(rx0), mm(gy+17.7));
-      ctx.fillText(bn ? '৪. নীল ড্যাশ লাইনে ফোল্ড করে GLUE TAB জুড়ে দিন।' : '4. Fold BLUE dashed lines & glue GLUE TAB.', mm(rx0), mm(gy+21.6));
-      ctx.fillText(bn ? '৫. হলুদ ড্যাশ লাইনের উচ্চতায় 1টি LED বাল্ব বসান।' : '5. Mount 1 bare LED at AMBER height line.', mm(rx0), mm(gy+25.5));
+      ctx.fillStyle='#f8fafc'; ctx.strokeStyle='#64748b'; ctx.lineWidth=mm(0.35); ctx.fillRect(mm(gx),mm(gy),mm(gw),mm(gh)); ctx.strokeRect(mm(gx),mm(gy),mm(gw),mm(gh));
+      ctx.fillStyle='#fef3c7'; ctx.fillRect(mm(gx+1.5),mm(gy+1.5),mm(gw*0.42),mm(gh-3));
+      ctx.fillStyle='#92400e'; ctx.font=`800 ${mm(2.5)}px sans-serif`; ctx.fillText(bn?'সঠিক লাইট দূরত্ব ও মাপ':'EXACT LIGHT DISTANCE', mm(gx+3), mm(gy+5.6));
+      ctx.fillStyle='#0f172a'; ctx.font=`700 ${mm(2.3)}px sans-serif`;
+      ctx.fillText(bn?`• LED উচ্চতা: ${hL} mm (${(hL/10).toFixed(1)} cm)`:`• LED Height: ${hL} mm (${(hL/10).toFixed(1)} cm)`, mm(gx+3), mm(gy+10.2));
+      ctx.fillText(`• Shadow: ${state.shadowAreaCm}×${state.shadowAreaCm} cm | ${state.ohpMode?'Clear OHP Film':'200-300 GSM'}`, mm(gx+3), mm(gy+14.5));
+      ctx.fillText(`• ${state.brandName}`, mm(gx+3), mm(gy+22));
+      const rx0=gx+gw*0.44+2.5;
+      ctx.fillStyle='#0f172a'; ctx.font=`800 ${mm(2.45)}px sans-serif`; ctx.fillText(bn?'কাটিং ও তৈরির নিয়ম':'CUT & BUILD STEPS', mm(rx0), mm(gy+5.6));
+      ctx.fillStyle='#1e293b'; ctx.font=`600 ${mm(2.15)}px sans-serif`;
+      ctx.fillText(bn?'১. ১০০% স্কেলে প্রিন্ট করে 50mm মাপুন।':'1. Print 100% & check 50mm bar.', mm(rx0), mm(gy+10));
+      ctx.fillText(bn?'২. গাঢ় ধূসর (Gray) অংশগুলো কেটে ফেলুন।':'2. Cut out all GRAY shaded areas.', mm(rx0), mm(gy+14));
+      ctx.fillText(bn?'৩. নীল ড্যাশ লাইনে ভাঁজ করে বেস জুড়ুন।':'3. Fold BLUE lines & glue base ring.', mm(rx0), mm(gy+18));
+      ctx.fillText(bn?'৪. হলুদ উচ্চতায় ১টি ছোট LED বসান।':'4. Center 1 bare LED at AMBER line.', mm(rx0), mm(gy+22));
     }
-    return { canvas: c, spec: sp, label: `${sIdx+1}/${specs.length} — ${sp.label}` };
+    return { canvas:c, spec:sp, label:`${idx+1}/${specs.length} — ${sp.label}` };
   });
 }
 
 function drawWallCutout(ctx, arr, fl, px0, py0, wMm, hMm, u0,u1,v0,v1, mm) {
-  const c0=Math.floor(u0*WALL_RES), c1=Math.ceil(u1*WALL_RES);
-  const r0=Math.floor(v0*WALL_RES), r1=Math.ceil(v1*WALL_RES);
-  const cw = wMm/Math.max(1,c1-c0), ch = hMm/Math.max(1,r1-r0);
-  // Crisp high-contrast gray cutouts
+  const c0=Math.floor(u0*WALL_RES), c1=Math.ceil(u1*WALL_RES), r0=Math.floor(v0*WALL_RES), r1=Math.ceil(v1*WALL_RES);
+  const cw=wMm/Math.max(1,c1-c0), ch=hMm/Math.max(1,r1-r0);
   ctx.fillStyle='#94a3b8';
-  for (let r=r0;r<r1;r++) for (let c=c0;c<c1;c++){
-    const sc = state.mirror ? (WALL_RES-1-c) : c;
-    if (arr[r*WALL_RES+sc]===0) ctx.fillRect(mm(px0+(c-c0)*cw), mm(py0+(r-r0)*ch), mm(cw)+0.6, mm(ch)+0.6);
-    else if (state.highlightIslands && fl[r*WALL_RES+sc]===1 && !state.bridges) {
-      ctx.fillStyle='#fca5a5'; ctx.fillRect(mm(px0+(c-c0)*cw), mm(py0+(r-r0)*ch), mm(cw)+0.5, mm(ch)+0.5); ctx.fillStyle='#94a3b8';
-    }
+  for(let r=r0;r<r1;r++) for(let c=c0;c<c1;c++){
+    const sc=state.mirror?(WALL_RES-1-c):c;
+    if(arr[r*WALL_RES+sc]===0) ctx.fillRect(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch),mm(cw)+0.6,mm(ch)+0.6);
+    else if(state.highlightIslands&&fl[r*WALL_RES+sc]===1&&state.ohpMode){ ctx.fillStyle='#fca5a5'; ctx.fillRect(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch),mm(cw)+0.5,mm(ch)+0.5); ctx.fillStyle='#94a3b8'; }
   }
-  // Crisp dark outlines around every cutout hole
-  ctx.strokeStyle='#1e293b'; ctx.lineWidth=mm(0.22);
-  ctx.beginPath();
-  for (let r=r0+1;r<r1;r++) for (let c=c0+1;c<c1;c++){
-    const sc = state.mirror ? (WALL_RES-1-c) : c;
-    const scp = state.mirror ? (WALL_RES-1-(c-1)) : (c-1);
-    const v = arr[r*WALL_RES+sc];
-    if (v!==arr[r*WALL_RES+scp]) { ctx.moveTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch)); ctx.lineTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0+1)*ch)); }
-    if (v!==arr[(r-1)*WALL_RES+sc]) { ctx.moveTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch)); ctx.lineTo(mm(px0+(c-c0+1)*cw),mm(py0+(r-r0)*ch)); }
+  ctx.strokeStyle='#1e293b'; ctx.lineWidth=mm(0.22); ctx.beginPath();
+  for(let r=r0+1;r<r1;r++) for(let c=c0+1;c<c1;c++){
+    const sc=state.mirror?(WALL_RES-1-c):c, scp=state.mirror?(WALL_RES-1-(c-1)):(c-1), v=arr[r*WALL_RES+sc];
+    if(v!==arr[r*WALL_RES+scp]){ ctx.moveTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch)); ctx.lineTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0+1)*ch)); }
+    if(v!==arr[(r-1)*WALL_RES+sc]){ ctx.moveTo(mm(px0+(c-c0)*cw),mm(py0+(r-r0)*ch)); ctx.lineTo(mm(px0+(c-c0+1)*cw),mm(py0+(r-r0)*ch)); }
   }
   ctx.stroke();
 }
 
-function renderSheetsView() {
-  const list = document.getElementById('sheets-list'); list.innerHTML = '';
-  const sheets = generateSheetCanvases(4.0);
-  sheets.forEach(s => {
-    const card = document.createElement('div'); card.className = 'sheet-card';
-    card.style.width = `${Math.round(Math.min(820, s.spec.pageW * 2.5) * state.sheetZoom)}px`;
-    const meta = document.createElement('div'); meta.className = 'sheet-meta';
-    meta.innerHTML = `<span>${s.label}</span><span>${state.paper} (${s.spec.pageW}×${s.spec.pageH} mm)</span>`;
-    card.appendChild(meta);
-    s.canvas.style.width = '100%';
-    card.appendChild(s.canvas);
-    list.appendChild(card);
+function renderSheetsView(){
+  const list=document.getElementById('sheets-list'); list.innerHTML='';
+  generateSheetCanvases(4.0).forEach(s=>{
+    const card=document.createElement('div'); card.className='sheet-card';
+    card.style.width=`${Math.round(Math.min(820,s.spec.pageW*2.5)*state.sheetZoom)}px`;
+    const meta=document.createElement('div'); meta.className='sheet-meta';
+    meta.innerHTML=`<span>${s.label}</span><span>${state.paper}</span>`;
+    card.appendChild(meta); s.canvas.style.width='100%'; card.appendChild(s.canvas); list.appendChild(card);
   });
-  document.getElementById('sheet-z-val').textContent = `${Math.round(state.sheetZoom*100)}%`;
+  document.getElementById('sheet-z-val').textContent=`${Math.round(state.sheetZoom*100)}%`;
 }
 
-// =========================================================================
-// CLIENT PREVIEW CARD GENERATOR (WhatsApp Mockup PNG)
-// =========================================================================
-function exportClientCard() {
-  render3DCanvas();
-  const src3d = document.getElementById('canvas-3d');
-  const card = document.createElement('canvas'); card.width = 1080; card.height = 1350;
-  const ctx = card.getContext('2d');
-  ctx.fillStyle='#0b0e14'; ctx.fillRect(0,0,1080,1350);
+function exportClientCard(){
+  render3DCanvas(); const src=document.getElementById('canvas-3d'), card=document.createElement('canvas'); card.width=1080; card.height=1350;
+  const ctx=card.getContext('2d'); ctx.fillStyle='#080a0f'; ctx.fillRect(0,0,1080,1350);
   ctx.strokeStyle='#f59e0b'; ctx.lineWidth=6; ctx.strokeRect(28,28,1024,1294);
-  ctx.fillStyle='#f59e0b'; ctx.font='800 42px sans-serif'; ctx.fillText(state.brandName || 'ShadowBox Pro Studio', 68, 108);
-  ctx.fillStyle='#e5e7eb'; ctx.font='700 32px sans-serif'; ctx.fillText(state.projectName || 'Custom Shadow Lamp', 68, 158);
-  // Draw live 3D lamp preview
-  const targetW=944, targetH=740;
-  const sc=Math.min(targetW/src3d.width, targetH/src3d.height);
-  const dw=src3d.width*sc, dh=src3d.height*sc;
-  ctx.drawImage(src3d, (1080-dw)/2, 210+(targetH-dh)/2, dw, dh);
-  // Specs strip
-  const hL = Math.round((state.lightHeightPct/100)*state.boxH);
-  ctx.fillStyle='#171c29'; ctx.fillRect(68, 995, 944, 245);
-  ctx.strokeStyle='#334155'; ctx.lineWidth=2; ctx.strokeRect(68, 995, 944, 245);
-  ctx.fillStyle='#fbbf24'; ctx.font='800 30px sans-serif'; ctx.fillText('CLIENT DESIGN PREVIEW & SPECS', 102, 1055);
-  ctx.fillStyle='#f3f4f6'; ctx.font='600 26px sans-serif';
-  ctx.fillText(`Lamp Shape: ${state.boxShape.toUpperCase()}  |  Size: ${state.boxW} × ${state.boxH} mm`, 102, 1110);
-  ctx.fillText(`Projected Shadow Area: ${state.shadowAreaCm} × ${state.shadowAreaCm} cm`, 102, 1156);
-  ctx.fillText(`LED Height: ${hL} mm (${(hL/10).toFixed(1)} cm)  |  Sheets: ${buildSheetSpecs().length} (${state.paper})`, 102, 1202);
+  ctx.fillStyle='#f59e0b'; ctx.font='800 42px sans-serif'; ctx.fillText(state.brandName,68,108);
+  ctx.fillStyle='#f1f5f9'; ctx.font='700 32px sans-serif'; ctx.fillText(state.projectName,68,158);
+  const sc=Math.min(944/src.width,740/src.height); ctx.drawImage(src,(1080-src.width*sc)/2,210+(740-src.height*sc)/2,src.width*sc,src.height*sc);
+  const hL=Math.round((state.lightHeightPct/100)*state.boxH);
+  ctx.fillStyle='#151a25'; ctx.fillRect(68,995,944,245); ctx.strokeStyle='#313c54'; ctx.lineWidth=2; ctx.strokeRect(68,995,944,245);
+  ctx.fillStyle='#fbbf24'; ctx.font='800 30px sans-serif'; ctx.fillText('CLIENT PREVIEW & SPECS',102,1055);
+  ctx.fillStyle='#f1f5f9'; ctx.font='600 26px sans-serif';
+  ctx.fillText(`Shape: ${state.boxShape.toUpperCase()} | ${state.boxW}×${state.boxH} mm | ${state.cornerPillars?'Pillars':'Pure Open'}`,102,1112);
+  ctx.fillText(`Shadow: ${state.shadowAreaCm}×${state.shadowAreaCm} cm | LED Height: ${hL} mm`,102,1162);
   shareDataUrl(`${safeName()}_client_preview.png`, card.toDataURL('image/png'), 'image/png');
 }
 
-// =========================================================================
-// SAVED PROJECTS (localStorage offline library)
-// =========================================================================
-function loadSavedProjects() {
-  try { return JSON.parse(localStorage.getItem('sbp_projects_v1') || '[]'); } catch { return []; }
+function loadSavedProjects(){ try{ return JSON.parse(localStorage.getItem('sbp_projects_v1')||'[]'); }catch{ return []; } }
+function saveCurrentProject(){
+  const list=loadSavedProjects();
+  list.unshift({ id:Date.now(), name:state.projectName, date:new Date().toLocaleDateString(), thumb:document.getElementById('mask-mini').toDataURL('image/png'), cfg:{ preset:state.preset, artMode:state.artMode, threshold:state.threshold, contrast:state.contrast, artScale:state.artScale, artRotate:state.artRotate, boxShape:state.boxShape, shadowAreaCm:state.shadowAreaCm, paper:state.paper, layout:state.layout, boxW:state.boxW, boxD:state.boxD, boxH:state.boxH, cornerPillars:state.cornerPillars, topRim:state.topRim, ohpMode:state.ohpMode, lightHeightPct:state.lightHeightPct, kelvin:state.kelvin } });
+  try{ localStorage.setItem('sbp_projects_v1', JSON.stringify(list.slice(0,20))); }catch{}
+  toast(`Saved "${state.projectName}"!`); if(state.view==='projects') renderProjectsList();
 }
-function saveProjectsList(arr) {
-  try { localStorage.setItem('sbp_projects_v1', JSON.stringify(arr.slice(0, 20))); } catch {}
-}
-function saveCurrentProject() {
-  const thumb = document.getElementById('mask-mini').toDataURL('image/png');
-  const list = loadSavedProjects();
-  list.unshift({
-    id: Date.now(),
-    name: state.projectName || 'Shadow Lamp',
-    date: new Date().toLocaleDateString(),
-    thumb,
-    cfg: {
-      preset: state.preset, customText: state.customText, artMode: state.artMode,
-      threshold: state.threshold, contrast: state.contrast, artScale: state.artScale,
-      artRotate: state.artRotate, invert: state.invert, smooth: state.smooth,
-      boxShape: state.boxShape, shadowAreaCm: state.shadowAreaCm, paper: state.paper,
-      layout: state.layout, boxW: state.boxW, boxD: state.boxD, boxH: state.boxH,
-      lightHeightPct: state.lightHeightPct, kelvin: state.kelvin
-    }
-  });
-  saveProjectsList(list);
-  toast(`Saved "${state.projectName}"!`);
-  if (state.view === 'projects') renderProjectsList();
-}
-function renderProjectsList() {
-  const el = document.getElementById('projects-list'); el.innerHTML = '';
-  const list = loadSavedProjects();
-  if (!list.length) {
-    el.innerHTML = `<div class="card muted" style="text-align:center;padding:24px;">No saved projects yet. Tap "+ Save Current" to save your design!</div>`;
-    return;
-  }
-  list.forEach(p => {
-    const row = document.createElement('div'); row.className = 'proj-item';
-    row.innerHTML = `<img class="proj-thumb" src="${p.thumb}" alt="thumb" />
-      <div style="flex:1;min-width:0;">
-        <div style="font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
-        <div class="muted" style="font-size:10.5px;">${p.cfg.boxShape.toUpperCase()} · ${p.cfg.shadowAreaCm}cm · ${p.cfg.layout} pages · ${p.date}</div>
-      </div>
-      <button class="btn-secondary" data-load="${p.id}" style="padding:6px 10px;">Open</button>
-      <button class="btn-danger" data-del="${p.id}">Del</button>`;
+function renderProjectsList(){
+  const el=document.getElementById('projects-list'); el.innerHTML=''; const list=loadSavedProjects();
+  if(!list.length){ el.innerHTML=`<div class="card" style="text-align:center;color:var(--sub);padding:22px;">No saved projects yet.</div>`; return; }
+  list.forEach(p=>{
+    const row=document.createElement('div'); row.className='proj-item';
+    row.innerHTML=`<img class="proj-thumb" src="${p.thumb}" alt="thumb" /><div style="flex:1;min-width:0;"><div style="font-weight:700;">${p.name}</div><div style="font-size:10.5px;color:var(--sub);">${p.cfg.boxShape.toUpperCase()} · ${p.cfg.shadowAreaCm}cm · ${p.date}</div></div><button class="btn-secondary" data-load="${p.id}" style="padding:6px 10px;">Open</button><button class="btn-danger" data-del="${p.id}">Del</button>`;
     el.appendChild(row);
   });
-  el.querySelectorAll('[data-load]').forEach(b => b.addEventListener('click', () => {
-    const item = loadSavedProjects().find(x => String(x.id) === b.dataset.load);
-    if (!item) return;
-    Object.assign(state, item.cfg); state.projectName = item.name; state.uploadedImg = null;
-    document.getElementById('project-name').value = state.projectName;
-    syncControlsFromState(); scheduleUpdate(true); setView('preview');
-    toast(`Loaded "${item.name}"`);
-  }));
-  el.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
-    saveProjectsList(loadSavedProjects().filter(x => String(x.id) !== b.dataset.del));
-    renderProjectsList();
-  }));
+  el.querySelectorAll('[data-load]').forEach(b=>b.addEventListener('click',()=>{ const it=loadSavedProjects().find(x=>String(x.id)===b.dataset.load); if(!it) return; Object.assign(state,it.cfg); state.projectName=it.name; document.getElementById('project-name').value=it.name; syncAllSliders(); scheduleUpdate(true); setView('preview'); }));
+  el.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{ try{ localStorage.setItem('sbp_projects_v1', JSON.stringify(loadSavedProjects().filter(x=>String(x.id)!==b.dataset.del))); }catch{} renderProjectsList(); }));
 }
 
-// =========================================================================
-// IN-APP AUTO-UPDATER BRIDGE (GitHub Releases: streetzone/ShadowBoxPro)
-// =========================================================================
-window.onUpdateCheckResult = function(jsonStr) {
+window.onUpdateCheckResult = function(jsonStr){
   try {
-    const res = JSON.parse(jsonStr);
-    const st = document.getElementById('upd-status');
-    const instBtn = document.getElementById('btn-install-update');
-    if (res.error) {
-      st.textContent = `Update check: ${res.error}`;
-      instBtn.style.display = 'none';
-    } else if (res.hasUpdate && res.apkUrl) {
-      pendingUpdateInfo = res;
-      st.innerHTML = `<strong style="color:#4ade80;">New version ${res.latestVersion} available!</strong> ${res.notes ? '— ' + res.notes.slice(0,80) : ''}`;
-      instBtn.style.display = 'inline-flex';
-      instBtn.textContent = `Download & Install ${res.latestVersion}`;
-      toast(`New update ${res.latestVersion} available!`);
-    } else {
-      st.textContent = `You are on the latest version (${res.currentVersion || APP_VERSION}).`;
-      instBtn.style.display = 'none';
-    }
-  } catch (e) {}
+    const res=JSON.parse(jsonStr), st=document.getElementById('upd-status'), btn=document.getElementById('btn-install-update');
+    if(res.error){ st.textContent=`Update check: ${res.error}`; btn.style.display='none'; }
+    else if(res.hasUpdate&&res.apkUrl){ pendingUpdateInfo=res; st.innerHTML=`<strong style="color:#4ade80;">New ${res.latestVersion} available!</strong>`; btn.style.display='inline-flex'; btn.textContent=`Download & Install ${res.latestVersion}`; toast(`Update ${res.latestVersion} ready!`); }
+    else { st.textContent=`Latest version installed (${res.currentVersion||APP_VERSION}).`; btn.style.display='none'; }
+  } catch {}
 };
-window.onUpdateProgress = function(pct, msg) {
-  const wrap = document.getElementById('upd-progress-wrap');
-  wrap.style.display = 'flex';
-  document.getElementById('upd-prog-fill').style.width = `${pct}%`;
-  document.getElementById('upd-prog-text').textContent = msg || `Downloading... ${pct}%`;
+window.onUpdateProgress = function(pct,msg){
+  document.getElementById('upd-progress-wrap').style.display='flex';
+  document.getElementById('upd-prog-fill').style.width=`${pct}%`;
+  document.getElementById('upd-prog-text').textContent=msg||`${pct}%`;
 };
-function triggerUpdateCheck(silent = false) {
-  if (!isAndroid() || typeof window.AndroidBridge.checkAppUpdate !== 'function') {
-    if (!silent) document.getElementById('upd-status').textContent = 'In-app auto-updater works inside the installed Android APK.';
-    return;
-  }
-  if (!silent) document.getElementById('upd-status').textContent = 'Checking GitHub Releases for latest APK...';
+function triggerUpdateCheck(silent=false){
+  if(!isAndroid()||!window.AndroidBridge.checkAppUpdate){ if(!silent) document.getElementById('upd-status').textContent='Auto-updater works inside the installed Android APK.'; return; }
+  if(!silent) document.getElementById('upd-status').textContent='Checking GitHub Releases...';
   window.AndroidBridge.checkAppUpdate();
 }
 
-// =========================================================================
-// LANGUAGE, SYNC & EVENTS
-// =========================================================================
-function applyLanguage() {
-  const dict = I18N[state.lang] || I18N.en;
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.dataset.i18n; if (dict[k]) el.textContent = dict[k];
-  });
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
-  if (state.view === 'sheets') renderSheetsView();
+function safeName(){ return (state.projectName||'shadow_lamp').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'shadow_lamp'; }
+function syncUI(){
+  const hL=Math.round((state.lightHeightPct/100)*state.boxH);
+  document.getElementById('calc-led-h').textContent=`${hL} mm (${(hL/10).toFixed(1)} cm)`;
+  document.getElementById('calc-wall-d').textContent=`${Math.round(state.boxW/2)} mm`;
+  document.getElementById('calc-top-gap').textContent=`${Math.max(0,state.boxH-hL)} mm`;
+  document.getElementById('calc-area').textContent=`${state.shadowAreaCm} × ${state.shadowAreaCm} cm`;
+  document.getElementById('stage-dist-badge').textContent=`LED: ${(hL/10).toFixed(1)} cm | ${state.shadowAreaCm}×${state.shadowAreaCm} cm`;
+  document.getElementById('exp-name').textContent=state.projectName;
+  document.getElementById('exp-shape').textContent=`${state.boxShape.toUpperCase()} (${state.boxShape==='hex'?6:4} walls)`;
+  document.getElementById('exp-clean').textContent=state.cornerPillars?'With Pillars':(state.ohpMode?'OHP Pure':'No Pillars (Pure)');
+  document.getElementById('exp-sheets').textContent=`${buildSheetSpecs().length} sheets`;
+  document.getElementById('exp-led').textContent=`${hL} mm`;
+  document.getElementById('dock-led').textContent=state.ledOn?'ON':'OFF';
+  document.getElementById('btn-led').textContent=state.ledOn?'ON':'OFF';
+  document.getElementById('mount-sl-box-d').style.display=state.boxShape==='rect'?'block':'none';
+}
+function syncAllSliders(){
+  const map={'mount-sl-thr':state.threshold,'mount-sl-con':state.contrast,'mount-sl-scale':state.artScale,'mount-sl-rot':state.artRotate,'mount-sl-area':state.shadowAreaCm,'mount-sl-box-w':state.boxW,'mount-sl-box-d':state.boxD,'mount-sl-box-h':state.boxH,'mount-sl-border':state.borderMm,'mount-sl-bridge':state.bridgeMm,'mount-sl-lh':state.lightHeightPct,'mount-dock-lh':state.lightHeightPct,'mount-sl-k':state.kelvin,'mount-sl-bri':state.brightness,'mount-sl-opa':state.paperOpacity};
+  Object.entries(map).forEach(([k,v])=>{ if(sliderInstances[k]) sliderInstances[k].setValue(v); });
+}
+let ut=null;
+function scheduleUpdate(full=true){ clearTimeout(ut); ut=setTimeout(()=>{ if(full){ rebuildMask(); rebuildWalls(); } rebuildFloorShadow(); syncUI(); if(state.view==='preview') render3DCanvas(); if(state.view==='sheets') renderSheetsView(); },24); }
+function setView(v){
+  state.view=v; ['preview','sheets','projects','settings'].forEach(k=>{ document.getElementById(`view-${k}`).classList.toggle('active',k===v); document.getElementById(`nav-${k}`).classList.toggle('active',k===v); });
+  const sp=v==='preview'; document.getElementById('main-sidebar').classList.toggle('hidden-mobile',!sp); document.getElementById('main-viewport').classList.toggle('full-mode',!sp);
+  if(v==='preview') setTimeout(render3DCanvas,20); if(v==='sheets') renderSheetsView(); if(v==='projects') renderProjectsList();
+}
+function applyLanguage(){
+  const d=I18N[state.lang]||I18N.en; document.querySelectorAll('[data-i18n]').forEach(el=>{ if(d[el.dataset.i18n]) el.textContent=d[el.dataset.i18n]; });
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===state.lang));
+  if(state.view==='sheets') renderSheetsView();
 }
 
-function syncControlsFromState() {
-  document.getElementById('sl-thr').value = state.threshold;
-  document.getElementById('sl-con').value = state.contrast;
-  document.getElementById('sl-scale').value = state.artScale;
-  document.getElementById('sl-rot').value = state.artRotate;
-  document.getElementById('sl-area').value = state.shadowAreaCm;
-  document.getElementById('sl-box-w').value = state.boxW;
-  document.getElementById('sl-box-d').value = state.boxD;
-  document.getElementById('sl-box-h').value = state.boxH;
-  document.getElementById('sl-lh').value = state.lightHeightPct;
-  document.getElementById('sl-k').value = state.kelvin;
-  document.getElementById('row-box-d').style.display = state.boxShape === 'rect' ? 'block' : 'none';
+function initSliders(){
+  createLRSlider({mountId:'mount-sl-thr', label:'Threshold', min:25, max:235, step:1, def:128, value:state.threshold, onChange:v=>{ state.threshold=v; scheduleUpdate(true); }});
+  createLRSlider({mountId:'mount-sl-con', label:'Contrast', min:60, max:260, step:1, def:130, value:state.contrast, format:v=>`${v}%`, onChange:v=>{ state.contrast=v; scheduleUpdate(true); }});
+  createLRSlider({mountId:'mount-sl-scale', label:'Photo Scale', min:45, max:115, step:1, def:88, value:state.artScale, format:v=>`${v}%`, onChange:v=>{ state.artScale=v; scheduleUpdate(true); }});
+  createLRSlider({mountId:'mount-sl-rot', label:'Rotate Shadow', min:-180, max:180, step:1, def:0, value:state.artRotate, format:v=>`${v}°`, onChange:v=>{ state.artRotate=v; scheduleUpdate(true); }});
+
+  createLRSlider({mountId:'mount-sl-area', label:'Custom Shadow Span', min:25, max:200, step:1, def:60, value:state.shadowAreaCm, format:v=>`${v} cm`, onChange:v=>{ state.shadowAreaCm=v; scheduleUpdate(true); }});
+  createLRSlider({mountId:'mount-sl-box-w', label:'Box Width', min:40, max:360, step:1, def:64, value:state.boxW, format:v=>`${v} mm`, onChange:v=>{ state.boxW=v; scheduleUpdate(true); }});
+  createLRSlider({mountId:'mount-sl-box-d', label:'Box Depth (Rect)', min:36, max:280, step:1, def:48, value:state.boxD, format:v=>`${v} mm`, onChange:v=>{ state.boxD=v; scheduleUpdate(true); }});
+  createLRSlider({mountId:'mount-sl-box-h', label:'Wall Height', min:40, max:360, step:1, def:64, value:state.boxH, format:v=>`${v} mm`, onChange:v=>{ state.boxH=v; scheduleUpdate(true); }});
+  createLRSlider({mountId:'mount-sl-border', label:'Base Ring Border', min:2, max:14, step:1, def:3, value:state.borderMm, format:v=>`${v} mm`, onChange:v=>{ state.borderMm=v; scheduleUpdate(true); }});
+  createLRSlider({mountId:'mount-sl-bridge', label:'Bridge Thickness', min:0.5, max:4.0, step:0.1, def:1.5, value:state.bridgeMm, format:v=>`${v.toFixed(1)} mm`, onChange:v=>{ state.bridgeMm=v; scheduleUpdate(true); }});
+
+  createLRSlider({mountId:'mount-sl-lh', label:'LED Height Inside Box', min:45, max:96, step:1, def:86, value:state.lightHeightPct, format:v=>`${v}%`, onChange:v=>{ state.lightHeightPct=v; sliderInstances['mount-dock-lh']?.setValue(v); scheduleUpdate(true); }});
+  createLRSlider({mountId:'mount-dock-lh', label:'LED Height', min:45, max:96, step:1, def:86, value:state.lightHeightPct, compact:true, format:v=>`${v}%`, onChange:v=>{ state.lightHeightPct=v; sliderInstances['mount-sl-lh']?.setValue(v); scheduleUpdate(true); }});
+  createLRSlider({mountId:'mount-sl-k', label:'Color Temperature', min:2700, max:6500, step:100, def:3200, value:state.kelvin, format:v=>`${v}K`, onChange:v=>{ state.kelvin=v; scheduleUpdate(false); }});
+  createLRSlider({mountId:'mount-sl-bri', label:'Brightness', min:25, max:135, step:1, def:95, value:state.brightness, format:v=>`${v}%`, onChange:v=>{ state.brightness=v; scheduleUpdate(false); }});
+  createLRSlider({mountId:'mount-sl-opa', label:'Paper Opacity', min:55, max:100, step:1, def:92, value:state.paperOpacity, format:v=>`${v}%`, onChange:v=>{ state.paperOpacity=v; scheduleUpdate(false); }});
 }
 
-function syncUI() {
-  const hL = Math.round((state.lightHeightPct/100)*state.boxH);
-  document.getElementById('val-thr').textContent = state.threshold;
-  document.getElementById('val-con').textContent = `${state.contrast}%`;
-  document.getElementById('val-scale').textContent = `${state.artScale}%`;
-  document.getElementById('val-rot').textContent = `${state.artRotate}°`;
-  document.getElementById('val-area').textContent = `${state.shadowAreaCm} × ${state.shadowAreaCm} cm`;
-  document.getElementById('val-box-w').textContent = `${state.boxW} mm`;
-  document.getElementById('val-box-d').textContent = `${state.boxD} mm`;
-  document.getElementById('val-box-h').textContent = `${state.boxH} mm`;
-  document.getElementById('val-border').textContent = `${state.borderMm} mm`;
-  document.getElementById('val-bridge-mm').textContent = `${state.bridgeMm.toFixed(1)} mm`;
-  document.getElementById('val-lh').textContent = `${state.lightHeightPct}% (${hL} mm)`;
-  document.getElementById('val-k').textContent = `${state.kelvin}K`;
-  document.getElementById('val-bri').textContent = `${state.brightness}%`;
-  document.getElementById('val-opa').textContent = `${state.paperOpacity}%`;
-  document.getElementById('dock-lh').value = state.lightHeightPct;
-  document.getElementById('dock-lh-txt').textContent = `${state.lightHeightPct}%`;
-  document.getElementById('dock-led').textContent = state.ledOn ? 'ON' : 'OFF';
-  document.getElementById('btn-led').textContent = state.ledOn ? 'ON' : 'OFF';
-  document.getElementById('calc-led-h').textContent = `${hL} mm (${(hL/10).toFixed(1)} cm)`;
-  document.getElementById('calc-wall-d').textContent = `${Math.round(state.boxW/2)} mm`;
-  document.getElementById('calc-top-gap').textContent = `${Math.max(0, state.boxH-hL)} mm`;
-  document.getElementById('calc-area').textContent = `${state.shadowAreaCm} × ${state.shadowAreaCm} cm`;
-  document.getElementById('stage-dist-badge').textContent = `LED: ${(hL/10).toFixed(1)} cm | ${state.shadowAreaCm}×${state.shadowAreaCm} cm`;
-  document.getElementById('exp-name').textContent = state.projectName;
-  document.getElementById('exp-shape').textContent = `${state.boxShape.toUpperCase()} (${state.boxShape==='hex'?6:4} walls)`;
-  document.getElementById('exp-paper').textContent = state.paper;
-  document.getElementById('exp-sheets').textContent = `${buildSheetSpecs().length} sheets`;
-  document.getElementById('exp-led').textContent = `${hL} mm`;
-  document.getElementById('row-box-d').style.display = state.boxShape === 'rect' ? 'block' : 'none';
-}
-
-let utimer = null;
-function scheduleUpdate(full = true) {
-  clearTimeout(utimer);
-  utimer = setTimeout(() => {
-    if (full) { rebuildMask(); rebuildWalls(); }
-    rebuildFloorShadow(); syncUI();
-    if (state.view === 'preview') render3DCanvas();
-    if (state.view === 'sheets') renderSheetsView();
-  }, 24);
-}
-
-function setView(v) {
-  state.view = v;
-  ['preview','sheets','projects','settings'].forEach(k => {
-    document.getElementById(`view-${k}`).classList.toggle('active', k === v);
-    document.getElementById(`nav-${k}`).classList.toggle('active', k === v);
-  });
-  // Sticky split ONLY on 3D preview; full screen for Sheets/Saved/Settings on mobile
-  const isSplit = v === 'preview';
-  document.getElementById('main-sidebar').classList.toggle('hidden-mobile', !isSplit);
-  document.getElementById('main-viewport').classList.toggle('full-mode', !isSplit);
-  if (v === 'preview') setTimeout(render3DCanvas, 20);
-  if (v === 'sheets') renderSheetsView();
-  if (v === 'projects') renderProjectsList();
-}
-
-function safeName() { return (state.projectName||'shadow_lamp').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'') || 'shadow_lamp'; }
-
-function downloadAllPNGs() {
-  const sheets = generateSheetCanvases(6.5);
-  sheets.forEach((s,i) => saveDataUrl(`${safeName()}_${state.paper}_${i+1}of${sheets.length}.png`, s.canvas.toDataURL('image/png'), 'image/png'));
-}
-function downloadAllSVGs() {
-  const sheets = generateSheetCanvases(4.0);
-  sheets.forEach((s,i) => {
-    const imgB64 = s.canvas.toDataURL('image/png');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${s.spec.pageW}mm" height="${s.spec.pageH}mm" viewBox="0 0 ${s.spec.pageW} ${s.spec.pageH}"><image href="${imgB64}" width="${s.spec.pageW}" height="${s.spec.pageH}"/></svg>`;
-    saveDataUrl(`${safeName()}_${i+1}of${sheets.length}.svg`, 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg))), 'image/svg+xml');
-  });
-}
-
-function bindEvents() {
-  ['preview','sheets','projects','settings'].forEach(k => document.getElementById(`nav-${k}`).addEventListener('click', () => setView(k)));
-  document.querySelectorAll('.ctrl-tab').forEach(b => b.addEventListener('click', () => {
+function bindEvents(){
+  ['preview','sheets','projects','settings'].forEach(k=>document.getElementById(`nav-${k}`).addEventListener('click',()=>setView(k)));
+  document.querySelectorAll('.ctrl-tab').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.ctrl-tab').forEach(x=>x.classList.remove('active')); b.classList.add('active');
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-    document.getElementById(`panel-${b.dataset.tab}`).classList.add('active');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active')); document.getElementById(`panel-${b.dataset.tab}`).classList.add('active');
   }));
-  document.querySelectorAll('.mode-pill').forEach(b => b.addEventListener('click', () => {
-    state.previewMode = b.dataset.mode;
-    document.querySelectorAll('.mode-pill').forEach(x=>x.classList.toggle('active', x===b));
-    render3DCanvas();
-  }));
-  document.getElementById('project-name').addEventListener('input', e => { state.projectName = e.target.value; syncUI(); });
-  document.getElementById('btn-save-proj').addEventListener('click', saveCurrentProject);
-  document.getElementById('btn-save-proj-2').addEventListener('click', saveCurrentProject);
+  document.querySelectorAll('.mode-pill').forEach(b=>b.addEventListener('click',()=>{ state.previewMode=b.dataset.mode; document.querySelectorAll('.mode-pill').forEach(x=>x.classList.toggle('active',x===b)); render3DCanvas(); }));
+  document.getElementById('project-name').addEventListener('input',e=>{ state.projectName=e.target.value; syncUI(); });
+  document.getElementById('btn-save-proj').addEventListener('click',saveCurrentProject);
+  document.getElementById('btn-save-proj-2').addEventListener('click',saveCurrentProject);
+  document.getElementById('file-upload').addEventListener('change',e=>{ const f=e.target.files?.[0]; if(!f) return; const rd=new FileReader(); rd.onload=ev=>{ const im=new Image(); im.onload=()=>{ state.uploadedImg=im; state.customText=''; toast('Photo loaded!'); scheduleUpdate(true); }; im.src=ev.target.result; }; rd.readAsDataURL(f); });
+  document.querySelectorAll('[data-artmode]').forEach(b=>b.addEventListener('click',()=>{ state.artMode=b.dataset.artmode; document.querySelectorAll('[data-artmode]').forEach(x=>x.classList.toggle('active',x===b)); scheduleUpdate(true); }));
+  document.querySelectorAll('.preset-btn').forEach(b=>b.addEventListener('click',()=>{ state.preset=b.dataset.preset; state.uploadedImg=null; state.customText=''; document.querySelectorAll('.preset-btn').forEach(x=>x.classList.toggle('active',x===b)); scheduleUpdate(true); }));
+  document.getElementById('btn-apply-text').addEventListener('click',()=>{ const t=document.getElementById('custom-text').value.trim(); if(!t) return; state.customText=t; state.uploadedImg=null; state.projectName=`${t} Lamp`; document.getElementById('project-name').value=state.projectName; scheduleUpdate(true); });
+  document.getElementById('btn-invert').addEventListener('click',()=>{ state.invert=!state.invert; scheduleUpdate(true); });
 
-  document.getElementById('file-upload').addEventListener('change', e => {
-    const f = e.target.files?.[0]; if (!f) return;
-    const rd = new FileReader();
-    rd.onload = ev => { const img = new Image(); img.onload = () => { state.uploadedImg = img; state.customText=''; toast('Photo loaded!'); scheduleUpdate(true); }; img.src = ev.target.result; };
-    rd.readAsDataURL(f);
-  });
+  document.getElementById('chk-smooth').addEventListener('change',e=>{ state.smooth=e.target.checked; scheduleUpdate(true); });
+  document.getElementById('chk-pillars').addEventListener('change',e=>{ state.cornerPillars=e.target.checked; scheduleUpdate(true); });
+  document.getElementById('chk-rim').addEventListener('change',e=>{ state.topRim=e.target.checked; scheduleUpdate(true); });
+  document.getElementById('chk-ohp').addEventListener('change',e=>{ state.ohpMode=e.target.checked; scheduleUpdate(true); });
+  document.getElementById('chk-highlight-islands').addEventListener('change',e=>{ state.highlightIslands=e.target.checked; scheduleUpdate(true); });
+  document.getElementById('chk-base-plate').addEventListener('change',e=>{ state.basePlate=e.target.checked; syncUI(); });
+  document.getElementById('chk-mirror').addEventListener('change',e=>{ state.mirror=e.target.checked; if(state.view==='sheets') renderSheetsView(); });
+  document.getElementById('chk-sheet-guide').addEventListener('change',e=>{ state.showSheetGuide=e.target.checked; if(state.view==='sheets') renderSheetsView(); });
 
-  document.querySelectorAll('[data-artmode]').forEach(b => b.addEventListener('click', () => {
-    state.artMode = b.dataset.artmode;
-    document.querySelectorAll('[data-artmode]').forEach(x=>x.classList.toggle('active', x===b)); scheduleUpdate(true);
-  }));
-  document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => {
-    state.preset = b.dataset.preset; state.uploadedImg = null; state.customText='';
-    document.querySelectorAll('.preset-btn').forEach(x=>x.classList.toggle('active', x===b)); scheduleUpdate(true);
-  }));
-  document.getElementById('btn-apply-text').addEventListener('click', () => {
-    const t = document.getElementById('custom-text').value.trim(); if (!t) return;
-    state.customText=t; state.uploadedImg=null; state.projectName=`${t} Lamp`; document.getElementById('project-name').value=state.projectName; scheduleUpdate(true);
-  });
-  document.getElementById('btn-invert').addEventListener('click', () => { state.invert=!state.invert; scheduleUpdate(true); });
+  document.querySelectorAll('.shape-btn').forEach(b=>b.addEventListener('click',()=>{ state.boxShape=b.dataset.shape; document.querySelectorAll('.shape-btn').forEach(x=>x.classList.toggle('active',x===b)); scheduleUpdate(true); }));
+  document.querySelectorAll('.area-btn').forEach(b=>b.addEventListener('click',()=>{ state.shadowAreaCm=Number(b.dataset.area); sliderInstances['mount-sl-area']?.setValue(state.shadowAreaCm); document.querySelectorAll('.area-btn').forEach(x=>x.classList.toggle('active',x===b)); scheduleUpdate(true); }));
+  document.querySelectorAll('.paper-btn').forEach(b=>b.addEventListener('click',()=>{ state.paper=b.dataset.paper; document.querySelectorAll('.paper-btn').forEach(x=>x.classList.toggle('active',x===b)); scheduleUpdate(true); }));
+  document.querySelectorAll('.layout-btn').forEach(b=>b.addEventListener('click',()=>{ state.layout=Number(b.dataset.layout); document.querySelectorAll('.layout-btn').forEach(x=>x.classList.toggle('active',x===b)); scheduleUpdate(true); }));
 
-  const bSl = (id, key, full=true, fn=null) => document.getElementById(id).addEventListener('input', e => {
-    state[key] = fn ? fn(Number(e.target.value)) : Number(e.target.value); scheduleUpdate(full);
-  });
-  bSl('sl-thr','threshold'); bSl('sl-con','contrast'); bSl('sl-scale','artScale'); bSl('sl-rot','artRotate');
-  bSl('sl-area','shadowAreaCm'); bSl('sl-box-w','boxW'); bSl('sl-box-d','boxD'); bSl('sl-box-h','boxH');
-  bSl('sl-border','borderMm'); bSl('sl-bridge-mm','bridgeMm',true, v=>v/10);
-  bSl('sl-lh','lightHeightPct'); bSl('sl-k','kelvin',false); bSl('sl-bri','brightness',false); bSl('sl-opa','paperOpacity',false);
-  document.getElementById('dock-lh').addEventListener('input', e => { state.lightHeightPct=Number(e.target.value); document.getElementById('sl-lh').value=state.lightHeightPct; scheduleUpdate(true); });
+  const tLed=()=>{ state.ledOn=!state.ledOn; scheduleUpdate(false); };
+  document.getElementById('btn-led').addEventListener('click',tLed);
+  document.getElementById('dock-led').addEventListener('click',tLed);
+  document.getElementById('dock-zoom-in').addEventListener('click',()=>{ orbit.dist=Math.max(0.42,orbit.dist-0.15); render3DCanvas(); });
+  document.getElementById('dock-zoom-out').addEventListener('click',()=>{ orbit.dist=Math.min(2.3,orbit.dist+0.15); render3DCanvas(); });
 
-  document.getElementById('chk-smooth').addEventListener('change', e=>{ state.smooth=e.target.checked; scheduleUpdate(true); });
-  document.getElementById('chk-rim').addEventListener('change', e=>{ state.topRim=e.target.checked; scheduleUpdate(true); });
-  document.getElementById('chk-bridges').addEventListener('change', e=>{ state.bridges=e.target.checked; scheduleUpdate(true); });
-  document.getElementById('chk-highlight-islands').addEventListener('change', e=>{ state.highlightIslands=e.target.checked; scheduleUpdate(true); });
-  document.getElementById('chk-base-plate').addEventListener('change', e=>{ state.basePlate=e.target.checked; syncUI(); });
-  document.getElementById('chk-mirror').addEventListener('change', e=>{ state.mirror=e.target.checked; if(state.view==='sheets') renderSheetsView(); });
-  document.getElementById('chk-sheet-guide').addEventListener('change', e=>{ state.showSheetGuide=e.target.checked; if(state.view==='sheets') renderSheetsView(); });
+  document.getElementById('sheet-z-in').addEventListener('click',()=>{ state.sheetZoom=Math.min(3,state.sheetZoom+0.25); renderSheetsView(); });
+  document.getElementById('sheet-z-out').addEventListener('click',()=>{ state.sheetZoom=Math.max(0.6,state.sheetZoom-0.25); renderSheetsView(); });
+  document.getElementById('sheet-z-fit').addEventListener('click',()=>{ state.sheetZoom=1; renderSheetsView(); });
 
-  document.querySelectorAll('.shape-btn').forEach(b=>b.addEventListener('click',()=>{
-    state.boxShape=b.dataset.shape;
-    document.querySelectorAll('.shape-btn').forEach(x=>x.classList.toggle('active',x===b)); scheduleUpdate(true);
-  }));
-  document.querySelectorAll('.area-btn').forEach(b=>b.addEventListener('click',()=>{
-    state.shadowAreaCm=Number(b.dataset.area); document.getElementById('sl-area').value=state.shadowAreaCm;
-    document.querySelectorAll('.area-btn').forEach(x=>x.classList.toggle('active',x===b)); scheduleUpdate(true);
-  }));
-  document.querySelectorAll('.paper-btn').forEach(b=>b.addEventListener('click',()=>{
-    state.paper=b.dataset.paper;
-    document.querySelectorAll('.paper-btn').forEach(x=>x.classList.toggle('active',x===b)); scheduleUpdate(true);
-  }));
-  document.querySelectorAll('.layout-btn').forEach(b=>b.addEventListener('click',()=>{
-    state.layout=Number(b.dataset.layout);
-    document.querySelectorAll('.layout-btn').forEach(x=>x.classList.toggle('active',x===b)); scheduleUpdate(true);
-  }));
+  const printNow=()=>{ setView('sheets'); setTimeout(()=>{ if(isAndroid()&&window.AndroidBridge.printPage) window.AndroidBridge.printPage(state.projectName); else window.print(); },200); };
+  ['btn-print-top','exp-print','tpl-print'].forEach(id=>document.getElementById(id).addEventListener('click',printNow));
+  ['exp-png','tpl-png'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{ const s=generateSheetCanvases(6.5); s.forEach((x,i)=>saveDataUrl(`${safeName()}_${i+1}of${s.length}.png`,x.canvas.toDataURL('image/png'),'image/png')); }));
+  document.getElementById('exp-svg').addEventListener('click',()=>{ const s=generateSheetCanvases(4.0); s.forEach((x,i)=>saveDataUrl(`${safeName()}_${i+1}of${s.length}.svg`,'data:image/svg+xml;base64,'+btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="${x.spec.pageW}mm" height="${x.spec.pageH}mm"><image href="${x.canvas.toDataURL('image/png')}" width="${x.spec.pageW}mm" height="${x.spec.pageH}mm"/></svg>`),'image/svg+xml')); });
+  document.getElementById('exp-client-card').addEventListener('click',exportClientCard);
+  document.getElementById('exp-share').addEventListener('click',()=>{ const s=generateSheetCanvases(5.5)[0]; if(s) shareDataUrl(`${safeName()}_sheet1.png`,s.canvas.toDataURL('image/png'),'image/png'); });
 
-  const tLed = ()=>{ state.ledOn=!state.ledOn; scheduleUpdate(false); };
-  document.getElementById('btn-led').addEventListener('click', tLed);
-  document.getElementById('dock-led').addEventListener('click', tLed);
-  document.getElementById('dock-zoom-in').addEventListener('click', ()=>{ orbit.dist=Math.max(0.45,orbit.dist-0.15); render3DCanvas(); });
-  document.getElementById('dock-zoom-out').addEventListener('click', ()=>{ orbit.dist=Math.min(2.2,orbit.dist+0.15); render3DCanvas(); });
-
-  // Sheets zoom buttons
-  document.getElementById('sheet-z-in').addEventListener('click', ()=>{ state.sheetZoom=Math.min(3,state.sheetZoom+0.25); renderSheetsView(); });
-  document.getElementById('sheet-z-out').addEventListener('click', ()=>{ state.sheetZoom=Math.max(0.6,state.sheetZoom-0.25); renderSheetsView(); });
-  document.getElementById('sheet-z-fit').addEventListener('click', ()=>{ state.sheetZoom=1.0; renderSheetsView(); });
-
-  const printNow = ()=>{ setView('sheets'); setTimeout(()=>{ if(isAndroid()&&window.AndroidBridge.printPage) window.AndroidBridge.printPage(state.projectName); else window.print(); }, 200); };
-  ['btn-print-top','exp-print','tpl-print'].forEach(id=>document.getElementById(id).addEventListener('click', printNow));
-  ['exp-png','tpl-png'].forEach(id=>document.getElementById(id).addEventListener('click', downloadAllPNGs));
-  document.getElementById('exp-svg').addEventListener('click', downloadAllSVGs);
-  document.getElementById('exp-client-card').addEventListener('click', exportClientCard);
-  document.getElementById('exp-share').addEventListener('click', ()=>{ const s=generateSheetCanvases(5.5)[0]; if(s) shareDataUrl(`${safeName()}_sheet1.png`, s.canvas.toDataURL('image/png'), 'image/png'); });
-
-  // Settings & Auto-updater
-  document.getElementById('btn-check-update').addEventListener('click', ()=>triggerUpdateCheck(false));
-  document.getElementById('btn-install-update').addEventListener('click', ()=>{
-    if (pendingUpdateInfo && isAndroid() && window.AndroidBridge.downloadAndInstallUpdate) {
-      window.AndroidBridge.downloadAndInstallUpdate(pendingUpdateInfo.apkUrl, pendingUpdateInfo.latestVersion);
-    }
-  });
-  document.getElementById('chk-auto-update').addEventListener('change', e=>{ state.autoUpdateCheck=e.target.checked; try{localStorage.setItem('sbp_auto_upd', e.target.checked?'1':'0');}catch{} });
+  document.getElementById('btn-check-update').addEventListener('click',()=>triggerUpdateCheck(false));
+  document.getElementById('btn-install-update').addEventListener('click',()=>{ if(pendingUpdateInfo&&isAndroid()&&window.AndroidBridge.downloadAndInstallUpdate) window.AndroidBridge.downloadAndInstallUpdate(pendingUpdateInfo.apkUrl,pendingUpdateInfo.latestVersion); });
+  document.getElementById('chk-auto-update').addEventListener('change',e=>{ state.autoUpdateCheck=e.target.checked; try{localStorage.setItem('sbp_auto_upd',e.target.checked?'1':'0');}catch{} });
   document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>{ state.lang=b.dataset.lang; applyLanguage(); }));
-  document.getElementById('brand-name-input').addEventListener('input', e=>{ state.brandName=e.target.value; });
+  document.getElementById('brand-name-input').addEventListener('input',e=>{ state.brandName=e.target.value; });
 
-  // 3D Orbit + Fixed Horizontal Direction + Two-Finger Pinch Zoom
-  const c3d = document.getElementById('canvas-3d');
-  c3d.addEventListener('pointerdown', e => { orbit.down=true; orbit.lx=e.clientX; orbit.ly=e.clientY; c3d.setPointerCapture(e.pointerId); });
-  c3d.addEventListener('pointermove', e => {
-    if (!orbit.down) return;
-    // FIXED: dragging right rotates right naturally, dragging left rotates left!
-    orbit.yaw -= (e.clientX - orbit.lx) * 0.008;
-    orbit.pitch = Math.max(0.18, Math.min(1.42, orbit.pitch + (e.clientY - orbit.ly) * 0.007));
-    orbit.lx = e.clientX; orbit.ly = e.clientY;
-    render3DCanvas();
+  // 3D Orbit (Fixed natural direction + two-finger pinch zoom)
+  const c3d=document.getElementById('canvas-3d');
+  c3d.addEventListener('pointerdown',e=>{ orbit.down=true; orbit.lx=e.clientX; orbit.ly=e.clientY; c3d.setPointerCapture(e.pointerId); });
+  c3d.addEventListener('pointermove',e=>{
+    if(!orbit.down) return;
+    orbit.yaw -= (e.clientX-orbit.lx)*0.008;
+    orbit.pitch = Math.max(0.18, Math.min(1.42, orbit.pitch + (e.clientY-orbit.ly)*0.007));
+    orbit.lx=e.clientX; orbit.ly=e.clientY; render3DCanvas();
   });
-  c3d.addEventListener('pointerup', ()=>{ orbit.down=false; });
-  c3d.addEventListener('touchstart', e => {
-    if (e.touches.length===2) { orbit.down=false; orbit.pinchDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); }
-  }, {passive:true});
-  c3d.addEventListener('touchmove', e => {
-    if (e.touches.length===2) {
-      const nd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
-      if (orbit.pinchDist>0) { orbit.dist=Math.max(0.42, Math.min(2.3, orbit.dist*(orbit.pinchDist/nd))); render3DCanvas(); }
-      orbit.pinchDist=nd;
-    }
-  }, {passive:true});
-  c3d.addEventListener('wheel', e => { e.preventDefault(); orbit.dist=Math.max(0.42,Math.min(2.3,orbit.dist+e.deltaY*0.001)); render3DCanvas(); }, {passive:false});
-
-  window.addEventListener('resize', ()=>{ if(state.view==='preview') render3DCanvas(); });
+  c3d.addEventListener('pointerup',()=>{ orbit.down=false; });
+  c3d.addEventListener('touchstart',e=>{ if(e.touches.length===2){ orbit.down=false; orbit.pinchDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); } },{passive:true});
+  c3d.addEventListener('touchmove',e=>{ if(e.touches.length===2){ const nd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); if(orbit.pinchDist>0){ orbit.dist=Math.max(0.42,Math.min(2.3,orbit.dist*(orbit.pinchDist/nd))); render3DCanvas(); } orbit.pinchDist=nd; } },{passive:true});
+  c3d.addEventListener('wheel',e=>{ e.preventDefault(); orbit.dist=Math.max(0.42,Math.min(2.3,orbit.dist+e.deltaY*0.001)); render3DCanvas(); },{passive:false});
+  window.addEventListener('resize',()=>{ if(state.view==='preview') render3DCanvas(); });
 }
 
-window.addEventListener('load', () => {
-  try {
-    const au = localStorage.getItem('sbp_auto_upd');
-    if (au === '0') { state.autoUpdateCheck = false; document.getElementById('chk-auto-update').checked = false; }
-  } catch {}
-  if (isAndroid() && typeof window.AndroidBridge.getAppVersion === 'function') {
-    const v = window.AndroidBridge.getAppVersion();
-    document.getElementById('set-ver').textContent = `v${v}`;
-    document.getElementById('hdr-ver').textContent = `v${v}`;
-  }
-  bindEvents();
-  rebuildMask(); rebuildWalls(); rebuildFloorShadow(); syncUI(); render3DCanvas();
-  if (state.autoUpdateCheck) setTimeout(()=>triggerUpdateCheck(true), 1200);
+window.addEventListener('load',()=>{
+  try{ if(localStorage.getItem('sbp_auto_upd')==='0'){ state.autoUpdateCheck=false; document.getElementById('chk-auto-update').checked=false; } }catch{}
+  if(isAndroid()&&window.AndroidBridge.getAppVersion){ const v=window.AndroidBridge.getAppVersion(); document.getElementById('set-ver').textContent=`v${v}`; document.getElementById('hdr-ver').textContent=`v${v}`; }
+  initSliders(); bindEvents(); rebuildMask(); rebuildWalls(); rebuildFloorShadow(); syncUI(); render3DCanvas();
+  if(state.autoUpdateCheck) setTimeout(()=>triggerUpdateCheck(true),1200);
 });
 </script>
 </body>
