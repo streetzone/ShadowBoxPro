@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ShadowBox Pro v2.0.1 — Precision Studio</title>
+  <title>ShadowBox Pro v2.1.0 — Precision Studio</title>
   <style>
     :root {
       --bg: #080a0f;
@@ -300,7 +300,7 @@
       #preview-stage { height: 100%; max-height: none; border-bottom: none; }
     }
     
-    /* ---- v2.0.1 Craft Studio Hub ---- */
+    /* ---- v2.1.0 Craft Studio Hub ---- */
     .studio-bar {
       display: flex; align-items: center; gap: 6px; padding: 6px 12px;
       background: #0d111a; border-bottom: 1px solid #1e2636;
@@ -411,7 +411,7 @@
         </svg>
       </div>
       <div class="brand-title">ShadowBox Pro</div>
-      <span class="ver-pill" id="hdr-ver">v2.0.1</span>
+      <span class="ver-pill" id="hdr-ver">v2.1.0</span>
     </div>
 
     <div class="nav-pills">
@@ -730,7 +730,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div>
                 <div style="font-weight:800;font-size:15px;" data-i18n="upd_title">App Updates</div>
-                <div style="font-size:11px;color:var(--sub);">ShadowBox Pro · Version <strong style="color:var(--amber-hi);" id="set-ver">v2.0.1</strong></div>
+                <div style="font-size:11px;color:var(--sub);">ShadowBox Pro · Version <strong style="color:var(--amber-hi);" id="set-ver">v2.1.0</strong></div>
               </div>
               <button class="btn-primary" id="btn-check-update" data-i18n="chk_upd_btn">Check for Update</button>
             </div>
@@ -763,62 +763,84 @@
     </main>
   </div>
 
-  <!-- ================= TOOL 4: STRING ART GENERATOR ================= -->
+  <!-- ================= TOOL 4: STRING ART PRO (v2.1.0) ================= -->
   <div class="studio-pane" id="studio-string">
     <div class="studio-side">
       <div class="card">
-        <div class="card-title">String Art Generator</div>
+        <div class="card-title">String Art Pro</div>
         <label class="studio-upload" for="sa-file">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span>Upload Portrait / Photo</span>
           <input type="file" id="sa-file" accept="image/*" style="display:none;" />
         </label>
         <div class="studio-row" style="margin-top:8px;">
-          <button class="studio-pill active" id="sa-use-sample">Use Demo</button>
-          <button class="btn-primary" id="sa-generate" style="padding:7px 10px;">Generate Path</button>
+          <button class="studio-pill active" id="sa-board-white">White Board</button>
+          <button class="studio-pill" id="sa-board-black">Black Board</button>
+          <button class="btn-primary" id="sa-generate" style="padding:7px 10px;">Generate</button>
+        </div>
+        <div class="studio-row" style="margin-top:6px;">
+          <button class="studio-pill active" data-sa-preset="smooth">Smooth</button>
+          <button class="studio-pill" data-sa-preset="contrast">Contrast</button>
+          <button class="studio-pill" data-sa-preset="sketch">Sketch</button>
+          <button class="studio-pill" data-sa-preset="soft">Soft</button>
         </div>
       </div>
 
       <div class="card">
+        <div id="mount-sa-diam"></div>
         <div id="mount-sa-nails"></div>
         <div id="mount-sa-lines"></div>
         <div id="mount-sa-weight"></div>
         <div id="mount-sa-contrast"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Step-by-Step Thread Guide</div>
-        <div class="studio-row" style="margin-bottom:6px;">
-          <button class="btn-secondary" id="sa-play" style="padding:6px 10px;">Play</button>
-          <button class="btn-secondary" id="sa-step-back" style="padding:6px 8px;">-10</button>
-          <button class="btn-secondary" id="sa-step-fwd" style="padding:6px 8px;">+10</button>
-          <button class="btn-secondary" id="sa-step-all" style="padding:6px 8px;">All</button>
+        <div id="sa-spacing-info" style="font-size:11px;color:#38bdf8;font-weight:700;margin-top:6px;padding:6px 8px;background:#0c1422;border:1px solid #1e3a5f;border-radius:8px;">
+          Circle: 40 cm · Spacing: 7.0 mm · 2×2 A4 Pages
         </div>
-        <div id="sa-step-info" style="font-size:11px;color:#fbbf24;font-weight:700;margin-bottom:6px;">Ready — tap Generate Path</div>
-        <div class="seq-box" id="sa-seq-box">Nail sequence will appear here (e.g. 1 → 84 → 142...)</div>
       </div>
 
       <div class="card">
+        <div class="card-title">Step-by-Step &amp; Voice Guide</div>
+        <div class="studio-row" style="margin-bottom:6px;">
+          <button class="btn-secondary" id="sa-play" style="padding:6px 8px;">Play</button>
+          <button class="btn-secondary" id="sa-voice" style="padding:6px 8px;">Voice: OFF</button>
+          <button class="btn-secondary" id="sa-step-back" style="padding:6px 6px;">-1</button>
+          <button class="btn-secondary" id="sa-step-fwd" style="padding:6px 6px;">+1</button>
+          <button class="btn-secondary" id="sa-step-10" style="padding:6px 6px;">+10</button>
+          <button class="btn-secondary" id="sa-step-all" style="padding:6px 6px;">All</button>
+        </div>
+        <div id="sa-step-info" style="font-size:11px;color:#fbbf24;font-weight:700;margin-bottom:6px;">Ready — tap Generate</div>
+        <div class="seq-box" id="sa-seq-box">Nail sequence will appear here (auto-saved)</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">True-Scale Multi-Page A4 Nail Template</div>
+        <div style="font-size:10.5px;color:#94a3b8;line-height:1.45;margin-bottom:8px;">
+          Exports <strong>exact 1:1 size A4 pages</strong> with red nail dots, numbers, overlap lines &amp; crosshairs. Tape the pages together to form the full circle.
+        </div>
         <div class="studio-row">
-          <button class="btn-primary" id="sa-export-ring">Save Nail Ring PNG</button>
+          <button class="btn-primary" id="sa-export-tiles">Save All A4 Nail Tiles</button>
+          <button class="btn-secondary" id="sa-export-ring">1-Page Overview</button>
+        </div>
+        <div class="studio-row" style="margin-top:6px;">
           <button class="btn-secondary" id="sa-export-txt">Save Steps TXT</button>
+          <button class="btn-secondary" id="sa-use-sample">Use Demo</button>
         </div>
       </div>
     </div>
 
-    <div class="studio-stage">
-      <div class="studio-badge" id="sa-badge">160 Nails · 900 Lines</div>
+    <div class="studio-stage" style="justify-content:flex-start;">
+      <div class="studio-badge" id="sa-badge">180 Nails · 1600 Lines</div>
       <div class="studio-canvas-wrap">
         <canvas id="sa-canvas" width="600" height="600"></canvas>
       </div>
+      <div class="slice-grid" id="sa-tile-preview-grid" style="max-width:600px;"></div>
     </div>
   </div>
 
-  <!-- ================= TOOL 5: BACKLIT HALFTONE PHOTO ================= -->
+  <!-- ================= TOOL 5: BACKLIT HALFTONE PRO (v2.1.0) ================= -->
   <div class="studio-pane" id="studio-halftone">
     <div class="studio-side">
       <div class="card">
-        <div class="card-title">Backlit Paper / Halftone Art</div>
+        <div class="card-title">Halftone &amp; Backlit Studio</div>
         <label class="studio-upload" for="ht-file">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span>Upload Photo</span>
@@ -826,13 +848,22 @@
         </label>
         <div class="studio-row" style="margin-top:8px;">
           <button class="studio-pill active" data-ht-mode="dots">Dots</button>
-          <button class="studio-pill" data-ht-mode="lines">Lines</button>
+          <button class="studio-pill" data-ht-mode="square">Square</button>
           <button class="studio-pill" data-ht-mode="diamond">Diamond</button>
+          <button class="studio-pill" data-ht-mode="lines">Lines</button>
+          <button class="studio-pill" data-ht-mode="hex">Hex</button>
+        </div>
+        <div class="studio-row" style="margin-top:6px;">
+          <button class="studio-pill" data-ht-preset="news">Newsprint</button>
+          <button class="studio-pill" data-ht-preset="pop">Pop-Art</button>
+          <button class="studio-pill active" data-ht-preset="portrait">Portrait</button>
+          <button class="studio-pill" data-ht-preset="laser">Laser</button>
         </div>
       </div>
 
       <div class="card">
         <div id="mount-ht-cell"></div>
+        <div id="mount-ht-angle"></div>
         <div id="mount-ht-contrast"></div>
         <div id="mount-ht-bias"></div>
       </div>
@@ -852,32 +883,34 @@
 
       <div class="card">
         <div class="studio-row">
-          <button class="btn-primary" id="ht-export-png">Save A4 Halftone PNG</button>
+          <button class="btn-primary" id="ht-export-svg">Save Vector SVG</button>
+          <button class="btn-secondary" id="ht-export-png">Save A4 PNG</button>
         </div>
       </div>
     </div>
 
     <div class="studio-stage">
-      <div class="studio-badge" id="ht-badge">Circle Dots · Backlight ON</div>
+      <div class="studio-badge" id="ht-badge">DOTS · 0° · Backlight ON</div>
       <div class="studio-canvas-wrap">
         <canvas id="ht-canvas" width="600" height="760"></canvas>
       </div>
     </div>
   </div>
 
-  <!-- ================= TOOL 6: CARDBOARD SLICE-ART ================= -->
+  <!-- ================= TOOL 6: SLICE-ART / LIGHTBOX PRO (v2.1.0) ================= -->
   <div class="studio-pane" id="studio-slice">
     <div class="studio-side">
       <div class="card">
-        <div class="card-title">Cardboard Slice-Art Studio</div>
+        <div class="card-title">Slice-Art &amp; Layered Lightbox</div>
         <label class="studio-upload" for="sl-file">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span>Upload Photo / Shape</span>
           <input type="file" id="sl-file" accept="image/*" style="display:none;" />
         </label>
         <div class="studio-row" style="margin-top:8px;">
-          <button class="studio-pill active" data-sl-view="stacked">Stacked</button>
-          <button class="studio-pill" data-sl-view="exploded">Exploded 3D</button>
+          <button class="studio-pill active" data-sl-view="exploded">Exploded 3D</button>
+          <button class="studio-pill" data-sl-view="stacked">Stacked</button>
+          <button class="studio-pill" data-sl-view="lightbox">Lightbox Glow</button>
         </div>
       </div>
 
@@ -888,7 +921,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title">Board Material</div>
+        <div class="card-title">Material / Light Color</div>
         <div class="studio-row">
           <button class="studio-pill active" data-sl-mat="kraft">Kraft</button>
           <button class="studio-pill" data-sl-mat="white">White</button>
@@ -897,16 +930,19 @@
       </div>
 
       <div class="card">
+        <div style="font-size:10.5px;color:#94a3b8;line-height:1.4;margin-bottom:8px;">
+          Tap any layer card below to save its individual cut sheet, or export all layers at once with hatched <strong>CUT OUT</strong> zones &amp; alignment crosshairs.
+        </div>
         <div class="studio-row">
-          <button class="btn-primary" id="sl-export-all">Save All Layer Sheets PNG</button>
+          <button class="btn-primary" id="sl-export-all">Save All Layer Sheets</button>
         </div>
       </div>
     </div>
 
     <div class="studio-stage" style="justify-content:flex-start;">
-      <div class="studio-badge" id="sl-badge">5 Layers · Kraft Board</div>
+      <div class="studio-badge" id="sl-badge">Drag canvas to tilt · 5 Layers</div>
       <div class="studio-canvas-wrap">
-        <canvas id="sl-canvas" width="560" height="440"></canvas>
+        <canvas id="sl-canvas" width="560" height="440" style="cursor:grab;touch-action:none;"></canvas>
       </div>
       <div class="slice-grid" id="sl-layer-grid"></div>
     </div>
@@ -1059,7 +1095,7 @@ const I18N = {
   }
 };
 
-const APP_VERSION = 'v2.0.1';
+const APP_VERSION = 'v2.1.0';
 const PAPER_MM = {
   A4: { name:'A4', w:210, h:297 }, A3: { name:'A3', w:297, h:420 },
   Letter: { name:'Letter', w:215.9, h:279.4 }, Legal: { name:'Legal', w:215.9, h:355.6 }
@@ -2262,7 +2298,7 @@ window.addEventListener('load',()=>{
 });
 
 // =========================================================================
-// v2.0.1 CRAFT STUDIO SUITE: STRING ART, HALFTONE, CARDBOARD SLICE-ART
+// v2.1.0 CRAFT STUDIO SUITE PRO
 // =========================================================================
 let activeStudio = 'lamp';
 let studioInitialized = false;
@@ -2294,32 +2330,142 @@ function sampleGrayscaleSquare(img, size, contrastPct, invert) {
   return out;
 }
 
+function updateTopBarForStudio(name) {
+  const isLamp = name === 'lamp';
+  const navPills = document.querySelector('.nav-pills');
+  const printBtn = document.getElementById('btn-print-top');
+  if (navPills) navPills.style.display = isLamp ? 'flex' : 'none';
+  if (printBtn) printBtn.style.display = isLamp ? '' : 'none';
+}
+
 function switchStudio(name) {
   activeStudio = name;
+  stopSaPlay();
   document.querySelectorAll('.studio-tab').forEach(b => b.classList.toggle('active', b.dataset.studio === name));
   document.getElementById('studio-lamp').style.display = name === 'lamp' ? '' : 'none';
   ['string', 'halftone', 'slice'].forEach(k => {
     document.getElementById(`studio-${k}`).classList.toggle('active', k === name);
   });
+  updateTopBarForStudio(name);
   if (!studioInitialized) initStudioTools();
   if (name === 'lamp') setTimeout(render3DCanvas, 20);
-  if (name === 'string') { if (!saState.seq.length) runStringArt(); else drawStringArtPreview(); }
+  if (name === 'string') { if (!saState.seq.length) runStringArt(); else { drawStringArtPreview(); updateSaSpacingUI(); } }
   if (name === 'halftone') renderHalftone();
   if (name === 'slice') renderSliceArt();
 }
 
-// ---------- TOOL 4: STRING ART ----------
+// ---------- TOOL 4: STRING ART PRO + 1:1 TILED A4 NAIL TEMPLATES ----------
 const saState = {
-  img: null, nails: 160, maxLines: 900, weight: 22, contrast: 135,
-  seq: [], showCount: 900, playing: false, playTimer: null
+  img: null, diamCm: 40, nails: 180, maxLines: 1600, weight: 22, contrast: 145,
+  board: 'white', preset: 'smooth', seq: [], showCount: 0,
+  playing: false, playTimer: null, voice: false, lastSeqNails: 180
 };
+
+function computeNailTileGrid(diamCm) {
+  const A4_W = 210, A4_H = 297, OVERLAP = 12, MARGIN = 12;
+  const effW = A4_W - MARGIN * 2 - OVERLAP;
+  const effH = A4_H - MARGIN * 2 - OVERLAP;
+  const dMm = diamCm * 10;
+  const rMm = dMm / 2;
+  const cols = Math.max(1, Math.ceil((dMm + 28) / effW));
+  const rows = Math.max(1, Math.ceil((dMm + 28) / effH));
+  const totalW = cols * effW + OVERLAP;
+  const totalH = rows * effH + OVERLAP;
+  const cx = totalW / 2, cy = totalH / 2;
+  const nailsAll = getNailCoords(saState.nails, cx, cy, rMm);
+  const tiles = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x0 = c * effW, y0 = r * effH;
+      const x1 = x0 + (A4_W - MARGIN * 2), y1 = y0 + (A4_H - MARGIN * 2);
+      const hits = [];
+      nailsAll.forEach(([nx, ny], idx) => {
+        if (nx >= x0 - 2 && nx <= x1 + 2 && ny >= y0 - 2 && ny <= y1 + 2) hits.push({ idx: idx + 1, x: nx, y: ny });
+      });
+      if (hits.length > 0) tiles.push({ r, c, x0, y0, x1, y1, hits, A4_W, A4_H, MARGIN, OVERLAP, cx, cy, rMm });
+    }
+  }
+  return { rows, cols, tiles, spacingMm: (Math.PI * dMm) / saState.nails };
+}
+
+function updateSaSpacingUI() {
+  const g = computeNailTileGrid(saState.diamCm);
+  const el = document.getElementById('sa-spacing-info');
+  if (el) el.textContent = `Circle: ${saState.diamCm} cm · Nail Gap: ${g.spacingMm.toFixed(1)} mm · ${g.tiles.length} A4 Page${g.tiles.length > 1 ? 's' : ''} (${g.cols}×${g.rows} grid, empty center skipped)`;
+  const gridEl = document.getElementById('sa-tile-preview-grid');
+  if (!gridEl) return;
+  gridEl.innerHTML = '';
+  g.tiles.slice(0, 12).forEach((t, ti) => {
+    const card = document.createElement('div'); card.className = 'slice-thumb-card';
+    const tc = document.createElement('canvas'); tc.width = 140; tc.height = 198;
+    drawNailTileToCanvas(tc, t, ti + 1, g.tiles.length, 0.66);
+    card.appendChild(tc);
+    const first = t.hits[0]?.idx ?? '-', last = t.hits[t.hits.length - 1]?.idx ?? '-';
+    const sp = document.createElement('span');
+    sp.textContent = `Page ${ti + 1} (R${t.r+1}C${t.c+1}) · ${t.hits.length} nails (#${first}–#${last})`;
+    card.appendChild(sp);
+    card.addEventListener('click', () => exportSingleNailTile(t, ti + 1, g.tiles.length));
+    gridEl.appendChild(card);
+  });
+}
+
+function drawNailTileToCanvas(cv, tile, pageNum, totalPages, pxPerMm) {
+  const ctx = cv.getContext('2d');
+  const mm = v => v * pxPerMm;
+  const W = tile.A4_W, H = tile.A4_H, M = tile.MARGIN;
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([mm(2), mm(2)]); ctx.lineWidth = Math.max(0.8, mm(0.35));
+  ctx.strokeRect(mm(M), mm(M), mm(W - M * 2), mm(H - M * 2)); ctx.restore();
+  ctx.fillStyle = '#0f172a'; ctx.font = `800 ${Math.max(8, mm(4.2))}px sans-serif`;
+  ctx.fillText(`STRING ART NAIL TILE ${pageNum}/${totalPages} (R${tile.r+1} C${tile.c+1})`, mm(M + 2), mm(M + 5.5));
+  ctx.fillStyle = '#475569'; ctx.font = `700 ${Math.max(6, mm(2.6))}px sans-serif`;
+  ctx.fillText(`Board: ${saState.diamCm} cm · ${saState.nails} Nails · ${tile.hits.length} nails on this sheet · Print 100% Scale`, mm(M + 2), mm(M + 9.5));
+  if (pxPerMm >= 1.5) {
+    const rx = W - M - 54, ry = M + 6;
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = mm(0.5);
+    ctx.beginPath(); ctx.moveTo(mm(rx), mm(ry)); ctx.lineTo(mm(rx + 50), mm(ry));
+    for (let t = 0; t <= 50; t += 10) { ctx.moveTo(mm(rx + t), mm(ry - 2)); ctx.lineTo(mm(rx + t), mm(ry + 1.4)); }
+    ctx.stroke();
+    ctx.fillStyle = '#dc2626'; ctx.font = `700 ${mm(2.2)}px sans-serif`;
+    ctx.fillText('50 mm Scale Check', mm(rx + 7), mm(ry + 4.4));
+  }
+  const ox = M - tile.x0, oy = M - tile.y0;
+  ctx.save(); ctx.beginPath(); ctx.rect(mm(M), mm(M + 11), mm(W - M * 2), mm(H - M * 2 - 11)); ctx.clip();
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = Math.max(0.8, mm(0.45));
+  ctx.beginPath(); ctx.arc(mm(ox + tile.cx), mm(oy + tile.cy), mm(tile.rMm), 0, Math.PI * 2); ctx.stroke();
+  tile.hits.forEach(h => {
+    const px = mm(ox + h.x), py = mm(oy + h.y);
+    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(px, py, Math.max(1.8, mm(1.15)), 0, Math.PI * 2); ctx.fill();
+    if (pxPerMm >= 1.2 || h.idx % 3 === 0) {
+      const a = Math.atan2(h.y - tile.cy, h.x - tile.cx);
+      const lx = mm(ox + h.x + Math.cos(a) * 5.2), ly = mm(oy + h.y + Math.sin(a) * 5.2);
+      ctx.fillStyle = '#0f172a'; ctx.font = `800 ${Math.max(5.5, mm(2.6))}px sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText(String(h.idx), lx, ly + mm(0.9));
+    }
+  });
+  ctx.textAlign = 'left'; ctx.restore();
+  ctx.strokeStyle = '#16a34a'; ctx.lineWidth = Math.max(0.9, mm(0.45));
+  [[M, M], [W - M, M], [M, H - M], [W - M, H - M]].forEach(([x, y]) => {
+    ctx.beginPath(); ctx.moveTo(mm(x - 4), mm(y)); ctx.lineTo(mm(x + 4), mm(y));
+    ctx.moveTo(mm(x), mm(y - 4)); ctx.lineTo(mm(x), mm(y + 4)); ctx.stroke();
+  });
+}
+
+function exportSingleNailTile(tile, pageNum, totalPages) {
+  const cv = document.createElement('canvas'); cv.width = Math.round(tile.A4_W * 6.0); cv.height = Math.round(tile.A4_H * 6.0);
+  drawNailTileToCanvas(cv, tile, pageNum, totalPages, 6.0);
+  saveDataUrl(`${safeName()}_nail_tile_${pageNum}of${totalPages}.png`, cv.toDataURL('image/png'), 'image/png');
+}
+
+function exportAllNailTiles() {
+  const g = computeNailTileGrid(saState.diamCm);
+  g.tiles.forEach((t, i) => exportSingleNailTile(t, i + 1, g.tiles.length));
+  toast(`Saved ${g.tiles.length} true-scale A4 nail pages!`);
+}
 
 function getNailCoords(n, cx, cy, r) {
   const pts = [];
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
-  }
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
   return pts;
 }
 
@@ -2327,302 +2473,246 @@ function runStringArt() {
   stopSaPlay();
   const sz = 160;
   const srcImg = getSharedSourceImage(saState.img);
-  const gray = sampleGrayscaleSquare(srcImg, sz, saState.contrast, false);
-  // Darkness residual inside circle
+  let ctr = saState.contrast;
+  if (saState.preset === 'contrast') ctr = Math.min(260, ctr + 35);
+  if (saState.preset === 'soft') ctr = Math.max(70, ctr - 25);
+  const gray = sampleGrayscaleSquare(srcImg, sz, ctr, saState.board === 'black');
   const err = new Float32Array(sz * sz);
   const rCirc = sz * 0.485, c0 = sz / 2;
-  for (let y = 0; y < sz; y++) {
-    for (let x = 0; x < sz; x++) {
-      const inside = Math.hypot(x - c0, y - c0) <= rCirc;
-      err[y * sz + x] = inside ? Math.max(0, 1 - gray[y * sz + x]) : 0;
+  for (let y = 0; y < sz; y++) for (let x = 0; x < sz; x++) {
+    const inside = Math.hypot(x - c0, y - c0) <= rCirc;
+    let val = inside ? Math.max(0, 1 - gray[y * sz + x]) : 0;
+    if (saState.preset === 'sketch' && inside && x > 0 && y > 0 && x < sz - 1 && y < sz - 1) {
+      const edge = Math.abs(gray[y*sz+x+1] - gray[y*sz+x-1]) + Math.abs(gray[(y+1)*sz+x] - gray[(y-1)*sz+x]);
+      val = Math.min(1, val * 0.55 + edge * 1.4);
     }
+    err[y * sz + x] = val;
   }
-  const N = saState.nails;
-  const nails = getNailCoords(N, c0, c0, rCirc - 0.5);
-
+  const N = saState.nails, nails = getNailCoords(N, c0, c0, rCirc - 0.5);
   const sampleLine = (a, b) => {
     const [x0, y0] = nails[a], [x1, y1] = nails[b];
     const steps = Math.max(8, Math.round(Math.hypot(x1 - x0, y1 - y0)));
     let sum = 0;
     for (let s = 0; s <= steps; s++) {
-      const t = s / steps;
-      const x = Math.round(x0 + (x1 - x0) * t), y = Math.round(y0 + (y1 - y0) * t);
+      const t = s / steps, x = Math.round(x0 + (x1 - x0) * t), y = Math.round(y0 + (y1 - y0) * t);
       if (x >= 0 && x < sz && y >= 0 && y < sz) sum += err[y * sz + x];
     }
     return sum / (steps + 1);
   };
-
   const subtractLine = (a, b, strength) => {
     const [x0, y0] = nails[a], [x1, y1] = nails[b];
     const steps = Math.max(8, Math.round(Math.hypot(x1 - x0, y1 - y0)));
     for (let s = 0; s <= steps; s++) {
-      const t = s / steps;
-      const x = Math.round(x0 + (x1 - x0) * t), y = Math.round(y0 + (y1 - y0) * t);
+      const t = s / steps, x = Math.round(x0 + (x1 - x0) * t), y = Math.round(y0 + (y1 - y0) * t);
       if (x >= 0 && x < sz && y >= 0 && y < sz) err[y * sz + x] = Math.max(0, err[y * sz + x] - strength);
     }
   };
-
-  const seq = [0];
-  let cur = 0;
-  const recent = new Map();
-  const minSkip = Math.max(8, Math.round(N * 0.08));
-  const dec = saState.weight / 100;
-
+  const seq = [0]; let cur = 0; const recent = new Map();
+  const minSkip = Math.max(8, Math.round(N * 0.08)), dec = saState.weight / 100;
   for (let step = 0; step < saState.maxLines; step++) {
     let best = -1, bestScore = -1;
-    // Fast candidate stride across the circle
-    const stride = N > 180 ? 2 : 1;
+    const stride = N > 220 ? 2 : 1;
     for (let cand = (step % stride); cand < N; cand += stride) {
-      const d = Math.abs(cand - cur);
-      if (Math.min(d, N - d) < minSkip) continue;
+      const d = Math.abs(cand - cur); if (Math.min(d, N - d) < minSkip) continue;
       const key = cur < cand ? `${cur}-${cand}` : `${cand}-${cur}`;
-      if (recent.has(key) && step - recent.get(key) < 40) continue;
+      if (recent.has(key) && step - recent.get(key) < 35) continue;
       const sc = sampleLine(cur, cand);
       if (sc > bestScore) { bestScore = sc; best = cand; }
     }
-    if (best === -1 || bestScore < 0.025) break;
+    if (best === -1 || bestScore < 0.02) break;
     subtractLine(cur, best, dec);
-    const key = cur < best ? `${cur}-${best}` : `${best}-${cur}`;
-    recent.set(key, step);
-    seq.push(best);
-    cur = best;
+    recent.set(cur < best ? `${cur}-${best}` : `${best}-${cur}`, step);
+    seq.push(best); cur = best;
   }
-
-  saState.seq = seq;
-  saState.showCount = seq.length - 1;
-  updateSaText();
-  drawStringArtPreview();
+  saState.seq = seq; saState.lastSeqNails = N; saState.showCount = seq.length - 1;
+  saveSaProgress(); updateSaText(); updateSaSpacingUI(); drawStringArtPreview();
 }
 
 function drawStringArtPreview() {
-  const cv = document.getElementById('sa-canvas');
-  if (!cv) return;
+  const cv = document.getElementById('sa-canvas'); if (!cv) return;
   const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, R = W * 0.44;
-  ctx.fillStyle = '#faf8f3'; ctx.fillRect(0, 0, W, H);
-  // Subtle wood ring border
-  ctx.strokeStyle = '#d6c9b3'; ctx.lineWidth = 10;
+  const isDark = saState.board === 'black';
+  ctx.fillStyle = isDark ? '#0f1219' : '#faf8f3'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = isDark ? '#334155' : '#d6c9b3'; ctx.lineWidth = 10;
   ctx.beginPath(); ctx.arc(cx, cy, R + 8, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = '#b9a88c'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-
   const nails = getNailCoords(saState.nails, cx, cy, R);
-  const count = Math.min(saState.showCount, Math.max(0, saState.seq.length - 1));
-  ctx.save();
-  ctx.strokeStyle = `rgba(15, 23, 42, ${Math.max(0.08, Math.min(0.42, saState.weight / 95))})`;
-  ctx.lineWidth = 0.9;
-  ctx.beginPath();
-  for (let i = 0; i < count; i++) {
-    const a = nails[saState.seq[i]], b = nails[saState.seq[i + 1]];
-    ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+  const validSeq = saState.lastSeqNails === saState.nails && saState.seq.length > 1;
+  const count = validSeq ? Math.min(saState.showCount, saState.seq.length - 1) : 0;
+  if (validSeq && count > 0) {
+    ctx.save(); const alpha = Math.max(0.10, Math.min(0.45, saState.weight / 85));
+    ctx.strokeStyle = isDark ? `rgba(248,250,252,${alpha})` : `rgba(15,23,42,${alpha})`; ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    for (let i = 0; i < count; i++) {
+      const a = nails[saState.seq[i]], b = nails[saState.seq[i + 1]];
+      if (!a || !b) continue;
+      ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+    }
+    ctx.stroke(); ctx.restore();
   }
-  ctx.stroke();
-  ctx.restore();
-
-  // Draw nails
-  ctx.fillStyle = '#334155';
-  for (let i = 0; i < nails.length; i++) {
-    ctx.beginPath(); ctx.arc(nails[i][0], nails[i][1], 1.7, 0, Math.PI * 2); ctx.fill();
-  }
-  // Highlight active nail when stepping
-  if (count > 0 && count < saState.seq.length - 1) {
+  ctx.fillStyle = isDark ? '#f59e0b' : '#334155';
+  for (let i = 0; i < nails.length; i++) { ctx.beginPath(); ctx.arc(nails[i][0], nails[i][1], 1.7, 0, Math.PI * 2); ctx.fill(); }
+  if (validSeq && count > 0 && count < saState.seq.length - 1) {
     const curPt = nails[saState.seq[count]];
-    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(curPt[0], curPt[1], 7, 0, Math.PI * 2); ctx.stroke();
+    if (curPt) { ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(curPt[0], curPt[1], 7, 0, Math.PI * 2); ctx.stroke(); }
   }
-  document.getElementById('sa-badge').textContent = `${saState.nails} Nails · ${count}/${Math.max(0, saState.seq.length - 1)} Lines`;
+  document.getElementById('sa-badge').textContent = `${saState.nails} Nails · ${count}/${validSeq ? saState.seq.length - 1 : 0} Lines`;
 }
 
+function speakNailStep(num) {
+  if (!saState.voice || !('speechSynthesis' in window)) return;
+  try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(num)); u.rate = 1.05; window.speechSynthesis.speak(u); } catch {}
+}
+function saveSaProgress() {
+  try { localStorage.setItem('sbp_sa_prog_v1', JSON.stringify({ nails: saState.nails, diamCm: saState.diamCm, step: saState.showCount, total: Math.max(0, saState.seq.length - 1) })); } catch {}
+}
 function updateSaText() {
-  const total = Math.max(0, saState.seq.length - 1);
-  const shown = Math.min(saState.showCount, total);
-  document.getElementById('sa-step-info').textContent = `Step ${shown} of ${total} (1-indexed nail numbers)`;
-  const sliceStart = Math.max(0, shown - 14);
-  const seqPreview = saState.seq.slice(sliceStart, shown + 1).map(n => n + 1).join(' → ');
-  document.getElementById('sa-seq-box').textContent = seqPreview || 'No sequence yet.';
+  const total = Math.max(0, saState.seq.length - 1), shown = Math.min(saState.showCount, total);
+  document.getElementById('sa-step-info').textContent = `Step ${shown} of ${total} · Current nail: #${(saState.seq[shown] ?? 0) + 1}`;
+  const s0 = Math.max(0, shown - 14);
+  document.getElementById('sa-seq-box').textContent = saState.seq.slice(s0, shown + 1).map(n => n + 1).join(' → ') || 'Tap Generate to create nail sequence.';
 }
-
 function stopSaPlay() {
   saState.playing = false;
   if (saState.playTimer) { clearInterval(saState.playTimer); saState.playTimer = null; }
   const b = document.getElementById('sa-play'); if (b) b.textContent = 'Play';
 }
-
 function exportStringArtRing() {
   const cv = document.createElement('canvas'); cv.width = 1654; cv.height = 2339;
-  const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
-  ctx.fillStyle = '#0f172a'; ctx.font = '800 44px sans-serif';
-  ctx.fillText('SHADOWBOX PRO — STRING ART NAIL TEMPLATE', 70, 95);
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#0f172a'; ctx.font = '800 44px sans-serif'; ctx.fillText('STRING ART — 1-PAGE OVERVIEW', 70, 95);
   ctx.fillStyle = '#475569'; ctx.font = '700 26px sans-serif';
-  ctx.fillText(`${saState.nails} Nails | ${Math.max(0, saState.seq.length - 1)} Thread Steps | Print at 100% Scale`, 70, 138);
-
+  ctx.fillText(`Diameter: ${saState.diamCm} cm | ${saState.nails} Nails | For true-size printing use "Save All A4 Nail Tiles"`, 70, 138);
   const cx = cv.width / 2, cy = cv.height / 2 + 10, R = 640;
-  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(cx - 28, cy); ctx.lineTo(cx + 28, cy); ctx.moveTo(cx, cy - 28); ctx.lineTo(cx, cy + 28); ctx.stroke();
-
-  const nails = getNailCoords(saState.nails, cx, cy, R);
-  nails.forEach(([x, y], i) => {
-    ctx.fillStyle = '#dc2626';
-    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+  getNailCoords(saState.nails, cx, cy, R).forEach(([x, y], i) => {
+    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
     if (i % 5 === 0 || saState.nails <= 100) {
       const a = (i / saState.nails) * Math.PI * 2 - Math.PI / 2;
-      const lx = cx + Math.cos(a) * (R + 36), ly = cy + Math.sin(a) * (R + 36);
       ctx.fillStyle = '#0f172a'; ctx.font = '700 20px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(String(i + 1), lx, ly + 7);
+      ctx.fillText(String(i + 1), cx + Math.cos(a) * (R + 36), cy + Math.sin(a) * (R + 36) + 7);
     }
   });
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#0f172a'; ctx.font = '700 24px sans-serif';
-  ctx.fillText('1. Tape sheet on circular board. 2. Hammer 1 nail on every RED dot. 3. Follow TXT sequence numbers.', 70, cv.height - 90);
-  saveDataUrl(`${safeName()}_string_art_ring.png`, cv.toDataURL('image/png'), 'image/png');
+  ctx.textAlign = 'left'; saveDataUrl(`${safeName()}_string_overview.png`, cv.toDataURL('image/png'), 'image/png');
 }
-
 function exportStringArtTxt() {
   if (!saState.seq.length) { toast('Generate path first!'); return; }
-  const txt = `ShadowBox Pro — String Art Sequence\nNails: ${saState.nails}\nTotal Lines: ${saState.seq.length - 1}\n\n` +
-    saState.seq.map((n, i) => `${i}: ${n + 1}`).join('\n');
+  const txt = `ShadowBox Pro — String Art Sequence\nBoard Diameter: ${saState.diamCm} cm\nNails: ${saState.nails}\nTotal Lines: ${saState.seq.length - 1}\n\n` + saState.seq.map((n, i) => `${i}: ${n + 1}`).join('\n');
   saveDataUrl(`${safeName()}_string_steps.txt`, 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt), 'text/plain');
 }
 
-// ---------- TOOL 5: BACKLIT HALFTONE PHOTO ----------
-const htState = { img: null, mode: 'dots', cell: 11, contrast: 135, bias: 0, backlight: true, invert: false, tone: 'warm' };
+// ---------- TOOL 5: BACKLIT HALFTONE PRO ----------
+const htState = { img: null, mode: 'dots', cell: 11, angle: 0, contrast: 140, bias: 0, backlight: true, invert: false, tone: 'warm' };
 
-function renderHalftone(targetCv, scaleMul = 1) {
-  const cv = targetCv || document.getElementById('ht-canvas');
-  if (!cv) return;
-  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
-
-  // Background (Backlight preview vs plain print)
-  if (!targetCv && htState.backlight) {
-    const col = htState.tone === 'warm' ? ['#fde68a', '#b45309', '#451a03'] :
-                htState.tone === 'cool' ? ['#e0f2fe', '#0284c7', '#082f49'] :
-                                          ['#ffffff', '#cbd5e1', '#334155'];
-    const grd = ctx.createRadialGradient(W/2, H/2, W*0.05, W/2, H/2, W*0.75);
-    grd.addColorStop(0, col[0]); grd.addColorStop(0.55, col[1]); grd.addColorStop(1, col[2]);
-    ctx.fillStyle = grd;
-  } else {
-    ctx.fillStyle = '#ffffff';
-  }
-  ctx.fillRect(0, 0, W, H);
-
+function computeHalftoneCells(W, H, cellPx) {
   const srcImg = getSharedSourceImage(htState.img);
-  const cols = Math.max(12, Math.round(W / (htState.cell * scaleMul)));
-  const rows = Math.max(12, Math.round(H / (htState.cell * scaleMul)));
+  const cols = Math.max(12, Math.round(W / cellPx)), rows = Math.max(12, Math.round(H / cellPx));
   const gcv = document.createElement('canvas'); gcv.width = cols; gcv.height = rows;
-  const gctx = gcv.getContext('2d');
-  gctx.fillStyle = '#fff'; gctx.fillRect(0, 0, cols, rows);
-  const iw = srcImg.naturalWidth || srcImg.width || cols;
-  const ih = srcImg.naturalHeight || srcImg.height || rows;
+  const gctx = gcv.getContext('2d'); gctx.fillStyle = '#fff'; gctx.fillRect(0, 0, cols, rows);
+  const iw = srcImg.naturalWidth || srcImg.width || cols, ih = srcImg.naturalHeight || srcImg.height || rows;
   const sc = Math.max(cols / iw, rows / ih);
   gctx.drawImage(srcImg, (cols - iw * sc) / 2, (rows - ih * sc) / 2, iw * sc, ih * sc);
-  const px = gctx.getImageData(0, 0, cols, rows).data;
+  return { cols, rows, px: gctx.getImageData(0, 0, cols, rows).data };
+}
 
-  const cw = W / cols, ch = H / rows, k = htState.contrast / 100, bOff = htState.bias / 100;
-  ctx.fillStyle = '#0f172a';
-  ctx.strokeStyle = '#0f172a';
-
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const i = (r * cols + c) * 4;
-      let lum = (0.299 * px[i] + 0.587 * px[i+1] + 0.114 * px[i+2]) / 255;
-      lum = Math.max(0, Math.min(1, (lum - 0.5) * k + 0.5 + bOff));
-      if (htState.invert) lum = 1 - lum;
-      const dark = 1 - lum;
-      if (dark < 0.04) continue;
-      const cx = (c + 0.5) * cw, cy = (r + 0.5) * ch;
-
-      if (htState.mode === 'dots') {
-        const rad = (cw * 0.49) * Math.sqrt(dark);
-        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill();
-      } else if (htState.mode === 'diamond') {
-        const d = (cw * 0.56) * Math.sqrt(dark);
-        ctx.beginPath(); ctx.moveTo(cx, cy - d); ctx.lineTo(cx + d, cy); ctx.lineTo(cx, cy + d); ctx.lineTo(cx - d, cy); ctx.closePath(); ctx.fill();
-      } else {
-        ctx.lineWidth = Math.max(0.6, cw * 0.78 * dark);
-        ctx.beginPath(); ctx.moveTo(cx - cw * 0.5, cy + ch * 0.5); ctx.lineTo(cx + cw * 0.5, cy - ch * 0.5); ctx.stroke();
-      }
-    }
+function renderHalftone(targetCv, scaleMul = 1) {
+  const cv = targetCv || document.getElementById('ht-canvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  if (!targetCv && htState.backlight) {
+    const col = htState.tone === 'warm' ? ['#fef08a', '#f59e0b', '#78350f'] : htState.tone === 'cool' ? ['#e0f2fe', '#38bdf8', '#0c4a6e'] : ['#ffffff', '#e2e8f0', '#64748b'];
+    const grd = ctx.createRadialGradient(W/2, H/2, W*0.04, W/2, H/2, W*0.72);
+    grd.addColorStop(0, col[0]); grd.addColorStop(0.55, col[1]); grd.addColorStop(1, col[2]); ctx.fillStyle = grd;
+  } else ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+  const { cols, rows, px } = computeHalftoneCells(W, H, htState.cell * scaleMul);
+  const cw = W / cols, ch = H / rows, k = htState.contrast / 100, bOff = htState.bias / 100, radAngle = (htState.angle * Math.PI) / 180;
+  ctx.fillStyle = (!targetCv && htState.backlight) ? 'rgba(15, 23, 42, 0.90)' : '#0f172a'; ctx.strokeStyle = ctx.fillStyle;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const i = (r * cols + c) * 4;
+    let lum = (0.299 * px[i] + 0.587 * px[i+1] + 0.114 * px[i+2]) / 255;
+    lum = Math.max(0, Math.min(1, (lum - 0.5) * k + 0.5 + bOff));
+    if (htState.invert) lum = 1 - lum;
+    const dark = 1 - lum; if (dark < 0.05) continue;
+    ctx.save(); ctx.translate((c + 0.5) * cw, (r + 0.5) * ch); if (radAngle) ctx.rotate(radAngle);
+    if (htState.mode === 'dots') { ctx.beginPath(); ctx.arc(0, 0, cw*0.49*Math.sqrt(dark), 0, Math.PI*2); ctx.fill(); }
+    else if (htState.mode === 'square') { const s = cw*0.92*Math.sqrt(dark); ctx.fillRect(-s/2, -s/2, s, s); }
+    else if (htState.mode === 'diamond') { const d = cw*0.58*Math.sqrt(dark); ctx.beginPath(); ctx.moveTo(0,-d); ctx.lineTo(d,0); ctx.lineTo(0,d); ctx.lineTo(-d,0); ctx.closePath(); ctx.fill(); }
+    else if (htState.mode === 'hex') { const d = cw*0.53*Math.sqrt(dark); ctx.beginPath(); for (let q=0;q<6;q++){ const a=q*Math.PI/3; q===0?ctx.moveTo(Math.cos(a)*d,Math.sin(a)*d):ctx.lineTo(Math.cos(a)*d,Math.sin(a)*d); } ctx.closePath(); ctx.fill(); }
+    else { ctx.lineWidth = Math.max(0.7, cw*0.80*dark); ctx.beginPath(); ctx.moveTo(-cw*0.52,0); ctx.lineTo(cw*0.52,0); ctx.stroke(); }
+    ctx.restore();
   }
-  if (!targetCv) {
-    document.getElementById('ht-badge').textContent = `${htState.mode.toUpperCase()} · Backlight ${htState.backlight ? 'ON' : 'OFF'}`;
+  if (!targetCv) document.getElementById('ht-badge').textContent = `${htState.mode.toUpperCase()} · ${htState.angle}° · Backlight ${htState.backlight ? 'ON' : 'OFF'}`;
+}
+
+function exportHalftoneSVG() {
+  const W = 600, H = 760, { cols, rows, px } = computeHalftoneCells(W, H, htState.cell);
+  const cw = W / cols, ch = H / rows, k = htState.contrast / 100, bOff = htState.bias / 100, shapes = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const i = (r * cols + c) * 4;
+    let lum = (0.299 * px[i] + 0.587 * px[i+1] + 0.114 * px[i+2]) / 255;
+    lum = Math.max(0, Math.min(1, (lum - 0.5) * k + 0.5 + bOff));
+    if (htState.invert) lum = 1 - lum;
+    const dark = 1 - lum; if (dark < 0.05) continue;
+    const cx = ((c + 0.5) * cw).toFixed(2), cy = ((r + 0.5) * ch).toFixed(2);
+    const tf = htState.angle ? ` transform="rotate(${htState.angle} ${cx} ${cy})"` : '';
+    if (htState.mode === 'square') { const s = cw*0.92*Math.sqrt(dark); shapes.push(`<rect x="${(cx-s/2).toFixed(2)}" y="${(cy-s/2).toFixed(2)}" width="${s.toFixed(2)}" height="${s.toFixed(2)}"${tf}/>`); }
+    else if (htState.mode === 'lines') { shapes.push(`<line x1="${(cx-cw*0.52).toFixed(2)}" y1="${cy}" x2="${(cx+cw*0.52).toFixed(2)}" y2="${cy}" stroke="#0f172a" stroke-width="${Math.max(0.7,cw*0.8*dark).toFixed(2)}"${tf}/>`); }
+    else { shapes.push(`<circle cx="${cx}" cy="${cy}" r="${(cw*0.49*Math.sqrt(dark)).toFixed(2)}"${tf}/>`); }
   }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="210mm" height="266mm"><rect width="${W}" height="${H}" fill="#ffffff"/><g fill="#0f172a">${shapes.join('')}</g></svg>`;
+  saveDataUrl(`${safeName()}_halftone_vector.svg`, 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), 'image/svg+xml');
+  toast('True Vector SVG exported!');
 }
 
 function exportHalftoneSheet() {
   const sheet = document.createElement('canvas'); sheet.width = 1654; sheet.height = 2339;
-  const ctx = sheet.getContext('2d');
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, sheet.width, sheet.height);
-  ctx.fillStyle = '#0f172a'; ctx.font = '800 44px sans-serif';
-  ctx.fillText('SHADOWBOX PRO — BACKLIT HALFTONE SHEET', 70, 95);
-  ctx.fillStyle = '#475569'; ctx.font = '700 24px sans-serif';
-  ctx.fillText(`Mode: ${htState.mode.toUpperCase()} | Print on Tracing Paper or 120–180 GSM White Paper`, 70, 136);
-  // 50mm bar
-  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(1200, 92); ctx.lineTo(1590, 92); ctx.stroke();
-  ctx.fillStyle = '#dc2626'; ctx.font = '700 20px sans-serif';
-  ctx.fillText('50 mm Scale Check', 1290, 128);
-
+  const ctx = sheet.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, sheet.width, sheet.height);
+  ctx.fillStyle = '#0f172a'; ctx.font = '800 44px sans-serif'; ctx.fillText('SHADOWBOX PRO — BACKLIT HALFTONE SHEET', 70, 95);
+  ctx.fillStyle = '#475569'; ctx.font = '700 24px sans-serif'; ctx.fillText(`Mode: ${htState.mode.toUpperCase()} | Angle: ${htState.angle}° | Tracing Paper / 120–180 GSM`, 70, 136);
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(1200, 92); ctx.lineTo(1590, 92); ctx.stroke();
+  ctx.fillStyle = '#dc2626'; ctx.font = '700 20px sans-serif'; ctx.fillText('50 mm Scale Check', 1290, 128);
   const art = document.createElement('canvas'); art.width = 1480; art.height = 1960;
-  renderHalftone(art, 2.3);
-  ctx.drawImage(art, 87, 190);
+  renderHalftone(art, 2.3); ctx.drawImage(art, 87, 190);
   ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.strokeRect(87, 190, 1480, 1960);
   saveDataUrl(`${safeName()}_halftone_a4.png`, sheet.toDataURL('image/png'), 'image/png');
 }
 
-// ---------- TOOL 6: CARDBOARD SLICE-ART ----------
-const slState = { img: null, layers: 5, contrast: 130, depth: 12, mat: 'kraft', view: 'stacked', layerData: [] };
+// ---------- TOOL 6: SLICE-ART & LAYERED LIGHTBOX PRO ----------
+const slState = {
+  img: null, layers: 5, contrast: 130, depth: 12, mat: 'kraft', view: 'exploded',
+  yaw: 0.45, pitch: 0.25, dragging: false, lx: 0, ly: 0, layerData: []
+};
 
-function slicePalette(mat, count) {
+function slicePalette(mat, count, isLightbox) {
   const out = [];
   for (let i = 0; i < count; i++) {
     const t = count === 1 ? 0 : i / (count - 1);
-    if (mat === 'kraft') {
-      const r = Math.round(92 + t * 130), g = Math.round(62 + t * 112), b = Math.round(38 + t * 88);
-      out.push(`rgb(${r},${g},${b})`);
-    } else if (mat === 'white') {
-      const v = Math.round(145 + t * 105);
-      out.push(`rgb(${v},${v},${v})`);
-    } else {
-      const v = Math.round(18 + t * 125);
-      out.push(`rgb(${v},${v},${v})`);
-    }
+    if (isLightbox) out.push(`rgb(${Math.round(255-t*95)},${Math.round(240-t*140)},${Math.round(180-t*155)})`);
+    else if (mat === 'kraft') out.push(`rgb(${Math.round(92+t*130)},${Math.round(62+t*112)},${Math.round(38+t*88)})`);
+    else if (mat === 'white') { const v = Math.round(145+t*105); out.push(`rgb(${v},${v},${v})`); }
+    else { const v = Math.round(18+t*125); out.push(`rgb(${v},${v},${v})`); }
   }
   return out;
 }
 
 function buildSliceLayers() {
-  const sz = 110;
-  const srcImg = getSharedSourceImage(slState.img);
-  const gray = sampleGrayscaleSquare(srcImg, sz, slState.contrast, false);
+  const sz = 110, srcImg = getSharedSourceImage(slState.img), gray = sampleGrayscaleSquare(srcImg, sz, slState.contrast, false);
   const layers = [];
   for (let l = 0; l < slState.layers; l++) {
-    const thr = 1 - ((l + 0.5) / slState.layers);
-    const field = new Float32Array(sz * sz);
+    const thr = 1 - ((l + 0.5) / slState.layers), field = new Float32Array(sz * sz);
     for (let i = 0; i < sz * sz; i++) field[i] = gray[i] <= thr ? 1.0 : 0.0;
-    // Smooth 1 pass
     const tmp = new Float32Array(sz * sz);
-    for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
-      const cm = c > 0 ? c - 1 : 0, cp = c < sz - 1 ? c + 1 : sz - 1;
-      tmp[r*sz+c] = (field[r*sz+cm] + 2*field[r*sz+c] + field[r*sz+cp]) * 0.25;
-    }
-    for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
-      const rm = (r > 0 ? r - 1 : 0)*sz, rp = (r < sz - 1 ? r + 1 : sz - 1)*sz;
-      field[r*sz+c] = (tmp[rm+c] + 2*tmp[r*sz+c] + tmp[rp+c]) * 0.25;
-    }
+    for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) { const cm = c>0?c-1:0, cp = c<sz-1?c+1:sz-1; tmp[r*sz+c] = (field[r*sz+cm]+2*field[r*sz+c]+field[r*sz+cp])*0.25; }
+    for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) { const rm = (r>0?r-1:0)*sz, rp = (r<sz-1?r+1:sz-1)*sz; field[r*sz+c] = (tmp[rm+c]+2*tmp[r*sz+c]+tmp[rp+c])*0.25; }
     layers.push({ idx: l, sz, field });
   }
   slState.layerData = layers;
 }
 
-function drawSliceMask(ctx, layer, x, y, size, fill, stroke) {
+function drawSliceMask(ctx, layer, x, y, size, fill, stroke, useHatch) {
   const { sz, field } = layer;
   const off = document.createElement('canvas'); off.width = Math.round(size); off.height = Math.round(size);
   const oc = off.getContext('2d'), pw = off.width, ph = off.height;
-  const id = oc.createImageData(pw, ph), d = id.data;
-  const m = fill.match(/\d+/g).map(Number);
-  const sc = (sz - 1) / Math.max(1, pw - 1);
+  const id = oc.createImageData(pw, ph), d = id.data, m = fill.match(/\d+/g).map(Number), sc = (sz - 1) / Math.max(1, pw - 1);
   for (let py = 0; py < ph; py++) {
     const fy = py * sc, y0 = Math.floor(fy), y1 = Math.min(sz - 1, y0 + 1), ty = fy - y0;
     for (let px = 0; px < pw; px++) {
@@ -2633,16 +2723,19 @@ function drawSliceMask(ctx, layer, x, y, size, fill, stroke) {
     }
   }
   oc.putImageData(id, 0, 0);
+  if (useHatch) {
+    oc.globalCompositeOperation = 'source-in';
+    oc.fillStyle = makeHatchPattern(oc, '#cbd5e1', '#64748b', Math.max(6, size * 0.03), Math.max(1, size * 0.004));
+    oc.fillRect(0, 0, pw, ph); oc.globalCompositeOperation = 'source-over';
+  }
   ctx.drawImage(off, x, y, pw, ph);
   if (stroke) {
-    const paths = extractSmoothContours(field, sz, sz, 0.5);
-    const u = size / Math.max(1, sz - 1);
-    ctx.save(); ctx.strokeStyle = stroke; ctx.lineWidth = Math.max(1.2, size * 0.0045); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.beginPath();
+    const paths = extractSmoothContours(field, sz, sz, 0.5), u = size / Math.max(1, sz - 1);
+    ctx.save(); ctx.strokeStyle = stroke; ctx.lineWidth = Math.max(1.2, size * 0.0048); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
     for (const path of paths) {
       if (path.pts.length < 2) continue;
-      ctx.moveTo(x + path.pts[0][0] * u, y + path.pts[0][1] * u);
-      for (let i = 1; i < path.pts.length; i++) ctx.lineTo(x + path.pts[i][0] * u, y + path.pts[i][1] * u);
+      ctx.moveTo(x + path.pts[0][0]*u, y + path.pts[0][1]*u);
+      for (let i = 1; i < path.pts.length; i++) ctx.lineTo(x + path.pts[i][0]*u, y + path.pts[i][1]*u);
       if (path.closed) ctx.closePath();
     }
     ctx.stroke(); ctx.restore();
@@ -2653,146 +2746,136 @@ function renderSliceArt() {
   buildSliceLayers();
   const cv = document.getElementById('sl-canvas'); if (!cv) return;
   const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
-  ctx.fillStyle = '#0c1018'; ctx.fillRect(0, 0, W, H);
-
-  const pal = slicePalette(slState.mat, slState.layers);
-  const exploded = slState.view === 'exploded';
-  const baseSize = exploded ? 260 : 340;
-  const x0 = (W - baseSize) / 2, y0 = (H - baseSize) / 2;
-
-  // Background cardboard base
+  const isLB = slState.view === 'lightbox', exploded = slState.view === 'exploded';
+  if (isLB) {
+    const grd = ctx.createRadialGradient(W/2, H/2, 16, W/2, H/2, W*0.58);
+    grd.addColorStop(0, '#fff7cc'); grd.addColorStop(0.5, '#d97706'); grd.addColorStop(1, '#1c1208'); ctx.fillStyle = grd;
+  } else ctx.fillStyle = '#0c1018';
+  ctx.fillRect(0, 0, W, H);
+  const pal = slicePalette(slState.mat, slState.layers, isLB), baseSize = exploded ? 250 : 330;
+  const x0 = (W - baseSize)/2, y0 = (H - baseSize)/2;
   slState.layerData.forEach((layer, i) => {
-    const offX = exploded ? (i - (slState.layers - 1)/2) * (slState.depth * 1.45) : 0;
-    const offY = exploded ? -(i - (slState.layers - 1)/2) * (slState.depth * 0.9) : 0;
-    ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,0.55)';
-    ctx.shadowBlur = exploded ? 10 : 6;
+    const t = i - (slState.layers - 1)/2;
+    const offX = exploded ? t * slState.depth * Math.sin(slState.yaw) * 2.4 : 0;
+    const offY = exploded ? -t * slState.depth * Math.sin(slState.pitch) * 2.4 : 0;
+    ctx.save(); ctx.shadowColor = isLB ? 'rgba(245,158,11,0.55)' : 'rgba(0,0,0,0.55)'; ctx.shadowBlur = exploded ? 10 : (isLB ? 14 : 6);
     ctx.shadowOffsetX = 3; ctx.shadowOffsetY = 5;
     if (i === 0) { ctx.fillStyle = pal[0]; ctx.fillRect(x0 + offX, y0 + offY, baseSize, baseSize); }
-    else drawSliceMask(ctx, layer, x0 + offX, y0 + offY, baseSize, pal[i], 'rgba(0,0,0,0.22)');
+    else drawSliceMask(ctx, layer, x0 + offX, y0 + offY, baseSize, pal[i], isLB ? 'rgba(120,53,15,0.28)' : 'rgba(0,0,0,0.24)', false);
     ctx.restore();
   });
-
-  // Layer thumbnail grid
   const grid = document.getElementById('sl-layer-grid'); grid.innerHTML = '';
   slState.layerData.forEach((layer, i) => {
     const card = document.createElement('div'); card.className = 'slice-thumb-card';
     const tc = document.createElement('canvas'); tc.width = 160; tc.height = 160;
-    const tctx = tc.getContext('2d'); tctx.fillStyle = '#fff'; tctx.fillRect(0, 0, 160, 160);
-    drawSliceMask(tctx, layer, 6, 6, 148, '#cbd5e1', '#0f172a');
+    const tctx = tc.getContext('2d'); tctx.fillStyle = '#ffffff'; tctx.fillRect(0, 0, 160, 160);
+    tctx.strokeStyle = '#dc2626'; tctx.lineWidth = 3; tctx.strokeRect(6, 6, 148, 148);
+    if (i > 0) drawSliceMask(tctx, layer, 6, 6, 148, 'rgb(203,213,225)', '#0f172a', true);
     card.appendChild(tc);
-    const lbl = document.createElement('span'); lbl.textContent = i === 0 ? 'Layer 1 (Base)' : `Layer ${i + 1}`;
-    card.appendChild(lbl);
+    const lbl = document.createElement('span'); lbl.textContent = i === 0 ? 'Layer 1 (Solid Base)' : `Layer ${i + 1} (Cut Hatched)`; card.appendChild(lbl);
     card.addEventListener('click', () => exportSingleSliceSheet(i));
     grid.appendChild(card);
   });
-  document.getElementById('sl-badge').textContent = `${slState.layers} Layers · ${slState.mat.toUpperCase()}`;
+  document.getElementById('sl-badge').textContent = `${slState.layers} Layers · ${isLB ? 'Lightbox Glow' : slState.mat.toUpperCase()}${exploded ? ' · Drag to tilt' : ''}`;
 }
 
 function exportSingleSliceSheet(idx) {
   const layer = slState.layerData[idx]; if (!layer) return;
   const sh = document.createElement('canvas'); sh.width = 1654; sh.height = 2339;
   const ctx = sh.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, sh.width, sh.height);
-  ctx.fillStyle = '#0f172a'; ctx.font = '800 44px sans-serif';
-  ctx.fillText(`SLICE-ART — LAYER ${idx + 1} OF ${slState.layers}`, 70, 95);
+  ctx.fillStyle = '#0f172a'; ctx.font = '800 44px sans-serif'; ctx.fillText(`SLICE-ART — LAYER ${idx + 1} OF ${slState.layers}`, 70, 95);
   ctx.fillStyle = '#475569'; ctx.font = '700 24px sans-serif';
-  ctx.fillText(idx === 0 ? 'Solid Bottom Base Layer (Do not cut center)' : 'Cut smooth black outline; glue over previous layer', 70, 138);
-  const sz = 1280, sx = (sh.width - sz)/2, sy = 360;
-  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 4; ctx.strokeRect(sx, sy, sz, sz);
-  if (idx > 0) drawSliceMask(ctx, layer, sx, sy, sz, '#cbd5e1', '#0f172a');
-  // Alignment crosshairs
-  ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 4;
-  [[sx,sy],[sx+sz,sy],[sx,sy+sz],[sx+sz,sy+sz]].forEach(([x,y])=>{ ctx.beginPath(); ctx.moveTo(x-28,y); ctx.lineTo(x+28,y); ctx.moveTo(x,y-28); ctx.lineTo(x,y+28); ctx.stroke(); });
+  ctx.fillText(idx === 0 ? 'SOLID BASE LAYER (Keep whole square — glue Layer 2 on top)' : 'CUT OUT hatched gray zones along smooth black line; keep WHITE paper', 70, 138);
+  const sz = 1280, sx = (sh.width - sz)/2, sy = 340;
+  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 5; ctx.strokeRect(sx, sy, sz, sz);
+  if (idx > 0) drawSliceMask(ctx, layer, sx, sy, sz, 'rgb(203,213,225)', '#0f172a', true);
+  ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 5;
+  [[sx,sy],[sx+sz,sy],[sx,sy+sz],[sx+sz,sy+sz]].forEach(([x,y])=>{ ctx.beginPath(); ctx.moveTo(x-30,y); ctx.lineTo(x+30,y); ctx.moveTo(x,y-30); ctx.lineTo(x,y+30); ctx.stroke(); });
+  ctx.fillStyle = '#0f172a'; ctx.font = '700 24px sans-serif'; ctx.fillText('Stacking Rule: Layer 1 (Bottom) → Layer 2 → ... → Layer N (Top). Align GREEN corner marks.', 70, sh.height - 90);
   saveDataUrl(`${safeName()}_slice_layer_${idx + 1}.png`, sh.toDataURL('image/png'), 'image/png');
 }
 
 function initStudioTools() {
   if (studioInitialized) return;
   studioInitialized = true;
-
-  // String Art Sliders (Lightroom-style)
-  createLRSlider({ mountId: 'mount-sa-nails', label: 'Nails on Ring', min: 80, max: 240, step: 10, def: 160, value: saState.nails, onChange: v => { saState.nails = v; drawStringArtPreview(); } });
-  createLRSlider({ mountId: 'mount-sa-lines', label: 'Thread Lines', min: 300, max: 2200, step: 50, def: 900, value: saState.maxLines, onChange: v => { saState.maxLines = v; } });
+  createLRSlider({ mountId: 'mount-sa-diam', label: 'Board Diameter', min: 20, max: 100, step: 2, def: 40, value: saState.diamCm, format: v => `${v} cm`, onChange: v => { saState.diamCm = v; updateSaSpacingUI(); } });
+  createLRSlider({ mountId: 'mount-sa-nails', label: 'Nails on Ring', min: 80, max: 300, step: 10, def: 180, value: saState.nails, onChange: v => {
+    saState.nails = v;
+    if (saState.lastSeqNails !== v) { saState.seq = []; saState.showCount = 0; document.getElementById('sa-step-info').textContent = 'Nails changed — tap Generate to update'; }
+    updateSaSpacingUI(); drawStringArtPreview();
+  }});
+  createLRSlider({ mountId: 'mount-sa-lines', label: 'Thread Lines', min: 500, max: 3500, step: 100, def: 1600, value: saState.maxLines, onChange: v => { saState.maxLines = v; } });
   createLRSlider({ mountId: 'mount-sa-weight', label: 'Thread Darkness', min: 10, max: 45, step: 1, def: 22, value: saState.weight, format: v => `${v}%`, onChange: v => { saState.weight = v; drawStringArtPreview(); } });
-  createLRSlider({ mountId: 'mount-sa-contrast', label: 'Photo Contrast', min: 80, max: 240, step: 5, def: 135, value: saState.contrast, format: v => `${v}%`, onChange: v => { saState.contrast = v; } });
+  createLRSlider({ mountId: 'mount-sa-contrast', label: 'Photo Contrast', min: 80, max: 240, step: 5, def: 145, value: saState.contrast, format: v => `${v}%`, onChange: v => { saState.contrast = v; } });
 
-  document.getElementById('sa-file').addEventListener('change', e => {
-    const f = e.target.files?.[0]; if (!f) return;
-    const rd = new FileReader(); rd.onload = ev => { const im = new Image(); im.onload = () => { saState.img = im; runStringArt(); }; im.src = ev.target.result; }; rd.readAsDataURL(f);
-  });
+  document.getElementById('sa-file').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; const rd = new FileReader(); rd.onload = ev => { const im = new Image(); im.onload = () => { saState.img = im; runStringArt(); }; im.src = ev.target.result; }; rd.readAsDataURL(f); });
+  document.getElementById('sa-board-white').addEventListener('click', () => { saState.board = 'white'; document.getElementById('sa-board-white').classList.add('active'); document.getElementById('sa-board-black').classList.remove('active'); runStringArt(); });
+  document.getElementById('sa-board-black').addEventListener('click', () => { saState.board = 'black'; document.getElementById('sa-board-black').classList.add('active'); document.getElementById('sa-board-white').classList.remove('active'); runStringArt(); });
+  document.querySelectorAll('[data-sa-preset]').forEach(b => b.addEventListener('click', () => { saState.preset = b.dataset.saPreset; document.querySelectorAll('[data-sa-preset]').forEach(x => x.classList.toggle('active', x === b)); runStringArt(); }));
   document.getElementById('sa-use-sample').addEventListener('click', () => { saState.img = null; runStringArt(); });
   document.getElementById('sa-generate').addEventListener('click', runStringArt);
-  document.getElementById('sa-step-back').addEventListener('click', () => { stopSaPlay(); saState.showCount = Math.max(0, saState.showCount - 10); updateSaText(); drawStringArtPreview(); });
-  document.getElementById('sa-step-fwd').addEventListener('click', () => { stopSaPlay(); saState.showCount = Math.min(Math.max(0, saState.seq.length - 1), saState.showCount + 10); updateSaText(); drawStringArtPreview(); });
-  document.getElementById('sa-step-all').addEventListener('click', () => { stopSaPlay(); saState.showCount = Math.max(0, saState.seq.length - 1); updateSaText(); drawStringArtPreview(); });
+  document.getElementById('sa-step-back').addEventListener('click', () => { stopSaPlay(); saState.showCount = Math.max(0, saState.showCount - 1); updateSaText(); drawStringArtPreview(); saveSaProgress(); speakNailStep((saState.seq[saState.showCount] ?? 0) + 1); });
+  document.getElementById('sa-step-fwd').addEventListener('click', () => { stopSaPlay(); saState.showCount = Math.min(Math.max(0, saState.seq.length - 1), saState.showCount + 1); updateSaText(); drawStringArtPreview(); saveSaProgress(); speakNailStep((saState.seq[saState.showCount] ?? 0) + 1); });
+  document.getElementById('sa-step-10').addEventListener('click', () => { stopSaPlay(); saState.showCount = Math.min(Math.max(0, saState.seq.length - 1), saState.showCount + 10); updateSaText(); drawStringArtPreview(); saveSaProgress(); });
+  document.getElementById('sa-step-all').addEventListener('click', () => { stopSaPlay(); saState.showCount = Math.max(0, saState.seq.length - 1); updateSaText(); drawStringArtPreview(); saveSaProgress(); });
+  document.getElementById('sa-voice').addEventListener('click', e => { saState.voice = !saState.voice; e.currentTarget.textContent = `Voice: ${saState.voice ? 'ON' : 'OFF'}`; if (saState.voice) toast('Voice guide enabled!'); });
   document.getElementById('sa-play').addEventListener('click', () => {
     if (saState.playing) { stopSaPlay(); return; }
-    if (!saState.seq.length) runStringArt();
+    if (!saState.seq.length || saState.lastSeqNails !== saState.nails) runStringArt();
     if (saState.showCount >= saState.seq.length - 1) saState.showCount = 0;
     saState.playing = true; document.getElementById('sa-play').textContent = 'Pause';
     saState.playTimer = setInterval(() => {
-      saState.showCount = Math.min(saState.seq.length - 1, saState.showCount + 6);
-      updateSaText(); drawStringArtPreview();
+      saState.showCount = Math.min(saState.seq.length - 1, saState.showCount + (saState.voice ? 1 : 8));
+      updateSaText(); drawStringArtPreview(); saveSaProgress();
+      if (saState.voice) speakNailStep((saState.seq[saState.showCount] ?? 0) + 1);
       if (saState.showCount >= saState.seq.length - 1) stopSaPlay();
-    }, 60);
+    }, saState.voice ? 1400 : 55);
   });
+  document.getElementById('sa-export-tiles').addEventListener('click', exportAllNailTiles);
   document.getElementById('sa-export-ring').addEventListener('click', exportStringArtRing);
   document.getElementById('sa-export-txt').addEventListener('click', exportStringArtTxt);
 
-  // Halftone Sliders
-  createLRSlider({ mountId: 'mount-ht-cell', label: 'Dot / Line Spacing', min: 6, max: 24, step: 1, def: 11, value: htState.cell, format: v => `${v} px`, onChange: v => { htState.cell = v; renderHalftone(); } });
-  createLRSlider({ mountId: 'mount-ht-contrast', label: 'Contrast', min: 60, max: 260, step: 5, def: 135, value: htState.contrast, format: v => `${v}%`, onChange: v => { htState.contrast = v; renderHalftone(); } });
+  createLRSlider({ mountId: 'mount-ht-cell', label: 'Dot / Line Spacing', min: 5, max: 24, step: 1, def: 11, value: htState.cell, format: v => `${v} px`, onChange: v => { htState.cell = v; renderHalftone(); } });
+  createLRSlider({ mountId: 'mount-ht-angle', label: 'Screen Angle', min: 0, max: 90, step: 5, def: 0, value: htState.angle, format: v => `${v}°`, onChange: v => { htState.angle = v; renderHalftone(); } });
+  createLRSlider({ mountId: 'mount-ht-contrast', label: 'Contrast', min: 60, max: 260, step: 5, def: 140, value: htState.contrast, format: v => `${v}%`, onChange: v => { htState.contrast = v; renderHalftone(); } });
   createLRSlider({ mountId: 'mount-ht-bias', label: 'Brightness Shift', min: -40, max: 40, step: 1, def: 0, value: htState.bias, format: v => `${v > 0 ? '+' : ''}${v}%`, onChange: v => { htState.bias = v; renderHalftone(); } });
 
-  document.getElementById('ht-file').addEventListener('change', e => {
-    const f = e.target.files?.[0]; if (!f) return;
-    const rd = new FileReader(); rd.onload = ev => { const im = new Image(); im.onload = () => { htState.img = im; renderHalftone(); }; im.src = ev.target.result; }; rd.readAsDataURL(f);
-  });
-  document.querySelectorAll('[data-ht-mode]').forEach(b => b.addEventListener('click', () => {
-    htState.mode = b.dataset.htMode;
-    document.querySelectorAll('[data-ht-mode]').forEach(x => x.classList.toggle('active', x === b));
+  document.getElementById('ht-file').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; const rd = new FileReader(); rd.onload = ev => { const im = new Image(); im.onload = () => { htState.img = im; renderHalftone(); }; im.src = ev.target.result; }; rd.readAsDataURL(f); });
+  document.querySelectorAll('[data-ht-mode]').forEach(b => b.addEventListener('click', () => { htState.mode = b.dataset.htMode; document.querySelectorAll('[data-ht-mode]').forEach(x => x.classList.toggle('active', x === b)); renderHalftone(); }));
+  document.querySelectorAll('[data-ht-preset]').forEach(b => b.addEventListener('click', () => {
+    const p = b.dataset.htPreset; document.querySelectorAll('[data-ht-preset]').forEach(x => x.classList.toggle('active', x === b));
+    if (p === 'news') { htState.mode = 'dots'; htState.cell = 9; htState.angle = 45; htState.contrast = 135; }
+    else if (p === 'pop') { htState.mode = 'dots'; htState.cell = 15; htState.angle = 30; htState.contrast = 195; }
+    else if (p === 'laser') { htState.mode = 'lines'; htState.cell = 8; htState.angle = 45; htState.contrast = 175; }
+    else { htState.mode = 'dots'; htState.cell = 11; htState.angle = 0; htState.contrast = 140; }
+    document.querySelectorAll('[data-ht-mode]').forEach(x => x.classList.toggle('active', x.dataset.htMode === htState.mode));
+    sliderInstances['mount-ht-cell']?.setValue(htState.cell); sliderInstances['mount-ht-angle']?.setValue(htState.angle); sliderInstances['mount-ht-contrast']?.setValue(htState.contrast);
     renderHalftone();
   }));
-  document.querySelectorAll('[data-ht-tone]').forEach(b => b.addEventListener('click', () => {
-    htState.tone = b.dataset.htTone;
-    document.querySelectorAll('[data-ht-tone]').forEach(x => x.classList.toggle('active', x === b));
-    renderHalftone();
-  }));
-  document.getElementById('ht-backlight-btn').addEventListener('click', e => {
-    htState.backlight = !htState.backlight;
-    e.currentTarget.classList.toggle('active', htState.backlight);
-    e.currentTarget.textContent = `Backlight: ${htState.backlight ? 'ON' : 'OFF'}`;
-    renderHalftone();
-  });
-  document.getElementById('ht-invert-btn').addEventListener('click', e => {
-    htState.invert = !htState.invert;
-    e.currentTarget.classList.toggle('active', htState.invert);
-    renderHalftone();
-  });
+  document.querySelectorAll('[data-ht-tone]').forEach(b => b.addEventListener('click', () => { htState.tone = b.dataset.htTone; document.querySelectorAll('[data-ht-tone]').forEach(x => x.classList.toggle('active', x === b)); renderHalftone(); }));
+  document.getElementById('ht-backlight-btn').addEventListener('click', e => { htState.backlight = !htState.backlight; e.currentTarget.classList.toggle('active', htState.backlight); e.currentTarget.textContent = `Backlight: ${htState.backlight ? 'ON' : 'OFF'}`; renderHalftone(); });
+  document.getElementById('ht-invert-btn').addEventListener('click', e => { htState.invert = !htState.invert; e.currentTarget.classList.toggle('active', htState.invert); renderHalftone(); });
+  document.getElementById('ht-export-svg').addEventListener('click', exportHalftoneSVG);
   document.getElementById('ht-export-png').addEventListener('click', exportHalftoneSheet);
 
-  // Slice Art Sliders
   createLRSlider({ mountId: 'mount-sl-layers', label: 'Cardboard Layers', min: 3, max: 8, step: 1, def: 5, value: slState.layers, onChange: v => { slState.layers = v; renderSliceArt(); } });
   createLRSlider({ mountId: 'mount-sl-contrast', label: 'Contour Contrast', min: 60, max: 240, step: 5, def: 130, value: slState.contrast, format: v => `${v}%`, onChange: v => { slState.contrast = v; renderSliceArt(); } });
   createLRSlider({ mountId: 'mount-sl-depth', label: 'Exploded Depth', min: 4, max: 26, step: 1, def: 12, value: slState.depth, format: v => `${v} px`, onChange: v => { slState.depth = v; renderSliceArt(); } });
 
-  document.getElementById('sl-file').addEventListener('change', e => {
-    const f = e.target.files?.[0]; if (!f) return;
-    const rd = new FileReader(); rd.onload = ev => { const im = new Image(); im.onload = () => { slState.img = im; renderSliceArt(); }; im.src = ev.target.result; }; rd.readAsDataURL(f);
+  document.getElementById('sl-file').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; const rd = new FileReader(); rd.onload = ev => { const im = new Image(); im.onload = () => { slState.img = im; renderSliceArt(); }; im.src = ev.target.result; }; rd.readAsDataURL(f); });
+  document.querySelectorAll('[data-sl-view]').forEach(b => b.addEventListener('click', () => { slState.view = b.dataset.slView; document.querySelectorAll('[data-sl-view]').forEach(x => x.classList.toggle('active', x === b)); renderSliceArt(); }));
+  document.querySelectorAll('[data-sl-mat]').forEach(b => b.addEventListener('click', () => { slState.mat = b.dataset.slMat; document.querySelectorAll('[data-sl-mat]').forEach(x => x.classList.toggle('active', x === b)); renderSliceArt(); }));
+  document.getElementById('sl-export-all').addEventListener('click', () => { slState.layerData.forEach((_, i) => exportSingleSliceSheet(i)); });
+
+  const slCv = document.getElementById('sl-canvas');
+  slCv.addEventListener('pointerdown', e => { slState.dragging = true; slState.lx = e.clientX; slState.ly = e.clientY; slCv.setPointerCapture(e.pointerId); });
+  slCv.addEventListener('pointermove', e => {
+    if (!slState.dragging) return;
+    slState.yaw = Math.max(-1.1, Math.min(1.1, slState.yaw + (e.clientX - slState.lx) * 0.008));
+    slState.pitch = Math.max(-0.9, Math.min(0.9, slState.pitch + (e.clientY - slState.ly) * 0.008));
+    slState.lx = e.clientX; slState.ly = e.clientY; renderSliceArt();
   });
-  document.querySelectorAll('[data-sl-view]').forEach(b => b.addEventListener('click', () => {
-    slState.view = b.dataset.slView;
-    document.querySelectorAll('[data-sl-view]').forEach(x => x.classList.toggle('active', x === b));
-    renderSliceArt();
-  }));
-  document.querySelectorAll('[data-sl-mat]').forEach(b => b.addEventListener('click', () => {
-    slState.mat = b.dataset.slMat;
-    document.querySelectorAll('[data-sl-mat]').forEach(x => x.classList.toggle('active', x === b));
-    renderSliceArt();
-  }));
-  document.getElementById('sl-export-all').addEventListener('click', () => {
-    slState.layerData.forEach((_, i) => exportSingleSliceSheet(i));
-  });
+  slCv.addEventListener('pointerup', () => { slState.dragging = false; });
 }
 
 document.querySelectorAll('.studio-tab').forEach(b => b.addEventListener('click', () => switchStudio(b.dataset.studio)));
