@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <cache-path name="shared_sheets" path="shared_sheets/" />
+    <cache-path name="shared_files" path="shared_files/" />
     <cache-path name="apk_updates" path="updates/" />
+    <files-path name="homedock_drop" path="homedock_drop/" />
 </paths>

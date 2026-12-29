@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "ShadowBoxPro"
+rootProject.name = "HomeDock"
 include(":app")

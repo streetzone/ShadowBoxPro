@@ -8,10 +8,9 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
-import android.print.PrintAttributes
-import android.print.PrintManager
 import android.provider.MediaStore
 import android.util.Base64
+import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -33,9 +32,10 @@ import kotlin.concurrent.thread
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    private lateinit var hubServer: LocalHubServer
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
 
-    private val pickImageLauncher = registerForActivityResult(
+    private val pickFileLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         val callback = filePathCallback ?: return@registerForActivityResult
@@ -63,6 +63,23 @@ class MainActivity : AppCompatActivity() {
         webView = WebView(this)
         setContentView(webView)
 
+        hubServer = LocalHubServer(
+            context = this,
+            port = 8080,
+            onStateChanged = { state ->
+                val escaped = JSONObject.quote(state.toString())
+                webView.post {
+                    webView.evaluateJavascript("window.onStationStateUpdate && window.onStationStateUpdate($escaped);", null)
+                }
+            },
+            onActionEvent = { evt ->
+                val escaped = JSONObject.quote(evt.toString())
+                webView.post {
+                    webView.evaluateJavascript("window.onStationAction && window.onStationAction($escaped);", null)
+                }
+            }
+        )
+
         val settings = webView.settings
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
@@ -71,8 +88,9 @@ class MainActivity : AppCompatActivity() {
         settings.useWideViewPort = true
         settings.builtInZoomControls = false
         settings.displayZoomControls = false
+        settings.mediaPlaybackRequiresUserGesture = false
         settings.cacheMode = WebSettings.LOAD_DEFAULT
-        settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+        settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
 
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = object : WebChromeClient() {
@@ -85,20 +103,20 @@ class MainActivity : AppCompatActivity() {
                 filePathCallback = callback
                 val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
                     addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "image/*"
+                    type = "*/*"
                 }
                 return try {
-                    pickImageLauncher.launch(Intent.createChooser(intent, "Select Photo for Shadow Box"))
+                    pickFileLauncher.launch(Intent.createChooser(intent, "Select File for HomeDock Drop"))
                     true
                 } catch (e: Exception) {
                     filePathCallback = null
-                    Toast.makeText(this@MainActivity, "No image picker found", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, "No file picker found", Toast.LENGTH_SHORT).show()
                     false
                 }
             }
         }
 
-        webView.addJavascriptInterface(AndroidBridge(this, webView), "AndroidBridge")
+        webView.addJavascriptInterface(AndroidBridge(this, webView, hubServer), "AndroidBridge")
         webView.loadUrl("file:///android_asset/index.html")
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -108,19 +126,151 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    override fun onDestroy() {
+        if (::hubServer.isInitialized) hubServer.stop()
+        super.onDestroy()
+    }
+
     class AndroidBridge(
-        private val context: Context,
-        private val webView: WebView
+        private val activity: AppCompatActivity,
+        private val webView: WebView,
+        private val hubServer: LocalHubServer
     ) {
         private val repoApi = "https://api.github.com/repos/streetzone/ShadowBoxPro/releases/latest"
 
         @JavascriptInterface
         fun getAppVersion(): String {
             return try {
-                val pInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-                (pInfo.versionName ?: "1.1.0").removeSuffix("-debug")
+                val pInfo = activity.packageManager.getPackageInfo(activity.packageName, 0)
+                (pInfo.versionName ?: "3.0.0").removeSuffix("-debug")
+            } catch (_: Exception) {
+                "3.0.0"
+            }
+        }
+
+        @JavascriptInterface
+        fun setKeepScreenOn(enabled: Boolean) {
+            activity.runOnUiThread {
+                if (enabled) {
+                    activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                } else {
+                    activity.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun startStationServer(): String {
+            hubServer.start()
+            return getStationInfo()
+        }
+
+        @JavascriptInterface
+        fun stopStationServer() {
+            hubServer.stop()
+        }
+
+        @JavascriptInterface
+        fun regeneratePin(): String {
+            return hubServer.regeneratePin()
+        }
+
+        @JavascriptInterface
+        fun getStationInfo(): String {
+            return JSONObject().apply {
+                put("running", hubServer.isRunning())
+                put("ip", hubServer.getLocalIpAddress())
+                put("port", hubServer.getPort())
+                put("pin", hubServer.pairingPin)
+                put("battery", hubServer.getBatteryInfo())
+                put("state", hubServer.getStationState())
+                put("files", hubServer.listFilesJson())
+            }.toString()
+        }
+
+        @JavascriptInterface
+        fun updateStationState(jsonStr: String): String {
+            return try {
+                val cmd = JSONObject(jsonStr)
+                hubServer.applyCommand(cmd).toString()
+            } catch (_: Exception) {
+                hubServer.getStationState().toString()
+            }
+        }
+
+        @JavascriptInterface
+        fun getBatteryJson(): String {
+            return hubServer.getBatteryInfo().toString()
+        }
+
+        @JavascriptInterface
+        fun deleteDropFile(name: String): Boolean {
+            return hubServer.deleteDropFile(name)
+        }
+
+        @JavascriptInterface
+        fun openDropFile(name: String) {
+            try {
+                val f = hubServer.getDropFile(name) ?: return
+                val uri = FileProvider.getUriForFile(activity, "${activity.packageName}.fileprovider", f)
+                val mime = activity.contentResolver.getType(uri) ?: "*/*"
+                val intent = Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(uri, mime)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                activity.startActivity(Intent.createChooser(intent, "Open $name"))
             } catch (e: Exception) {
-                "1.1.0"
+                activity.runOnUiThread {
+                    Toast.makeText(activity, "Cannot open file: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun shareDropFile(name: String) {
+            try {
+                val f = hubServer.getDropFile(name) ?: return
+                val uri = FileProvider.getUriForFile(activity, "${activity.packageName}.fileprovider", f)
+                val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "*/*"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                activity.startActivity(Intent.createChooser(shareIntent, "Share $name"))
+            } catch (_: Exception) {
+            }
+        }
+
+        @JavascriptInterface
+        fun saveBase64File(filename: String, base64Data: String, mimeType: String): Boolean {
+            return try {
+                val bytes = Base64.decode(base64Data, Base64.DEFAULT)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val values = ContentValues().apply {
+                        put(MediaStore.Downloads.DISPLAY_NAME, filename)
+                        put(MediaStore.Downloads.MIME_TYPE, mimeType)
+                        put(MediaStore.Downloads.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/HomeDock")
+                        put(MediaStore.Downloads.IS_PENDING, 1)
+                    }
+                    val resolver = activity.contentResolver
+                    val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return false
+                    resolver.openOutputStream(uri)?.use { it.write(bytes) }
+                    values.clear()
+                    values.put(MediaStore.Downloads.IS_PENDING, 0)
+                    resolver.update(uri, values, null, null)
+                } else {
+                    @Suppress("DEPRECATION")
+                    val dir = File(
+                        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                        "HomeDock"
+                    )
+                    if (!dir.exists()) dir.mkdirs()
+                    FileOutputStream(File(dir, filename)).use { it.write(bytes) }
+                }
+                true
+            } catch (_: Exception) {
+                false
             }
         }
 
@@ -166,7 +316,7 @@ class MainActivity : AppCompatActivity() {
                         res.put("notes", notes)
                     }
                     conn.disconnect()
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     res.put("hasUpdate", false)
                     res.put("error", "Offline or unreachable")
                 }
@@ -202,9 +352,9 @@ class MainActivity : AppCompatActivity() {
                         readTimeout = 30000
                     }
                     val total = conn.contentLength.coerceAtLeast(1)
-                    val dir = File(context.cacheDir, "updates").apply { mkdirs() }
+                    val dir = File(activity.cacheDir, "updates").apply { mkdirs() }
                     val safeVer = versionLabel.replace(Regex("[^a-zA-Z0-9._-]"), "_")
-                    val outFile = File(dir, "ShadowBoxPro-$safeVer.apk")
+                    val outFile = File(dir, "HomeDock-$safeVer.apk")
 
                     conn.inputStream.use { input ->
                         FileOutputStream(outFile).use { output ->
@@ -227,8 +377,8 @@ class MainActivity : AppCompatActivity() {
                     postProgress(100, "Opening Android Installer...")
 
                     val uri = FileProvider.getUriForFile(
-                        context,
-                        "${context.packageName}.fileprovider",
+                        activity,
+                        "${activity.packageName}.fileprovider",
                         outFile
                     )
                     val installIntent = Intent(Intent.ACTION_VIEW).apply {
@@ -237,7 +387,7 @@ class MainActivity : AppCompatActivity() {
                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     }
                     webView.post {
-                        context.startActivity(installIntent)
+                        activity.startActivity(installIntent)
                     }
                 } catch (e: Exception) {
                     postProgress(0, "Download failed: ${e.message}")
@@ -249,72 +399,6 @@ class MainActivity : AppCompatActivity() {
             val qMsg = JSONObject.quote(msg)
             webView.post {
                 webView.evaluateJavascript("window.onUpdateProgress && window.onUpdateProgress($pct, $qMsg);", null)
-            }
-        }
-
-        @JavascriptInterface
-        fun saveBase64File(filename: String, base64Data: String, mimeType: String): Boolean {
-            return try {
-                val bytes = Base64.decode(base64Data, Base64.DEFAULT)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    val values = ContentValues().apply {
-                        put(MediaStore.Downloads.DISPLAY_NAME, filename)
-                        put(MediaStore.Downloads.MIME_TYPE, mimeType)
-                        put(MediaStore.Downloads.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/ShadowBoxPro")
-                        put(MediaStore.Downloads.IS_PENDING, 1)
-                    }
-                    val resolver = context.contentResolver
-                    val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                        ?: return false
-                    resolver.openOutputStream(uri)?.use { it.write(bytes) }
-                    values.clear()
-                    values.put(MediaStore.Downloads.IS_PENDING, 0)
-                    resolver.update(uri, values, null, null)
-                } else {
-                    @Suppress("DEPRECATION")
-                    val dir = File(
-                        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                        "ShadowBoxPro"
-                    )
-                    if (!dir.exists()) dir.mkdirs()
-                    FileOutputStream(File(dir, filename)).use { it.write(bytes) }
-                }
-                true
-            } catch (e: Exception) {
-                false
-            }
-        }
-
-        @JavascriptInterface
-        fun shareBase64File(filename: String, base64Data: String, mimeType: String) {
-            try {
-                val bytes = Base64.decode(base64Data, Base64.DEFAULT)
-                val cacheDir = File(context.cacheDir, "shared_sheets").apply { mkdirs() }
-                val outFile = File(cacheDir, filename)
-                FileOutputStream(outFile).use { it.write(bytes) }
-                val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
-                val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                    type = mimeType
-                    putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "ShadowBox Pro Template")
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }
-                context.startActivity(Intent.createChooser(shareIntent, "Share Shadow Box Sheet"))
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
-
-        @JavascriptInterface
-        fun printPage(jobName: String) {
-            webView.post {
-                val printManager = context.getSystemService(Context.PRINT_SERVICE) as? PrintManager
-                    ?: return@post
-                val adapter = webView.createPrintDocumentAdapter(jobName.ifBlank { "ShadowBoxPro_Sheets" })
-                val attrs = PrintAttributes.Builder()
-                    .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
-                    .build()
-                printManager.print(jobName, adapter, attrs)
             }
         }
     }
