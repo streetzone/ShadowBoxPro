@@ -1,5 +1,6 @@
 package com.sudip.shadowboxpro
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
@@ -38,7 +39,18 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private lateinit var hubServer: LocalHubServer
+    private lateinit var securityHelper: SecurityHelper
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
+
+    private val requestSecurityPermissionsLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { grants ->
+        val camOk = grants[Manifest.permission.CAMERA] == true || securityHelper.hasCameraPermission()
+        val micOk = grants[Manifest.permission.RECORD_AUDIO] == true || securityHelper.hasAudioPermission()
+        webView.post {
+            webView.evaluateJavascript("window.onSecurityPermissionsResult && window.onSecurityPermissionsResult($camOk, $micOk);", null)
+        }
+    }
 
     private val pickFileLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -68,6 +80,7 @@ class MainActivity : AppCompatActivity() {
         webView = WebView(this)
         setContentView(webView)
 
+        securityHelper = SecurityHelper(this)
         hubServer = LocalHubServer(
             context = this,
             port = 8080,
@@ -77,6 +90,7 @@ class MainActivity : AppCompatActivity() {
                     webView.evaluateJavascript("window.onStationStateUpdate && window.onStationStateUpdate($escaped);", null)
                 }
             },
+            security = securityHelper,
             onActionEvent = { evt ->
                 val escaped = JSONObject.quote(evt.toString())
                 webView.post {
@@ -159,6 +173,51 @@ class MainActivity : AppCompatActivity() {
             } catch (_: Exception) {
                 "3.0.0"
             }
+        }
+
+        @JavascriptInterface
+        fun requestSecurityPermissions() {
+            val perms = mutableListOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                perms.add(Manifest.permission.POST_NOTIFICATIONS)
+            }
+            (activity as? MainActivity)?.requestSecurityPermissionsLauncher?.launch(perms.toTypedArray())
+        }
+
+        @JavascriptInterface
+        fun setTorch(on: Boolean): Boolean {
+            return (activity as? MainActivity)?.securityHelper?.setTorch(on) ?: false
+        }
+
+        @JavascriptInterface
+        fun getAudioDataUrl(name: String): String {
+            return try {
+                val f = hubServer.getAudioFile(name) ?: return ""
+                if (f.length() > 12 * 1024 * 1024) return ""
+                val lower = f.name.lowercase()
+                val mime = when {
+                    lower.endsWith(".m4a") -> "audio/mp4"
+                    lower.endsWith(".wav") -> "audio/wav"
+                    lower.endsWith(".ogg") -> "audio/ogg"
+                    else -> "audio/mpeg"
+                }
+                val b64 = Base64.encodeToString(f.readBytes(), Base64.NO_WRAP)
+                "data:$mime;base64,$b64"
+            } catch (_: Exception) { "" }
+        }
+
+        @JavascriptInterface
+        fun deleteAudioTrack(name: String): Boolean {
+            return hubServer.deleteAudioFile(name)
+        }
+
+        @JavascriptInterface
+        fun openExternalUrl(url: String) {
+            try {
+                if (url.startsWith("http://") || url.startsWith("https://")) {
+                    activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                }
+            } catch (_: Exception) {}
         }
 
         @JavascriptInterface
@@ -245,6 +304,9 @@ class MainActivity : AppCompatActivity() {
                 put("battery", hubServer.getBatteryInfo())
                 put("state", hubServer.getStationState())
                 put("files", hubServer.listFilesJson())
+                put("audio", hubServer.listAudioJson())
+                put("hasCamPerm", (activity as? MainActivity)?.securityHelper?.hasCameraPermission() ?: false)
+                put("hasMicPerm", (activity as? MainActivity)?.securityHelper?.hasAudioPermission() ?: false)
             }.toString()
         }
 

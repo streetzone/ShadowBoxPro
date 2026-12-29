@@ -480,7 +480,7 @@
   .note-inline { font-size: 12px; color: var(--muted); line-height: 1.48; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-  /* v3.3.0 — 36-Preset Studio Gallery, Faces & Typography */
+  /* v4.0.0 — 36-Preset Studio Gallery, Faces & Typography */
   .preset-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
   .preset-filters::-webkit-scrollbar { display: none; }
   .filter-pill {
@@ -582,7 +582,7 @@
   }
 
 
-  /* v3.3.0 — True Immersive Fullscreen, Sticky Remote Preview & Futuristic Drop Card */
+  /* v4.0.0 — True Immersive Fullscreen, Sticky Remote Preview & Futuristic Drop Card */
   body.fs-lock {
     overflow: hidden !important; height: 100vh !important; height: 100dvh !important;
     touch-action: none !important;
@@ -667,6 +667,93 @@
   .drop-hud-bar { height: 2.5px; background: rgba(148,163,184,0.18); border-radius: 999px; overflow: hidden; margin-top: 10px; }
   .drop-hud-bar-fill { height: 100%; background: var(--accent); width: 100%; transition: width 0.2s linear; }
   .st-clock-clean { min-height: calc(100vh - 260px); }
+
+
+  /* v4.0.0 — Smart Side Rail (Never covers Clock!), 1:1 Remote Mirror, Security & Intercom */
+  .side-rail {
+    display: none;
+  }
+  @media (orientation: landscape) {
+    body.fs-lock .clock-stage {
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      padding: 18px 20px 18px 24px !important;
+      gap: 18px !important;
+    }
+    body.fs-lock .clock-inner {
+      flex: 1; min-width: 0; justify-content: center;
+    }
+    body.fs-lock .side-rail {
+      display: flex !important; flex-direction: column; gap: 10px;
+      width: min(215px, 28vw); max-height: 92vh; overflow-y: auto;
+      z-index: 12; flex-shrink: 0;
+    }
+    body.fs-lock .clock-pills { display: none !important; }
+    body.fs-lock .drop-hud {
+      position: static !important; width: 100% !important;
+      animation: slideInRight 0.3s ease both;
+    }
+  }
+  .rail-card {
+    background: rgba(10, 17, 30, 0.78);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-bright);
+    border-radius: 16px; padding: 11px 12px; text-align: left;
+  }
+  .rail-label {
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 4px;
+  }
+  .rail-val { font-size: 16px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+  .rail-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* 1:1 Remote Clock Mirror */
+  .mirror-screen {
+    flex: 1; min-width: 0;
+    background: radial-gradient(circle at 50% 35%, var(--accent-dim), #05080F 85%);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 8px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 62px; overflow: hidden;
+  }
+  .mirror-left { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .mirror-time { font-size: 28px; line-height: 1; color: var(--clock-color); text-shadow: 0 0 18px var(--clock-glow); font-variant-numeric: tabular-nums; }
+  .mirror-badge { font-size: 9px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+  .mirror-side {
+    width: 68px; border-left: 1px solid rgba(255,255,255,0.08); padding-left: 7px;
+    display: flex; flex-direction: column; gap: 3px; text-align: left; flex-shrink: 0;
+  }
+  .mirror-side span { font-size: 9px; color: var(--accent); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Optional Screen Pulse Alert */
+  @keyframes screenPulseRed {
+    0%, 100% { box-shadow: inset 0 0 0 0 rgba(244,63,94,0); }
+    50% { box-shadow: inset 0 0 90px 18px rgba(244,63,94,0.55); }
+  }
+  body.screen-pulse .clock-stage { animation: screenPulseRed 0.7s ease-in-out infinite; }
+
+  /* Security Cam Frame */
+  .cam-frame {
+    width: 100%; aspect-ratio: 4/3; border-radius: 15px; overflow: hidden;
+    background: #04070D; border: 1px solid var(--border-bright);
+    display: grid; place-items: center; margin-bottom: 11px; position: relative;
+  }
+  .cam-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cam-overlay-tag {
+    position: absolute; top: 8px; left: 8px;
+    background: rgba(5,9,17,0.75); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 8px; padding: 3px 8px; font-size: 10px; font-weight: 700; color: var(--accent);
+  }
+  .ptt-btn {
+    width: 100%; padding: 18px; border-radius: 18px; font-size: 15px; font-weight: 800;
+    border: 1.5px solid var(--accent); background: var(--accent-dim); color: var(--accent);
+    cursor: pointer; user-select: none; touch-action: none; transition: all 0.14s ease;
+  }
+  .ptt-btn.talking {
+    background: var(--rose); border-color: #FDA4AF; color: #fff;
+    box-shadow: 0 0 28px rgba(244,63,94,0.6); transform: scale(0.98);
+  }
 
 </style>
 </head>
@@ -785,6 +872,23 @@
             <span class="chip cyan hidden" id="clockSoundPill"><span class="eq-bars" id="clockEqBars"><i></i><i></i><i></i><i></i></span><span id="clockSoundLabel">Rain</span></span>
           </div>
         </div>
+        <aside class="side-rail" id="stationSideRail">
+          <div class="rail-card" id="railWeatherCard">
+            <div class="rail-label">Weather</div>
+            <div class="rail-val" id="railWeatherTemp">--°C</div>
+            <div class="rail-sub" id="railWeatherDesc">Offline</div>
+          </div>
+          <div class="rail-card" id="railAlarmCard">
+            <div class="rail-label">Next Alarm</div>
+            <div class="rail-val mono" id="railAlarmTime">None</div>
+            <div class="rail-sub" id="railAlarmLabel">No active alarm</div>
+          </div>
+          <div class="rail-card hidden" id="railTimerCard">
+            <div class="rail-label">Timer</div>
+            <div class="rail-val mono" id="railTimerVal">00:00</div>
+          </div>
+          <div id="railDropSlot"></div>
+        </aside>
         <div class="fs-hint" id="fsHint">Tap dial for fullscreen desk mode</div>
       </div>
 
@@ -936,9 +1040,46 @@
       </div>
 
       <div class="card">
+        <div class="card-title">Security Monitor Permissions</div>
+        <p class="note-inline" style="margin:0 0 10px">Grant Camera &amp; Mic once on this Station phone so your paired Remote phone can view snapshots, listen on demand, and detect motion.</p>
+        <div class="row" style="margin-bottom:8px">
+          <span class="note-inline" id="stPermStatus">Checking permissions...</span>
+          <button class="btn sm primary" id="stBtnGrantPerms">Grant Access</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Alerts &amp; Automation</div>
+        <div class="row" style="margin-bottom:11px">
+          <div><div class="list-title">Flashlight Strobe Alert</div><div class="list-sub">Blink torch on motion/alarm</div></div>
+          <div class="switch" id="stSwFlashAlert"></div>
+        </div>
+        <div class="row" style="margin-bottom:11px">
+          <div><div class="list-title">Screen Pulse Alert</div><div class="list-sub">Soft red glow border on alert</div></div>
+          <div class="switch on" id="stSwPulseAlert"></div>
+        </div>
+        <div class="row" style="margin-bottom:11px">
+          <div><div class="list-title">Voice Battery Alert</div><div class="list-sub">Speak reminder at high charge/temp</div></div>
+          <div class="switch on" id="stSwVoiceBatt"></div>
+        </div>
+        <div class="row" style="margin-bottom:11px">
+          <div><div class="list-title">Desk Weather Card</div><div class="list-sub">Shows temp on side rail when online</div></div>
+          <div class="switch on" id="stSwWeather"></div>
+        </div>
+        <div class="row" style="margin-bottom:10px">
+          <div><div class="list-title">Auto Night Schedule</div><div class="list-sub">Switch theme/dim automatically</div></div>
+          <div class="switch" id="stSwNightSched"></div>
+        </div>
+        <div class="grid-2">
+          <div><label class="field-label">Night Start</label><input class="input" type="time" id="stNightStart" value="23:00" /></div>
+          <div><label class="field-label">Night End</label><input class="input" type="time" id="stNightEnd" value="06:30" /></div>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-title">App &amp; Mode</div>
         <div class="row" style="margin-bottom:10px">
-          <span class="note-inline">Version <strong id="stAppVer">v3.3.0</strong></span>
+          <span class="note-inline">Version <strong id="stAppVer">v4.0.0</strong></span>
           <button class="btn sm" id="stBtnCheckUpdate">Check Update</button>
         </div>
         <div id="stUpdateBox" class="hidden" style="margin-bottom:10px"></div>
@@ -992,9 +1133,15 @@
       <!-- Remote Tab: Control -->
       <section id="rmTabControl" class="view-enter">
         <div class="rm-sticky-preview" id="rmStickyPreview">
-          <div class="rm-prev-clock-box">
-            <div class="rm-prev-time font-bold" id="rmPrevTime">12:00</div>
-            <div class="rm-prev-meta" id="rmPrevMeta">Aurora • Orbit Ring • Bold</div>
+          <div class="mirror-screen" id="rmMirrorScreen">
+            <div class="mirror-left">
+              <div class="mirror-time font-bold" id="rmPrevTime">12:00</div>
+              <div class="mirror-badge" id="rmPrevMeta">Aurora &bull; Orbit Ring &bull; Bold</div>
+            </div>
+            <div class="mirror-side">
+              <span id="rmMirrorAlarm">No Alarm</span>
+              <span id="rmMirrorSound" style="color:var(--muted)">Quiet</span>
+            </div>
           </div>
           <button class="btn sm primary" id="rmBtnStickyShuffle" title="Shuffle style">Mix</button>
         </div>
@@ -1082,9 +1229,74 @@
           <button class="btn primary block" id="rmBtnAddAlarm" style="margin-bottom:12px">Add Alarm to Station</button>
           <div id="rmAlarmList"></div>
         </div>
+
+        <div class="card">
+          <div class="card-title">Custom Alarm / Music Upload (Offline)</div>
+          <p class="note-inline" style="margin:0 0 10px">Upload any MP3 / M4A / WAV / OGG directly to the Station phone. Keeps playing even when this Remote phone is away.</p>
+          <input type="file" accept="audio/*" id="rmAudioFileInput" class="input" style="margin-bottom:10px" />
+          <button class="btn primary block" id="rmBtnUploadAudio" style="margin-bottom:10px">Upload Audio to Station</button>
+          <div id="rmAudioUploadStatus" class="note-inline" style="margin-bottom:10px"></div>
+          <div id="rmAudioList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">YouTube Music Shortcut (Online)</div>
+          <div class="row">
+            <input class="input" id="rmYtUrl" placeholder="Paste YouTube link..." />
+            <button class="btn sm primary" id="rmBtnSaveYt">Save</button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <span class="note-inline">Opens directly on Station when online</span>
+            <button class="btn sm ghost" id="rmBtnOpenYt">Open</button>
+          </div>
+        </div>
       </section>
 
-      <!-- Remote Tab: Drop -->
+      <!-- Remote Tab: Security & Walkie-Talkie -->
+      <section id="rmTabSecurity" class="hidden view-enter">
+        <div class="card">
+          <div class="card-title">
+            <span>Live Security Camera</span>
+            <span class="chip cyan" id="rmMotionBadge">Motion: 0%</span>
+          </div>
+          <div class="cam-frame">
+            <img id="rmCamImg" class="hidden" alt="Station camera snapshot" />
+            <span id="rmCamPlaceholder" class="note-inline">Tap Capture or Live Poll to view Station camera</span>
+            <span class="cam-overlay-tag" id="rmCamLensTag">BACK CAM</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px">
+            <button class="btn active" id="rmBtnLensBack">Back Camera</button>
+            <button class="btn" id="rmBtnLensFront">Front Camera</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px">
+            <button class="btn primary" id="rmBtnSnap">Capture Photo</button>
+            <button class="btn" id="rmBtnLiveCam">Live Poll: Off</button>
+          </div>
+          <div class="grid-2">
+            <button class="btn" id="rmBtnFlashOn">Flash On</button>
+            <button class="btn ghost" id="rmBtnFlashOff">Flash Off</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Two-Way Walkie-Talkie (PTT)</div>
+          <p class="note-inline" style="margin:0 0 10px">Hold the button below to talk directly through the Station phone speaker over Wi-Fi.</p>
+          <button class="ptt-btn" id="rmBtnPtt">Hold to Talk to Station</button>
+          <div id="rmPttStatus" class="note-inline" style="margin-top:8px;text-align:center">Ready</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Listen to Station Mic</div>
+          <div class="grid-2" style="margin-bottom:10px">
+            <button class="btn primary" id="rmBtnMicListen">Listen (4 sec)</button>
+            <button class="btn" id="rmBtnMotionToggle">Motion Alert: Off</button>
+          </div>
+          <audio id="rmMicPlayer" controls class="hidden" style="width:100%;margin-top:6px"></audio>
+          <div id="rmMicStatus" class="note-inline">On-demand local audio capture</div>
+        </div>
+      </section>
+
+            <!-- Remote Tab: Drop -->
       <section id="rmTabDrop" class="hidden view-enter">
         <div class="card">
           <div class="card-title">Send File to Station</div>
@@ -1112,7 +1324,7 @@
         <div class="card">
           <div class="card-title">App Updates</div>
           <div class="row" style="margin-bottom:10px">
-            <span class="note-inline">Version <strong id="rmAppVer">v3.3.0</strong></span>
+            <span class="note-inline">Version <strong id="rmAppVer">v4.0.0</strong></span>
             <button class="btn sm" id="rmBtnCheckUpdate">Check Update</button>
           </div>
           <div id="rmUpdateBox" class="hidden"></div>
@@ -1444,7 +1656,7 @@
 
   window.onOrientationChange = function (land) {
     isLandscape = !!land;
-    syncImmersiveFullscreen();
+    syncImmersiveFullscreen(); renderSideRail(); checkAutoNightSchedule(); checkBatteryVoiceReminder();
     renderClockVisuals();
   };
   window.addEventListener("resize", () => {
@@ -1480,6 +1692,171 @@
     clearTimeout(dropHudTimer);
     dropHudTimer = setTimeout(() => $("dropHud").classList.add("hidden"), 8200);
   }
+
+  
+  let audioTracks = [];
+  let camLiveTimer = null;
+  let camLens = "back";
+  let battSpoken = false;
+  let tapCount = 0, tapResetTimer = null;
+  let weatherCache = { temp: null, label: "Offline" };
+  let activeCustomAudioEl = null;
+
+  function fetchWeatherIfAllowed() {
+    if (!state.weatherEnabled) return;
+    if (typeof fetch !== "function") return;
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=22.57&longitude=88.36&current_weather=true")
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.current_weather) {
+          const code = d.current_weather.weathercode;
+          const desc = code === 0 ? "Clear" : (code < 4 ? "Cloudy" : (code < 70 ? "Rainy" : "Storm"));
+          weatherCache = { temp: Math.round(d.current_weather.temperature), label: desc };
+          renderSideRail();
+        }
+      }).catch(() => {});
+  }
+
+  function renderSideRail() {
+    const wc = $("railWeatherCard");
+    if (wc) wc.classList.toggle("hidden", !state.weatherEnabled);
+    if ($("railWeatherTemp")) $("railWeatherTemp").textContent = weatherCache.temp !== null ? weatherCache.temp + "°C" : "--°C";
+    if ($("railWeatherDesc")) $("railWeatherDesc").textContent = weatherCache.label;
+
+    const enabledAlarms = (state.alarms || []).filter(a => a.enabled).sort((a, b) => a.time.localeCompare(b.time));
+    if ($("railAlarmTime")) {
+      $("railAlarmTime").textContent = enabledAlarms.length ? enabledAlarms[0].time : "None";
+      $("railAlarmLabel").textContent = enabledAlarms.length ? (enabledAlarms[0].label || "Alarm") : "No active alarm";
+    }
+    const rt = $("railTimerCard");
+    if (rt) {
+      rt.classList.toggle("hidden", !state.timerRunning);
+      if ($("railTimerVal")) $("railTimerVal").textContent = fmtTimer(getLiveTimerSec());
+    }
+    // Move Drop HUD cleanly into right side rail when in fullscreen landscape!
+    const hud = $("dropHud"), slot = $("railDropSlot");
+    if (hud && slot) {
+      if (document.body.classList.contains("fs-lock") && isLandscape) {
+        if (hud.parentElement !== slot) slot.appendChild(hud);
+      } else {
+        if (hud.parentElement !== document.body) document.body.appendChild(hud);
+      }
+    }
+  }
+
+  function renderAudioList() {
+    const el = $("rmAudioList"); if (!el) return;
+    if (!audioTracks.length) { el.innerHTML = `<div class="empty-state">No custom songs uploaded yet.</div>`; return; }
+    el.innerHTML = audioTracks.map(a =>
+      `<div class="list-item">
+         <div class="list-main">
+           <div class="list-title">${escapeHtml(a.name)}</div>
+           <div class="list-sub">${fmtBytes(a.size)}${state.alarmTone === a.name ? " • Alarm Tone" : ""}</div>
+         </div>
+         <div style="display:flex;gap:5px">
+           <button class="btn sm ${state.alarmTone === a.name ? "active" : ""}" data-aset="${encodeURIComponent(a.name)}">Alarm</button>
+           <button class="btn sm danger" data-adel="${encodeURIComponent(a.name)}">Del</button>
+         </div>
+       </div>`
+    ).join("");
+    el.querySelectorAll("[data-aset]").forEach(b => {
+      const name = decodeURIComponent(b.dataset.aset);
+      b.onclick = () => { sendCommand({ alarmTone: name }); showToast("Alarm tone: " + name); };
+    });
+    el.querySelectorAll("[data-adel]").forEach(b => {
+      const name = decodeURIComponent(b.dataset.adel);
+      b.onclick = () => {
+        if (remoteConn.demo) { audioTracks = audioTracks.filter(x => x.name !== name); renderAudioList(); return; }
+        fetch(`http://${remoteConn.ip}:${remoteConn.port}/api/audio?name=${encodeURIComponent(name)}`, {
+          method: "DELETE", headers: { "X-HomeDock-Token": remoteConn.token }
+        }).then(r => r.json()).then(d => { if (d.audio) audioTracks = d.audio; renderAudioList(); showToast("Removed " + name); });
+      };
+    });
+  }
+
+  function playAlertEffects(on) {
+    if (state.pulseAlertEnabled) document.body.classList.toggle("screen-pulse", !!on);
+    if (on && state.flashAlertEnabled && hasNative && typeof window.AndroidBridge.setTorch === "function") {
+      window.AndroidBridge.setTorch(true);
+      setTimeout(() => { try { window.AndroidBridge.setTorch(false); } catch (_) {} }, 1600);
+    }
+    if (!on && hasNative && typeof window.AndroidBridge.setTorch === "function") {
+      try { window.AndroidBridge.setTorch(false); } catch (_) {}
+    }
+  }
+
+  function playUploadedAlarmIfSet() {
+    if (state.alarmTone && state.alarmTone !== "chime" && hasNative && typeof window.AndroidBridge.getAudioDataUrl === "function") {
+      const url = window.AndroidBridge.getAudioDataUrl(state.alarmTone);
+      if (url) {
+        try {
+          if (activeCustomAudioEl) activeCustomAudioEl.pause();
+          activeCustomAudioEl = new Audio(url);
+          activeCustomAudioEl.loop = true;
+          activeCustomAudioEl.play().catch(() => playChimeOnce());
+          return true;
+        } catch (_) {}
+      }
+    }
+    return false;
+  }
+
+  function checkAutoNightSchedule() {
+    if (appMode !== "station" || !state.nightSchedEnabled) return;
+    const now = new Date();
+    const cur = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    const start = state.nightStart || "23:00", end = state.nightEnd || "06:30";
+    const inNight = start > end ? (cur >= start || cur < end) : (cur >= start && cur < end);
+    if (inNight && !state.nightMode) {
+      sendCommand({ nightMode: true, nightDim: 60 });
+    } else if (!inNight && state.nightMode) {
+      sendCommand({ nightMode: false, nightDim: 0 });
+    }
+  }
+
+  function checkBatteryVoiceReminder() {
+    if (appMode !== "station" || !state.voiceBattAlert) return;
+    const hot = battery.tempC >= state.batteryWarnTemp;
+    const high = battery.charging && battery.level >= state.batteryWarnPct;
+    if ((hot || high) && !battSpoken) {
+      battSpoken = true;
+      if ("speechSynthesis" in window) {
+        try {
+          const msg = hot
+            ? `Warning, Station battery temperature is ${battery.tempC} degrees.`
+            : `Station battery reached ${battery.level} percent. Please unplug the charger.`;
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(msg));
+        } catch (_) {}
+      }
+    } else if (!hot && !high) {
+      battSpoken = false;
+    }
+  }
+
+  function captureRemoteSnapshot() {
+    if (remoteConn.demo) {
+      showToast("Demo: Camera snapshot requires Station APK");
+      return;
+    }
+    const url = `http://${remoteConn.ip}:${remoteConn.port}/api/cam/snapshot?lens=${camLens}&token=${encodeURIComponent(remoteConn.token)}&t=${Date.now()}`;
+    fetch(url).then(r => {
+      const m = r.headers.get("X-HomeDock-Motion") || "0";
+      if ($("rmMotionBadge")) $("rmMotionBadge").textContent = `Motion: ${m}%`;
+      if (!r.ok) throw new Error("perm");
+      return r.blob();
+    }).then(blob => {
+      const img = $("rmCamImg");
+      img.src = URL.createObjectURL(blob);
+      img.classList.remove("hidden");
+      $("rmCamPlaceholder").classList.add("hidden");
+      $("rmCamLensTag").textContent = camLens.toUpperCase() + " CAM";
+    }).catch(() => showToast("Camera unreachable or permission missing"));
+  }
+
+  window.onSecurityPermissionsResult = function (camOk, micOk) {
+    if ($("stPermStatus")) $("stPermStatus").textContent = `Camera: ${camOk ? "OK" : "No"} • Mic: ${micOk ? "OK" : "No"}`;
+    showToast(camOk && micOk ? "Security permissions ready!" : "Some permissions denied");
+  };
 
   function applyThemePalette() {
     const th = state.nightMode
@@ -1572,12 +1949,13 @@
     $("alarmModalTitle").textContent = title;
     $("alarmModalSub").textContent = sub;
     $("alarmModal").classList.remove("hidden");
-    playChimeOnce();
-    clearInterval(chimeInterval);
-    chimeInterval = setInterval(playChimeOnce, 1800);
+    playAlertEffects(true);
+    if (!playUploadedAlarmIfSet()) { playChimeOnce(); clearInterval(chimeInterval); chimeInterval = setInterval(playChimeOnce, 1800); }
   }
   function dismissAlert() {
     $("alarmModal").classList.add("hidden");
+    playAlertEffects(false);
+    if (activeCustomAudioEl) { try { activeCustomAudioEl.pause(); activeCustomAudioEl = null; } catch (_) {} }
     clearInterval(chimeInterval); chimeInterval = null;
   }
 
@@ -1682,7 +2060,7 @@
       body: JSON.stringify(cmd)
     }).then(r => { if (r.status === 401) { handleRemoteUnauthorized(); throw new Error("Unpaired"); } return r.json(); })
       .then(d => {
-        if (d && d.ok) { state = d.state || state; battery = d.battery || battery; files = d.files || files; remoteConn.online = true; renderAll(); }
+        if (d && d.ok) { state = d.state || state; battery = d.battery || battery; files = d.files || files; if (d.audio) audioTracks = d.audio; remoteConn.online = true; renderAll(); }
       }).catch(() => { remoteConn.online = false; renderHeader(); showToast("Station unreachable"); });
   }
 
@@ -1691,7 +2069,7 @@
     fetch(`http://${remoteConn.ip}:${remoteConn.port}/api/status`, { headers: { "X-HomeDock-Token": remoteConn.token } })
       .then(r => { if (r.status === 401) { handleRemoteUnauthorized(); throw new Error("auth"); } return r.json(); })
       .then(d => {
-        if (d && d.ok) { state = d.state || state; battery = d.battery || battery; files = d.files || files; remoteConn.online = true; renderAll(); }
+        if (d && d.ok) { state = d.state || state; battery = d.battery || battery; files = d.files || files; if (d.audio) audioTracks = d.audio; remoteConn.online = true; renderAll(); }
       }).catch(() => { remoteConn.online = false; renderHeader(); });
   }
   function handleRemoteUnauthorized() {
@@ -1704,7 +2082,7 @@
       try {
         const info = JSON.parse(window.AndroidBridge.getStationInfo());
         stationInfo = { running: info.running, ip: info.ip || "Offline", port: info.port || 8080, pin: info.pin || "------" };
-        battery = info.battery || battery; state = info.state || state; files = info.files || files;
+        battery = info.battery || battery; state = info.state || state; files = info.files || files; if (info.audio) audioTracks = info.audio; if ($("stPermStatus")) $("stPermStatus").textContent = `Camera: ${info.hasCamPerm ? "OK" : "No"} • Mic: ${info.hasMicPerm ? "OK" : "No"}`;
         window.AndroidBridge.setKeepScreenOn(!!state.keepScreenOn);
       } catch (_) {}
     } else {
@@ -1726,6 +2104,16 @@
       const evt = JSON.parse(jsonStr);
       if (evt.ping) triggerAlert("Remote Ping", "Called from your Remote phone");
       if (evt.dismissAlarm) dismissAlert();
+      if (evt.intercomAudio) {
+        try {
+          const a = new Audio("data:" + (evt.intercomMime || "audio/webm") + ";base64," + evt.intercomAudio);
+          a.play().catch(() => {});
+          showToast("Walkie-Talkie message received");
+        } catch (_) {}
+      }
+      if (evt.motionAlert) {
+        triggerAlert("Motion Detected", "Score: " + evt.motionAlert + "%");
+      }
       if (evt.fileReceived) { refreshStationNative(); const fObj = files.find(x => x.name === evt.fileReceived); showFuturisticDropCard(evt.fileReceived, fObj ? fObj.size : 0); }
     } catch (_) {}
   };
@@ -1784,6 +2172,7 @@
       : [
           { id: "control",  label: "Control",  svg: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>' },
           { id: "time",     label: "Time",     svg: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+          { id: "security", label: "Cam",      svg: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>' },
           { id: "drop",     label: "Drop",     svg: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>' },
           { id: "settings", label: "Settings", svg: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>' }
         ];
@@ -1813,6 +2202,7 @@
     } else if (appMode === "remote") {
       $("rmTabControl").classList.toggle("hidden", activeTab !== "control");
       $("rmTabTime").classList.toggle("hidden", activeTab !== "time");
+      $("rmTabSecurity").classList.toggle("hidden", activeTab !== "security");
       $("rmTabDrop").classList.toggle("hidden", activeTab !== "drop");
       $("rmTabSettings").classList.toggle("hidden", activeTab !== "settings");
     }
@@ -1929,7 +2319,10 @@
       const thObj = THEMES[state.theme] || THEMES.cyan;
       const faObj = FACES.find(x => x.id === (state.clockFace || "ring"));
       const foObj = FONTS.find(x => x.id === (state.fontStyle || "bold"));
-      prevMeta.textContent = `${thObj.name} • ${faObj ? faObj.name : "Ring"} • ${foObj ? foObj.name : "Bold"} • ${state.fxMode || "auto"}`;
+      prevMeta.textContent = `${thObj.name} • ${faObj ? faObj.name : "Ring"} • ${foObj ? foObj.name : "Bold"}`;
+      const enA = (state.alarms || []).filter(a => a.enabled).sort((a, b) => a.time.localeCompare(b.time));
+      if ($("rmMirrorAlarm")) $("rmMirrorAlarm").textContent = enA.length ? enA[0].time : "No Alarm";
+      if ($("rmMirrorSound")) $("rmMirrorSound").textContent = (state.sound && state.sound !== "off") ? state.sound : "Quiet";
     }
 
     $("stTimerReadout").textContent = fmtTimer(rem);
@@ -2156,6 +2549,16 @@
     $("stSwSeconds").classList.toggle("on", !!state.showSeconds);
     $("rmSw24h").classList.toggle("on", !!state.is24h);
     $("rmSwSeconds").classList.toggle("on", !!state.showSeconds);
+    if ($("stSwFlashAlert")) $("stSwFlashAlert").classList.toggle("on", !!state.flashAlertEnabled);
+    if ($("stSwPulseAlert")) $("stSwPulseAlert").classList.toggle("on", state.pulseAlertEnabled !== false);
+    if ($("stSwVoiceBatt")) $("stSwVoiceBatt").classList.toggle("on", state.voiceBattAlert !== false);
+    if ($("stSwWeather")) $("stSwWeather").classList.toggle("on", state.weatherEnabled !== false);
+    if ($("stSwNightSched")) $("stSwNightSched").classList.toggle("on", !!state.nightSchedEnabled);
+    if ($("rmBtnMotionToggle")) {
+      $("rmBtnMotionToggle").textContent = "Motion Alert: " + (state.motionAlertEnabled ? "On" : "Off");
+      $("rmBtnMotionToggle").classList.toggle("active", !!state.motionAlertEnabled);
+    }
+    renderAudioList();
 
     sliders.stDim && sliders.stDim.set(state.nightDim || 0);
     sliders.rmDim && sliders.rmDim.set(state.nightDim || 0);
@@ -2166,7 +2569,7 @@
   }
 
   function initControls() {
-    const ver = hasNative ? "v" + window.AndroidBridge.getAppVersion() : "v3.3.0";
+    const ver = hasNative ? "v" + window.AndroidBridge.getAppVersion() : "v4.0.0";
     $("stAppVer").textContent = ver; $("rmAppVer").textContent = ver;
 
     sliders.stDim = createLRSlider($("stationDimSlider"), {
@@ -2317,6 +2720,118 @@
       else showToast("Opening " + (lastDroppedName || "file"));
       $("dropHud").classList.add("hidden");
     };
+    
+    // v4.0.0 Controls
+    $("stBtnGrantPerms").onclick = () => {
+      if (hasNative && typeof window.AndroidBridge.requestSecurityPermissions === "function") window.AndroidBridge.requestSecurityPermissions();
+      else showToast("Permission prompt works in Android APK");
+    };
+    $("stSwFlashAlert").onclick = () => sendCommand({ flashAlertEnabled: !state.flashAlertEnabled });
+    $("stSwPulseAlert").onclick = () => sendCommand({ pulseAlertEnabled: !state.pulseAlertEnabled });
+    $("stSwVoiceBatt").onclick = () => sendCommand({ voiceBattAlert: !state.voiceBattAlert });
+    $("stSwWeather").onclick = () => { sendCommand({ weatherEnabled: !state.weatherEnabled }); fetchWeatherIfAllowed(); };
+    $("stSwNightSched").onclick = () => sendCommand({ nightSchedEnabled: !state.nightSchedEnabled });
+    $("stNightStart").onchange = e => sendCommand({ nightStart: e.target.value });
+    $("stNightEnd").onchange = e => sendCommand({ nightEnd: e.target.value });
+
+    $("rmBtnUploadAudio").onclick = () => {
+      const inp = $("rmAudioFileInput"); if (!inp.files || !inp.files.length) { showToast("Select an audio file"); return; }
+      const file = inp.files[0];
+      if (remoteConn.demo) {
+        audioTracks.unshift({ name: file.name, size: file.size });
+        $("rmAudioUploadStatus").textContent = "Demo: Uploaded " + file.name;
+        inp.value = ""; renderAudioList(); return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        $("rmAudioUploadStatus").textContent = "Uploading to Station...";
+        fetch(`http://${remoteConn.ip}:${remoteConn.port}/api/audio/upload`, {
+          method: "POST", headers: { "Content-Type": "application/json", "X-HomeDock-Token": remoteConn.token },
+          body: JSON.stringify({ name: file.name, data: reader.result })
+        }).then(r => r.json()).then(d => {
+          if (d.ok) { audioTracks = d.audio || audioTracks; $("rmAudioUploadStatus").textContent = "Saved on Station: " + d.name; inp.value = ""; renderAudioList(); }
+          else $("rmAudioUploadStatus").textContent = "Upload failed";
+        }).catch(() => { $("rmAudioUploadStatus").textContent = "Failed — check Wi-Fi"; });
+      };
+      reader.readAsDataURL(file);
+    };
+    $("rmBtnSaveYt").onclick = () => {
+      const url = $("rmYtUrl").value.trim();
+      sendCommand({ youtubeUrl: url });
+      showToast(url ? "YouTube shortcut saved" : "Shortcut cleared");
+    };
+    $("rmBtnOpenYt").onclick = () => {
+      const url = state.youtubeUrl || $("rmYtUrl").value.trim();
+      if (!url) { showToast("Paste a YouTube link first"); return; }
+      if (hasNative && typeof window.AndroidBridge.openExternalUrl === "function") window.AndroidBridge.openExternalUrl(url);
+      else window.open(url, "_blank");
+    };
+
+    $("rmBtnLensBack").onclick = () => { camLens = "back"; $("rmBtnLensBack").classList.add("active"); $("rmBtnLensFront").classList.remove("active"); sendCommand({ activeLens: "back" }); captureRemoteSnapshot(); };
+    $("rmBtnLensFront").onclick = () => { camLens = "front"; $("rmBtnLensFront").classList.add("active"); $("rmBtnLensBack").classList.remove("active"); sendCommand({ activeLens: "front" }); captureRemoteSnapshot(); };
+    $("rmBtnSnap").onclick = captureRemoteSnapshot;
+    $("rmBtnLiveCam").onclick = () => {
+      if (camLiveTimer) { clearInterval(camLiveTimer); camLiveTimer = null; $("rmBtnLiveCam").textContent = "Live Poll: Off"; $("rmBtnLiveCam").classList.remove("active"); }
+      else { captureRemoteSnapshot(); camLiveTimer = setInterval(captureRemoteSnapshot, 2600); $("rmBtnLiveCam").textContent = "Live Poll: On"; $("rmBtnLiveCam").classList.add("active"); }
+    };
+    $("rmBtnFlashOn").onclick = () => {
+      if (remoteConn.demo) { showToast("Demo: Torch ON"); return; }
+      fetch(`http://${remoteConn.ip}:${remoteConn.port}/api/flash`, { method: "POST", headers: { "Content-Type": "application/json", "X-HomeDock-Token": remoteConn.token }, body: JSON.stringify({ on: true }) });
+    };
+    $("rmBtnFlashOff").onclick = () => {
+      if (remoteConn.demo) { showToast("Demo: Torch OFF"); return; }
+      fetch(`http://${remoteConn.ip}:${remoteConn.port}/api/flash`, { method: "POST", headers: { "Content-Type": "application/json", "X-HomeDock-Token": remoteConn.token }, body: JSON.stringify({ on: false }) });
+    };
+    $("rmBtnMotionToggle").onclick = () => { sendCommand({ motionAlertEnabled: !state.motionAlertEnabled }); showToast("Motion alert updated"); };
+    $("rmBtnMicListen").onclick = () => {
+      if (remoteConn.demo) { $("rmMicStatus").textContent = "Demo: Mic listening requires Station APK"; return; }
+      $("rmMicStatus").textContent = "Recording 4s from Station mic...";
+      fetch(`http://${remoteConn.ip}:${remoteConn.port}/api/mic/clip?sec=4&token=${encodeURIComponent(remoteConn.token)}`)
+        .then(r => { if (!r.ok) throw new Error("mic"); return r.blob(); })
+        .then(blob => {
+          const p = $("rmMicPlayer"); p.src = URL.createObjectURL(blob); p.classList.remove("hidden"); p.play().catch(() => {});
+          $("rmMicStatus").textContent = "Playing 4s clip from Station";
+        }).catch(() => { $("rmMicStatus").textContent = "Mic unreachable or permission missing"; });
+    };
+
+    // Walkie-Talkie Hold-to-Talk (PTT)
+    let pttRecorder = null, pttChunks = [];
+    const pttBtn = $("rmBtnPtt");
+    pttBtn.addEventListener("pointerdown", () => {
+      if (remoteConn.demo) { pttBtn.classList.add("talking"); $("rmPttStatus").textContent = "Demo: Talking to Station..."; return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("rmPttStatus").textContent = "Mic unavailable"; return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+        pttChunks = [];
+        pttRecorder = new MediaRecorder(stream);
+        pttRecorder.ondataavailable = e => { if (e.data.size > 0) pttChunks.push(e.data); };
+        pttRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(pttChunks, { type: pttRecorder.mimeType || "audio/webm" });
+          const reader = new FileReader();
+          reader.onload = () => {
+            const b64 = String(reader.result || "").split(",")[1] || "";
+            fetch(`http://${remoteConn.ip}:${remoteConn.port}/api/intercom`, {
+              method: "POST", headers: { "Content-Type": "application/json", "X-HomeDock-Token": remoteConn.token },
+              body: JSON.stringify({ data: b64, mime: blob.type })
+            }).then(() => { $("rmPttStatus").textContent = "Voice sent to Station!"; }).catch(() => { $("rmPttStatus").textContent = "Send failed"; });
+          };
+          reader.readAsDataURL(blob);
+        };
+        pttRecorder.start();
+        pttBtn.classList.add("talking");
+        $("rmPttStatus").textContent = "Recording... release to send";
+      }).catch(() => { $("rmPttStatus").textContent = "Grant microphone permission"; });
+    });
+    const stopPtt = () => {
+      pttBtn.classList.remove("talking");
+      if (remoteConn.demo) { $("rmPttStatus").textContent = "Demo: Sent!"; return; }
+      if (pttRecorder && pttRecorder.state === "recording") { pttRecorder.stop(); }
+    };
+    pttBtn.addEventListener("pointerup", stopPtt);
+    pttBtn.addEventListener("pointercancel", stopPtt);
+
+    fetchWeatherIfAllowed();
+
     $("btnDismissModal").onclick = dismissAlert;
   }
 

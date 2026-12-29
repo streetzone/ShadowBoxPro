@@ -28,10 +28,12 @@ class LocalHubServer(
     private val context: Context,
     private val port: Int = 8080,
     private val onStateChanged: (JSONObject) -> Unit,
-    private val onActionEvent: (JSONObject) -> Unit
+    private val onActionEvent: (JSONObject) -> Unit,
+    private val security: SecurityHelper? = null
 ) {
     private val prefs = context.getSharedPreferences("homedock_hub", Context.MODE_PRIVATE)
     private val dropDir = File(context.filesDir, "homedock_drop").apply { mkdirs() }
+    private val audioDir = File(context.filesDir, "homedock_audio").apply { mkdirs() }
     private val executor = Executors.newCachedThreadPool()
     private val rng = SecureRandom()
 
@@ -186,6 +188,22 @@ class LocalHubServer(
             put("timerRemainingSec", 1500)
             put("timerRunning", false)
             put("timerEndEpochMs", 0L)
+            put("alarmTone", "chime")
+            put("ambientTrack", "")
+            put("youtubeUrl", "")
+            put("nightSchedEnabled", false)
+            put("nightStart", "23:00")
+            put("nightEnd", "06:30")
+            put("nightPreset", "p19")
+            put("dayPreset", "p01")
+            put("flashAlertEnabled", false)
+            put("pulseAlertEnabled", true)
+            put("voiceBattAlert", true)
+            put("weatherEnabled", true)
+            put("motionAlertEnabled", false)
+            put("motionThreshold", 28)
+            put("activeLens", "back")
+            put("lastMotionAt", 0L)
             put("updatedAt", System.currentTimeMillis())
         }
     }
@@ -202,7 +220,7 @@ class LocalHubServer(
         val copyKeys = listOf(
             "theme", "fontStyle", "clockFace", "fxMode", "is24h", "showSeconds", "nightMode", "nightDim",
             "keepScreenOn", "fullscreenClock", "message", "sound", "volume",
-            "batteryWarnPct", "batteryWarnTemp", "timerDurationSec",
+            "batteryWarnPct", "batteryWarnTemp", "alarmTone", "ambientTrack", "youtubeUrl", "nightSchedEnabled", "nightStart", "nightEnd", "nightPreset", "dayPreset", "flashAlertEnabled", "pulseAlertEnabled", "voiceBattAlert", "weatherEnabled", "motionAlertEnabled", "motionThreshold", "activeLens", "lastMotionAt", "timerDurationSec",
             "timerRemainingSec", "timerRunning", "timerEndEpochMs"
         )
         for (k in copyKeys) {
@@ -318,6 +336,40 @@ class LocalHubServer(
         val f = File(dropDir, safe)
         FileOutputStream(f).use { it.write(bytes) }
         return f
+    }
+
+    fun listAudioJson(): JSONArray {
+        val arr = JSONArray()
+        val files = audioDir.listFiles()?.sortedByDescending { it.lastModified() } ?: emptyList()
+        for (f in files) {
+            if (f.isFile) {
+                arr.put(JSONObject().apply {
+                    put("name", f.name)
+                    put("size", f.length())
+                    put("modified", f.lastModified())
+                })
+            }
+        }
+        return arr
+    }
+
+    fun getAudioFile(name: String): File? {
+        val safe = sanitizeName(name)
+        val f = File(audioDir, safe)
+        return if (f.exists() && f.isFile) f else null
+    }
+
+    fun saveAudioFile(name: String, bytes: ByteArray): File {
+        val safe = sanitizeName(name)
+        val f = File(audioDir, safe)
+        FileOutputStream(f).use { it.write(bytes) }
+        return f
+    }
+
+    fun deleteAudioFile(name: String): Boolean {
+        val safe = sanitizeName(name)
+        val f = File(audioDir, safe)
+        return f.exists() && f.isFile && f.delete()
     }
 
     private fun sanitizeName(name: String): String {
@@ -484,7 +536,90 @@ class LocalHubServer(
                                     )
                                 }
                             }
-                            method == "DELETE" && path == "/api/files" -> {
+                            method == "GET" && path == "/api/audio" -> {
+                                sendJson(output, 200, JSONObject().put("ok", true).put("audio", listAudioJson()))
+                            }
+                            method == "POST" && path == "/api/audio/upload" -> {
+                                val ctype = headers["content-type"] ?: ""
+                                val savedFile = if (ctype.contains("application/json")) {
+                                    val json = safeJson(body)
+                                    val fname = json.optString("name", "track_${System.currentTimeMillis()}.mp3")
+                                    val b64 = json.optString("data", "")
+                                    val cleanB64 = if (b64.contains(",")) b64.substringAfter(",") else b64
+                                    saveAudioFile(fname, Base64.decode(cleanB64, Base64.DEFAULT))
+                                } else {
+                                    val fname = query["name"] ?: "track_${System.currentTimeMillis()}.mp3"
+                                    saveAudioFile(fname, body)
+                                }
+                                onActionEvent(JSONObject().put("audioReceived", savedFile.name))
+                                sendJson(output, 200, JSONObject().put("ok", true).put("name", savedFile.name).put("audio", listAudioJson()))
+                            }
+                            method == "GET" && path == "/api/audio/play" -> {
+                                val name = query["name"] ?: ""
+                                val file = getAudioFile(name)
+                                if (file == null) sendJson(output, 404, JSONObject().put("ok", false).put("error", "Audio not found"))
+                                else {
+                                    val bytes = FileInputStream(file).use { it.readBytes() }
+                                    sendResponse(output, 200, "OK", guessMime(file.name), bytes)
+                                }
+                            }
+                            method == "DELETE" && path == "/api/audio" -> {
+                                val name = query["name"] ?: ""
+                                val ok = deleteAudioFile(name)
+                                sendJson(output, if (ok) 200 else 404, JSONObject().put("ok", ok).put("audio", listAudioJson()))
+                            }
+                            method == "GET" && path == "/api/cam/snapshot" -> {
+                                val lens = query["lens"] ?: getStationState().optString("activeLens", "back")
+                                val sec = security
+                                if (sec == null || !sec.hasCameraPermission()) {
+                                    sendJson(output, 403, JSONObject().put("ok", false).put("error", "Camera permission not granted on Station"))
+                                } else {
+                                    val (jpeg, motion) = sec.captureSnapshot(lens)
+                                    if (jpeg == null) {
+                                        sendJson(output, 500, JSONObject().put("ok", false).put("error", "Camera capture failed"))
+                                    } else {
+                                        val st = getStationState()
+                                        if (st.optBoolean("motionAlertEnabled", false) && motion >= st.optInt("motionThreshold", 28)) {
+                                            st.put("lastMotionAt", System.currentTimeMillis())
+                                            saveStationState(st)
+                                            onActionEvent(JSONObject().put("motionAlert", motion))
+                                        }
+                                        sendResponse(
+                                            output, 200, "OK", "image/jpeg", jpeg,
+                                            mapOf("X-HomeDock-Motion" to motion.toString(), "X-HomeDock-Lens" to lens)
+                                        )
+                                    }
+                                }
+                            }
+                            method == "GET" && path == "/api/mic/clip" -> {
+                                val sec = security
+                                val dur = query["sec"]?.toIntOrNull()?.coerceIn(1, 8) ?: 3
+                                if (sec == null || !sec.hasAudioPermission()) {
+                                    sendJson(output, 403, JSONObject().put("ok", false).put("error", "Mic permission not granted on Station"))
+                                } else {
+                                    val wav = sec.recordAudioClipWav(dur)
+                                    if (wav == null) sendJson(output, 500, JSONObject().put("ok", false).put("error", "Audio capture failed"))
+                                    else sendResponse(output, 200, "OK", "audio/wav", wav)
+                                }
+                            }
+                            method == "POST" && path == "/api/intercom" -> {
+                                val json = safeJson(body)
+                                val b64 = json.optString("data", "")
+                                val mime = json.optString("mime", "audio/webm")
+                                if (b64.isNotBlank()) {
+                                    onActionEvent(JSONObject().put("intercomAudio", b64).put("intercomMime", mime))
+                                    sendJson(output, 200, JSONObject().put("ok", true))
+                                } else {
+                                    sendJson(output, 400, JSONObject().put("ok", false).put("error", "Empty audio"))
+                                }
+                            }
+                            method == "POST" && path == "/api/flash" -> {
+                                val json = safeJson(body)
+                                val on = json.optBoolean("on", false)
+                                val ok = security?.setTorch(on) ?: false
+                                sendJson(output, 200, JSONObject().put("ok", ok).put("on", on))
+                            }
+                                                        method == "DELETE" && path == "/api/files" -> {
                                 val name = query["name"] ?: ""
                                 val ok = deleteDropFile(name)
                                 sendJson(output, if (ok) 200 else 404, JSONObject().apply {
@@ -556,6 +691,9 @@ class LocalHubServer(
             lower.endsWith(".json") -> "application/json"
             lower.endsWith(".zip") -> "application/zip"
             lower.endsWith(".mp3") -> "audio/mpeg"
+            lower.endsWith(".m4a") -> "audio/mp4"
+            lower.endsWith(".wav") -> "audio/wav"
+            lower.endsWith(".ogg") -> "audio/ogg"
             lower.endsWith(".mp4") -> "video/mp4"
             else -> "application/octet-stream"
         }
