@@ -480,7 +480,7 @@
   .note-inline { font-size: 12px; color: var(--muted); line-height: 1.48; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-  /* v3.2.0 — 36-Preset Studio Gallery, Faces & Typography */
+  /* v3.3.0 — 36-Preset Studio Gallery, Faces & Typography */
   .preset-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
   .preset-filters::-webkit-scrollbar { display: none; }
   .filter-pill {
@@ -581,6 +581,93 @@
     50% { transform: scale(1.06); opacity: 0.62; }
   }
 
+
+  /* v3.3.0 — True Immersive Fullscreen, Sticky Remote Preview & Futuristic Drop Card */
+  body.fs-lock {
+    overflow: hidden !important; height: 100vh !important; height: 100dvh !important;
+    touch-action: none !important;
+  }
+  body.fs-lock .app-shell {
+    max-width: none !important; height: 100vh !important; height: 100dvh !important;
+  }
+  body.fs-lock .content { padding: 0 !important; overflow: hidden !important; }
+  body.fs-lock #stTabClock { height: 100vh !important; height: 100dvh !important; display: flex !important; flex-direction: column; }
+  body.fs-lock .clock-stage {
+    position: fixed !important; inset: 0 !important; z-index: 100 !important;
+    width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+    min-height: 100dvh !important; border-radius: 0 !important; border: none !important;
+    margin: 0 !important; background: #000 !important;
+  }
+  body.fs-lock #stPortraitControls,
+  body.fs-lock #stationBattWarn,
+  body.fs-lock #topbar,
+  body.fs-lock #bottomNav { display: none !important; }
+
+  @media (orientation: landscape) {
+    body.fs-lock .face-stacked { flex-direction: row; gap: 18px; }
+    body.fs-lock .face-stacked .st-hh,
+    body.fs-lock .face-stacked .st-mm { font-size: clamp(78px, 26vh, 148px); }
+    body.fs-lock .clock-ring-wrap { width: min(290px, 74vh); height: min(290px, 74vh); }
+    body.fs-lock .face-analog-svg { width: min(250px, 68vh); height: min(250px, 68vh); }
+    body.fs-lock .face-zen-wrap { width: min(290px, 74vh); height: min(290px, 74vh); }
+  }
+
+  /* Sticky Live Clock Preview in Remote Mode */
+  .rm-sticky-preview {
+    position: sticky; top: 58px; z-index: 30;
+    background: rgba(6, 10, 18, 0.90);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--accent-glow);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45), 0 0 20px var(--accent-dim);
+    border-radius: 18px; padding: 11px 14px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .rm-prev-clock-box {
+    flex: 1; text-align: center; padding: 6px 10px; border-radius: 13px;
+    background: radial-gradient(circle at 50% 35%, var(--accent-dim), rgba(5,9,17,0.9));
+    border: 1px solid rgba(255,255,255,0.08);
+    min-width: 0; overflow: hidden;
+  }
+  .rm-prev-time {
+    font-size: 32px; line-height: 1.05; color: var(--clock-color);
+    text-shadow: 0 0 20px var(--clock-glow); font-variant-numeric: tabular-nums;
+  }
+  .rm-prev-meta { font-size: 10px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Futuristic Drop Notification & Side Preview Card */
+  .drop-hud {
+    position: fixed; right: 14px; top: 14px; z-index: 140;
+    width: min(320px, calc(100vw - 28px));
+    background: rgba(8, 14, 26, 0.94);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.65), 0 0 32px var(--accent-dim);
+    border-radius: 20px; padding: 14px; overflow: hidden;
+    animation: slideInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .drop-hud::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(48px) scale(0.96); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  .drop-hud-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .drop-hud-img {
+    width: 100%; max-height: 165px; object-fit: cover; border-radius: 12px;
+    border: 1px solid var(--border-bright); margin-bottom: 10px; background: #05080F;
+  }
+  .drop-hud-name { font-size: 14px; font-weight: 700; color: var(--text); word-break: break-word; }
+  .drop-hud-meta { font-size: 11px; color: var(--muted); margin: 3px 0 11px; }
+  .drop-hud-bar { height: 2.5px; background: rgba(148,163,184,0.18); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  .drop-hud-bar-fill { height: 100%; background: var(--accent); width: 100%; transition: width 0.2s linear; }
+  .st-clock-clean { min-height: calc(100vh - 260px); }
+
 </style>
 </head>
 <body>
@@ -677,7 +764,7 @@
 
     <!-- Station Tab: Clock -->
     <section id="stTabClock" class="view-enter">
-      <div class="clock-stage" id="clockStage">
+      <div class="clock-stage st-clock-clean" id="clockStage">
         <canvas id="fxCanvas"></canvas>
         <div class="clock-inner" id="clockInner">
           <div id="clockFaceMount">
@@ -701,33 +788,15 @@
         <div class="fs-hint" id="fsHint">Tap dial for fullscreen desk mode</div>
       </div>
 
-      <div class="card" style="margin-top:13px">
-        <div class="card-title">
-          <span>36 Studio Combinations</span>
-          <button class="btn sm" id="stBtnRandomCombo">Shuffle Mix</button>
-        </div>
-        <div class="preset-filters" id="stPresetFilters"></div>
-        <div class="preset-grid" id="stPresetGrid"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Custom Mix &amp; Match</div>
-        <label class="field-label">Color Theme (8)</label>
-        <div class="grid-4" id="stThemeGrid" style="margin-bottom:12px"></div>
-        <label class="field-label">Clock Face &amp; Motion (6)</label>
-        <div class="chip-grid" id="stFaceGrid" style="margin-bottom:12px"></div>
-        <label class="field-label">Text / Typography Style (6)</label>
-        <div class="chip-grid" id="stFontGrid" style="margin-bottom:12px"></div>
-        <label class="field-label">Live Graphics FX (8)</label>
-        <div class="grid-4" id="stFxGrid"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Quick Desk Controls</div>
-        <div id="stationDimSlider"></div>
-        <div class="grid-2">
-          <button class="btn" id="stBtnToggleNight">Night Mode: Off</button>
-          <button class="btn" id="stBtnToggleFs">Fullscreen Clock</button>
+      <div id="stPortraitControls" style="margin-top:13px">
+        <div class="card">
+          <div class="card-title">Quick Desk Controls</div>
+          <div id="stationDimSlider"></div>
+          <div class="grid-2">
+            <button class="btn" id="stBtnToggleNight">Night Mode: Off</button>
+            <button class="btn primary" id="stBtnToggleFs">Fullscreen Desk Mode</button>
+          </div>
+          <p class="note-inline" style="margin:10px 0 0">Rotate phone to landscape for auto immersive fullscreen. Style presets are managed from <strong>Remote Mode</strong> (or inside Settings).</p>
         </div>
       </div>
     </section>
@@ -807,7 +876,10 @@
       <div class="card">
         <div class="card-title">Local Wi-Fi File Drop</div>
         <p class="note-inline" style="margin:0 0 11px">Open <span class="mono" style="color:var(--accent)" id="stDropUrl">http://offline:8080</span> in any browser on the same Wi-Fi, or send files from Remote Mode.</p>
-        <button class="btn block" id="stBtnRefreshFiles">Refresh Received Files</button>
+        <div class="grid-2">
+          <button class="btn" id="stBtnRefreshFiles">Refresh Files</button>
+          <button class="btn primary" id="stBtnTestDrop">Preview Drop Alert</button>
+        </div>
       </div>
       <div class="card">
         <div class="card-title">Received Files <span id="stFileCount" class="chip cyan">0</span></div>
@@ -840,9 +912,33 @@
       </div>
 
       <div class="card">
+        <div class="card-title">
+          <span>Local Style Override (Optional)</span>
+          <button class="btn sm ghost" id="stBtnToggleLocalStyle">Open</button>
+        </div>
+        <p class="note-inline" style="margin:0 0 8px">Normally controlled from your Remote phone. Open only if you want to change clock style on this phone.</p>
+        <div id="stLocalStyleDrawer" class="hidden">
+          <div class="row" style="margin-bottom:8px">
+            <span class="field-label" style="margin:0">45 Studio Combinations</span>
+            <button class="btn sm" id="stBtnRandomCombo">Shuffle Mix</button>
+          </div>
+          <div class="preset-filters" id="stPresetFilters"></div>
+          <div class="preset-grid" id="stPresetGrid" style="margin-bottom:14px"></div>
+          <label class="field-label">Color Theme (8)</label>
+          <div class="grid-4" id="stThemeGrid" style="margin-bottom:10px"></div>
+          <label class="field-label">Clock Face &amp; Motion (6)</label>
+          <div class="chip-grid" id="stFaceGrid" style="margin-bottom:10px"></div>
+          <label class="field-label">Text / Typography Style (6)</label>
+          <div class="chip-grid" id="stFontGrid" style="margin-bottom:10px"></div>
+          <label class="field-label">Live Graphics FX (8)</label>
+          <div class="grid-4" id="stFxGrid"></div>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-title">App &amp; Mode</div>
         <div class="row" style="margin-bottom:10px">
-          <span class="note-inline">Version <strong id="stAppVer">v3.2.0</strong></span>
+          <span class="note-inline">Version <strong id="stAppVer">v3.3.0</strong></span>
           <button class="btn sm" id="stBtnCheckUpdate">Check Update</button>
         </div>
         <div id="stUpdateBox" class="hidden" style="margin-bottom:10px"></div>
@@ -895,6 +991,13 @@
 
       <!-- Remote Tab: Control -->
       <section id="rmTabControl" class="view-enter">
+        <div class="rm-sticky-preview" id="rmStickyPreview">
+          <div class="rm-prev-clock-box">
+            <div class="rm-prev-time font-bold" id="rmPrevTime">12:00</div>
+            <div class="rm-prev-meta" id="rmPrevMeta">Aurora • Orbit Ring • Bold</div>
+          </div>
+          <button class="btn sm primary" id="rmBtnStickyShuffle" title="Shuffle style">Mix</button>
+        </div>
         <div class="card">
           <div class="card-title">Screen Message / Note</div>
           <textarea class="textarea" id="rmMsgInput" placeholder="Write a message to display live on your Station desk clock..."></textarea>
@@ -906,7 +1009,7 @@
 
         <div class="card">
           <div class="card-title">
-            <span>36 Station Style Presets</span>
+            <span>45 Station Style Presets</span>
             <button class="btn sm" id="rmBtnRandomCombo">Shuffle Mix</button>
           </div>
           <div class="preset-filters" id="rmPresetFilters"></div>
@@ -1009,7 +1112,7 @@
         <div class="card">
           <div class="card-title">App Updates</div>
           <div class="row" style="margin-bottom:10px">
-            <span class="note-inline">Version <strong id="rmAppVer">v3.2.0</strong></span>
+            <span class="note-inline">Version <strong id="rmAppVer">v3.3.0</strong></span>
             <button class="btn sm" id="rmBtnCheckUpdate">Check Update</button>
           </div>
           <div id="rmUpdateBox" class="hidden"></div>
@@ -1030,6 +1133,21 @@
     <p id="alarmModalSub" style="margin:0 0 20px;color:var(--muted);font-size:14px">Time reached</p>
     <button class="btn primary block" id="btnDismissModal">Dismiss</button>
   </div>
+</div>
+
+<div class="drop-hud hidden" id="dropHud">
+  <div class="drop-hud-head">
+    <span>Incoming File Drop</span>
+    <button class="btn sm ghost" id="dropHudClose" style="padding:3px 8px;font-size:10px">Close</button>
+  </div>
+  <img class="drop-hud-img hidden" id="dropHudImg" alt="Dropped image preview" />
+  <div class="drop-hud-name" id="dropHudName">file.jpg</div>
+  <div class="drop-hud-meta" id="dropHudMeta">Received over local Wi-Fi</div>
+  <div class="grid-2">
+    <button class="btn sm primary" id="dropHudOpen">Open File</button>
+    <button class="btn sm ghost" id="dropHudDismiss">Dismiss</button>
+  </div>
+  <div class="drop-hud-bar"><div class="drop-hud-bar-fill" id="dropHudBar"></div></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1090,6 +1208,15 @@
     { id:"p05", cat:"Cyber",   name:"Code Rain",      theme:"emerald", face:"flip",    font:"mono",    fx:"matrix" },
     { id:"p06", cat:"Cyber",   name:"Laser Frame",    theme:"rose",    face:"neon",    font:"bold",    fx:"stars" },
     { id:"p07", cat:"Cyber",   name:"Ice Terminal",   theme:"ice",     face:"neon",    font:"mono",    fx:"snow" },
+    { id:"p37", cat:"Cyber",   name:"Quantum HUD",    theme:"cyan",    face:"neon",    font:"mono",    fx:"matrix" },
+    { id:"p38", cat:"Cyber",   name:"Ghost Protocol", theme:"ice",     face:"ring",    font:"outline", fx:"rain" },
+    { id:"p39", cat:"Cyber",   name:"Neon Tokyo",     theme:"rose",    face:"digital", font:"outline", fx:"rain" },
+    { id:"p40", cat:"Cyber",   name:"Plasma Grid",    theme:"violet",  face:"neon",    font:"mono",    fx:"stars" },
+    { id:"p41", cat:"Cyber",   name:"Cyber Samurai",  theme:"crimson", face:"neon",    font:"italic",  fx:"matrix" },
+    { id:"p42", cat:"Cyber",   name:"Ion Drift",      theme:"cyan",    face:"flip",    font:"outline", fx:"waves" },
+    { id:"p43", cat:"Cyber",   name:"Void Pulse",     theme:"violet",  face:"zen",     font:"outline", fx:"stars" },
+    { id:"p44", cat:"Cyber",   name:"Hyper Flux",     theme:"emerald", face:"digital", font:"italic",  fx:"matrix" },
+    { id:"p45", cat:"Cyber",   name:"Overclock Red",  theme:"crimson", face:"digital", font:"mono",    fx:"rain" },
     // Minimal (7)
     { id:"p08", cat:"Minimal", name:"OLED Pure",      theme:"white",   face:"digital", font:"bold",    fx:"off" },
     { id:"p09", cat:"Minimal", name:"Swiss Ring",     theme:"white",   face:"ring",    font:"thin",    fx:"off" },
@@ -1302,6 +1429,58 @@
   }
 
   // ==================== THEME APPLICATION ====================
+  
+  let isLandscape = window.innerWidth > window.innerHeight;
+  let dropHudTimer = null;
+  let lastDroppedName = "";
+
+  function syncImmersiveFullscreen() {
+    const wantFs = appMode === "station" && activeTab === "clock" && (!!state.fullscreenClock || isLandscape);
+    document.body.classList.toggle("fs-lock", wantFs);
+    if (hasNative && typeof window.AndroidBridge.setImmersiveMode === "function") {
+      try { window.AndroidBridge.setImmersiveMode(wantFs); } catch (_) {}
+    }
+  }
+
+  window.onOrientationChange = function (land) {
+    isLandscape = !!land;
+    syncImmersiveFullscreen();
+    renderClockVisuals();
+  };
+  window.addEventListener("resize", () => {
+    const nowLand = window.innerWidth > window.innerHeight;
+    if (nowLand !== isLandscape) {
+      isLandscape = nowLand;
+      syncImmersiveFullscreen();
+    }
+  });
+
+  function showFuturisticDropCard(filename, sizeBytes) {
+    lastDroppedName = filename;
+    $("dropHudName").textContent = filename;
+    $("dropHudMeta").textContent = (sizeBytes ? fmtBytes(sizeBytes) + " • " : "") + "Received via local Wi-Fi";
+    const imgEl = $("dropHudImg");
+    const isImg = /\.(jpg|jpeg|png|webp|gif)$/i.test(filename);
+    if (isImg && hasNative && typeof window.AndroidBridge.getDropFilePreviewDataUrl === "function") {
+      try {
+        const dataUrl = window.AndroidBridge.getDropFilePreviewDataUrl(filename);
+        if (dataUrl) { imgEl.src = dataUrl; imgEl.classList.remove("hidden"); }
+        else imgEl.classList.add("hidden");
+      } catch (_) { imgEl.classList.add("hidden"); }
+    } else {
+      imgEl.classList.add("hidden");
+    }
+    $("dropHud").classList.remove("hidden");
+    const bar = $("dropHudBar");
+    bar.style.transition = "none"; bar.style.width = "100%";
+    requestAnimationFrame(() => {
+      bar.style.transition = "width 8s linear";
+      bar.style.width = "0%";
+    });
+    clearTimeout(dropHudTimer);
+    dropHudTimer = setTimeout(() => $("dropHud").classList.add("hidden"), 8200);
+  }
+
   function applyThemePalette() {
     const th = state.nightMode
       ? { color: "#F43F5E", color2: "#E11D48", dim: "rgba(244,63,94,0.14)", glow: "rgba(244,63,94,0.22)", orb1: "rgba(244,63,94,0.12)", orb2: "rgba(127,29,29,0.12)" }
@@ -1547,7 +1726,7 @@
       const evt = JSON.parse(jsonStr);
       if (evt.ping) triggerAlert("Remote Ping", "Called from your Remote phone");
       if (evt.dismissAlarm) dismissAlert();
-      if (evt.fileReceived) { showToast("File received: " + evt.fileReceived); refreshStationNative(); }
+      if (evt.fileReceived) { refreshStationNative(); const fObj = files.find(x => x.name === evt.fileReceived); showFuturisticDropCard(evt.fileReceived, fObj ? fObj.size : 0); }
     } catch (_) {}
   };
   window.onUpdateCheckResult = function (jsonStr) {
@@ -1619,7 +1798,7 @@
       btn.addEventListener("click", () => {
         activeTab = btn.dataset.tab;
         nav.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
-        applyTabVisibility();
+        applyTabVisibility(); syncImmersiveFullscreen();
       });
     });
     applyTabVisibility();
@@ -1742,7 +1921,16 @@
 
     const dimPct = appMode === "station" ? Math.max(0, Math.min(85, state.nightDim || 0)) : 0;
     $("dimOverlay").style.opacity = String(dimPct / 100);
-    $("clockStage").classList.toggle("fullscreen", appMode === "station" && !!state.fullscreenClock);
+    syncImmersiveFullscreen();
+    const prevTime = $("rmPrevTime"), prevMeta = $("rmPrevMeta");
+    if (prevTime && prevMeta) {
+      prevTime.className = "rm-prev-time font-" + (state.fontStyle || "bold");
+      prevTime.textContent = `${hh}:${m}${ampm ? " " + ampm : ""}`;
+      const thObj = THEMES[state.theme] || THEMES.cyan;
+      const faObj = FACES.find(x => x.id === (state.clockFace || "ring"));
+      const foObj = FONTS.find(x => x.id === (state.fontStyle || "bold"));
+      prevMeta.textContent = `${thObj.name} • ${faObj ? faObj.name : "Ring"} • ${foObj ? foObj.name : "Bold"} • ${state.fxMode || "auto"}`;
+    }
 
     $("stTimerReadout").textContent = fmtTimer(rem);
     $("rmTimerReadout").textContent = fmtTimer(rem);
@@ -1978,7 +2166,7 @@
   }
 
   function initControls() {
-    const ver = hasNative ? "v" + window.AndroidBridge.getAppVersion() : "v3.2.0";
+    const ver = hasNative ? "v" + window.AndroidBridge.getAppVersion() : "v3.3.0";
     $("stAppVer").textContent = ver; $("rmAppVer").textContent = ver;
 
     sliders.stDim = createLRSlider($("stationDimSlider"), {
@@ -2021,7 +2209,7 @@
       else { pollRemoteStatus(); showToast("Syncing Station..."); }
     };
 
-    $("clockStage").onclick = () => sendCommand({ fullscreenClock: !state.fullscreenClock });
+    $("clockStage").onclick = () => { if (isLandscape) { showToast("Rotate back to portrait for menus"); } else { sendCommand({ fullscreenClock: !state.fullscreenClock }); } };
     $("stBtnToggleFs").onclick = () => sendCommand({ fullscreenClock: !state.fullscreenClock });
     $("stBtnToggleNight").onclick = () => sendCommand({ nightMode: !state.nightMode });
     $("stBtnCopyPin").onclick = () => copyText(stationInfo.pin);
@@ -2114,6 +2302,21 @@
     }
     $("stBtnRandomCombo").onclick = shuffleCombo;
     $("rmBtnRandomCombo").onclick = shuffleCombo;
+        $("stBtnToggleLocalStyle").onclick = () => {
+      const dr = $("stLocalStyleDrawer");
+      const opening = dr.classList.contains("hidden");
+      dr.classList.toggle("hidden", !opening);
+      $("stBtnToggleLocalStyle").textContent = opening ? "Hide" : "Open";
+    };
+    $("stBtnTestDrop").onclick = () => showFuturisticDropCard("sunset_photo.jpg", 1482900);
+    $("rmBtnStickyShuffle").onclick = shuffleCombo;
+    $("dropHudClose").onclick = () => { clearTimeout(dropHudTimer); $("dropHud").classList.add("hidden"); };
+    $("dropHudDismiss").onclick = () => { clearTimeout(dropHudTimer); $("dropHud").classList.add("hidden"); };
+    $("dropHudOpen").onclick = () => {
+      if (hasNative && lastDroppedName) window.AndroidBridge.openDropFile(lastDroppedName);
+      else showToast("Opening " + (lastDroppedName || "file"));
+      $("dropHud").classList.add("hidden");
+    };
     $("btnDismissModal").onclick = dismissAlert;
   }
 

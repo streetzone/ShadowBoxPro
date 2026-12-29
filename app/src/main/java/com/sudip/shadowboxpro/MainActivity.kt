@@ -10,7 +10,12 @@ import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Base64
+import android.content.res.Configuration
+import android.view.View
 import android.view.WindowManager
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -126,6 +131,14 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val isLand = newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE
+        webView.post {
+            webView.evaluateJavascript("window.onOrientationChange && window.onOrientationChange($isLand);", null)
+        }
+    }
+
     override fun onDestroy() {
         if (::hubServer.isInitialized) hubServer.stop()
         super.onDestroy()
@@ -145,6 +158,53 @@ class MainActivity : AppCompatActivity() {
                 (pInfo.versionName ?: "3.0.0").removeSuffix("-debug")
             } catch (_: Exception) {
                 "3.0.0"
+            }
+        }
+
+        @JavascriptInterface
+        fun setImmersiveMode(enabled: Boolean) {
+            activity.runOnUiThread {
+                val window = activity.window
+                WindowCompat.setDecorFitsSystemWindows(window, !enabled)
+                val controller = WindowInsetsControllerCompat(window, window.decorView)
+                if (enabled) {
+                    controller.systemBarsBehavior =
+                        WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    controller.hide(WindowInsetsCompat.Type.systemBars())
+                    @Suppress("DEPRECATION")
+                    window.decorView.systemUiVisibility = (
+                        View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                            or View.SYSTEM_UI_FLAG_FULLSCREEN
+                            or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                            or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                            or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                            or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    )
+                } else {
+                    controller.show(WindowInsetsCompat.Type.systemBars())
+                    @Suppress("DEPRECATION")
+                    window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun getDropFilePreviewDataUrl(name: String): String {
+            return try {
+                val f = hubServer.getDropFile(name) ?: return ""
+                val lower = f.name.lowercase()
+                val mime = when {
+                    lower.endsWith(".jpg") || lower.endsWith(".jpeg") -> "image/jpeg"
+                    lower.endsWith(".png") -> "image/png"
+                    lower.endsWith(".webp") -> "image/webp"
+                    lower.endsWith(".gif") -> "image/gif"
+                    else -> return ""
+                }
+                if (f.length() > 4 * 1024 * 1024) return ""
+                val b64 = Base64.encodeToString(f.readBytes(), Base64.NO_WRAP)
+                "data:$mime;base64,$b64"
+            } catch (_: Exception) {
+                ""
             }
         }
 
