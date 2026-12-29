@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -363,6 +364,17 @@ class MainActivity : AppCompatActivity() {
                     activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                 }
             } catch (_: Exception) {}
+        }
+
+        @JavascriptInterface
+        fun setScreenOrientation(mode: String) {
+            activity.runOnUiThread {
+                activity.requestedOrientation = when (mode.lowercase()) {
+                    "landscape" -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                    "portrait" -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                    else -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                }
+            }
         }
 
         @JavascriptInterface

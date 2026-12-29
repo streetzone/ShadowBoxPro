@@ -237,6 +237,12 @@ class LocalHubServer(
             put("activeLens", "back")
             put("lastMotionAt", 0L)
             put("stationViewMode", "clock")
+            put("bikeStyle", "sport")
+            put("bikeNeedleColor", "#22D3EE")
+            put("bikeSpeedLimit", 80)
+            put("bikeRedlineGlow", true)
+            put("bikeContrast", false)
+            put("bikeDest", "")
             put("nightVision", false)
             put("pttBoost", true)
             put("sirenActive", false)
@@ -257,7 +263,7 @@ class LocalHubServer(
         val copyKeys = listOf(
             "theme", "fontStyle", "clockFace", "fxMode", "is24h", "showSeconds", "nightMode", "nightDim",
             "keepScreenOn", "fullscreenClock", "message", "sound", "volume",
-            "batteryWarnPct", "batteryWarnTemp", "alarmTone", "ambientTrack", "youtubeUrl", "nightSchedEnabled", "nightStart", "nightEnd", "nightPreset", "dayPreset", "flashAlertEnabled", "pulseAlertEnabled", "voiceBattAlert", "weatherEnabled", "motionAlertEnabled", "motionThreshold", "activeLens", "lastMotionAt", "stationViewMode", "nightVision", "pttBoost", "sirenActive", "lastNotification", "timerDurationSec",
+            "batteryWarnPct", "batteryWarnTemp", "alarmTone", "ambientTrack", "youtubeUrl", "nightSchedEnabled", "nightStart", "nightEnd", "nightPreset", "dayPreset", "flashAlertEnabled", "pulseAlertEnabled", "voiceBattAlert", "weatherEnabled", "motionAlertEnabled", "motionThreshold", "activeLens", "lastMotionAt", "stationViewMode", "bikeStyle", "bikeNeedleColor", "bikeSpeedLimit", "bikeRedlineGlow", "bikeContrast", "bikeDest", "nightVision", "pttBoost", "sirenActive", "lastNotification", "timerDurationSec",
             "timerRemainingSec", "timerRunning", "timerEndEpochMs"
         )
         for (k in copyKeys) {
