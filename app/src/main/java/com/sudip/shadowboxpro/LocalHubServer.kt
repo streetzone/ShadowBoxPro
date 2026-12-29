@@ -167,6 +167,9 @@ class LocalHubServer(
     private fun defaultState(): JSONObject {
         return JSONObject().apply {
             put("theme", "cyan")
+            put("fontStyle", "bold")
+            put("clockFace", "ring")
+            put("fxMode", "auto")
             put("is24h", false)
             put("showSeconds", true)
             put("nightMode", false)
@@ -197,7 +200,7 @@ class LocalHubServer(
     fun applyCommand(cmd: JSONObject): JSONObject {
         val state = getStationState()
         val copyKeys = listOf(
-            "theme", "is24h", "showSeconds", "nightMode", "nightDim",
+            "theme", "fontStyle", "clockFace", "fxMode", "is24h", "showSeconds", "nightMode", "nightDim",
             "keepScreenOn", "fullscreenClock", "message", "sound", "volume",
             "batteryWarnPct", "batteryWarnTemp", "timerDurationSec",
             "timerRemainingSec", "timerRunning", "timerEndEpochMs"
