@@ -236,6 +236,11 @@ class LocalHubServer(
             put("motionThreshold", 28)
             put("activeLens", "back")
             put("lastMotionAt", 0L)
+            put("stationViewMode", "clock")
+            put("nightVision", false)
+            put("pttBoost", true)
+            put("sirenActive", false)
+            put("lastNotification", "")
             put("updatedAt", System.currentTimeMillis())
         }
     }
@@ -252,7 +257,7 @@ class LocalHubServer(
         val copyKeys = listOf(
             "theme", "fontStyle", "clockFace", "fxMode", "is24h", "showSeconds", "nightMode", "nightDim",
             "keepScreenOn", "fullscreenClock", "message", "sound", "volume",
-            "batteryWarnPct", "batteryWarnTemp", "alarmTone", "ambientTrack", "youtubeUrl", "nightSchedEnabled", "nightStart", "nightEnd", "nightPreset", "dayPreset", "flashAlertEnabled", "pulseAlertEnabled", "voiceBattAlert", "weatherEnabled", "motionAlertEnabled", "motionThreshold", "activeLens", "lastMotionAt", "timerDurationSec",
+            "batteryWarnPct", "batteryWarnTemp", "alarmTone", "ambientTrack", "youtubeUrl", "nightSchedEnabled", "nightStart", "nightEnd", "nightPreset", "dayPreset", "flashAlertEnabled", "pulseAlertEnabled", "voiceBattAlert", "weatherEnabled", "motionAlertEnabled", "motionThreshold", "activeLens", "lastMotionAt", "stationViewMode", "nightVision", "pttBoost", "sirenActive", "lastNotification", "timerDurationSec",
             "timerRemainingSec", "timerRunning", "timerEndEpochMs"
         )
         for (k in copyKeys) {
@@ -330,6 +335,12 @@ class LocalHubServer(
         saveStationState(state)
         onStateChanged(state)
 
+        if (cmd.has("nightVision")) {
+            security?.setNightVision(cmd.optBoolean("nightVision", false))
+        }
+        if (cmd.has("sirenActive")) {
+            if (cmd.optBoolean("sirenActive", false)) security?.startSiren() else security?.stopSiren()
+        }
         if (cmd.optBoolean("ping", false) || cmd.optBoolean("dismissAlarm", false)) {
             onActionEvent(cmd)
         }
@@ -607,7 +618,7 @@ class LocalHubServer(
                                 if (sec == null || !sec.hasCameraPermission()) {
                                     sendJson(output, 403, JSONObject().put("ok", false).put("error", "Camera permission missing"))
                                 } else if (!sec.ensureStreamStarted(lens)) {
-                                    sendJson(output, 500, JSONObject().put("ok", false).put("error", "Could not start live stream"))
+                                    sendJson(output, 500, JSONObject().put("ok", false).put("error", sec.lastError.ifBlank { "Could not start live stream" }))
                                 } else {
                                     val boundary = "homedockframe"
                                     val hdr = "HTTP/1.1 200 OK\r\n" +
@@ -691,11 +702,56 @@ class LocalHubServer(
                                 val b64 = json.optString("data", "")
                                 val mime = json.optString("mime", "audio/webm")
                                 if (b64.isNotBlank()) {
-                                    onActionEvent(JSONObject().put("intercomAudio", b64).put("intercomMime", mime))
-                                    sendJson(output, 200, JSONObject().put("ok", true))
+                                    val boost = getStationState().optBoolean("pttBoost", true)
+                                    val played = security?.playBase64Audio(b64, mime, boost) ?: false
+                                    onActionEvent(JSONObject().put("intercomAudio", b64).put("intercomMime", mime).put("playedNative", played))
+                                    sendJson(output, 200, JSONObject().put("ok", true).put("playedNative", played))
                                 } else {
                                     sendJson(output, 400, JSONObject().put("ok", false).put("error", "Empty audio"))
                                 }
+                            }
+                            method == "GET" && path == "/api/cam/error" -> {
+                                sendJson(output, 200, JSONObject().put("ok", true).put("error", security?.lastError ?: ""))
+                            }
+                            method == "GET" && path == "/api/motion/history" -> {
+                                sendJson(output, 200, JSONObject().put("ok", true).put("items", security?.listMotionHistoryJson() ?: JSONArray()))
+                            }
+                            method == "GET" && path == "/api/motion/image" -> {
+                                val name = query["name"] ?: ""
+                                val file = security?.getMotionSnapshotFile(name)
+                                if (file == null) sendJson(output, 404, JSONObject().put("ok", false).put("error", "Not found"))
+                                else sendResponse(output, 200, "OK", "image/jpeg", FileInputStream(file).use { it.readBytes() })
+                            }
+                            method == "POST" && path == "/api/nightvision" -> {
+                                val json = safeJson(body)
+                                val on = json.optBoolean("on", false)
+                                val ok = security?.setNightVision(on) ?: false
+                                val st = getStationState().apply { put("nightVision", on) }
+                                saveStationState(st)
+                                sendJson(output, 200, JSONObject().put("ok", ok).put("on", on))
+                            }
+                            method == "POST" && path == "/api/siren" -> {
+                                val json = safeJson(body)
+                                val on = json.optBoolean("on", false)
+                                if (on) security?.startSiren() else security?.stopSiren()
+                                val st = getStationState().apply { put("sirenActive", on) }
+                                saveStationState(st)
+                                onStateChanged(st)
+                                sendJson(output, 200, JSONObject().put("ok", true).put("on", on))
+                            }
+                            method == "POST" && path == "/api/notify" -> {
+                                val json = safeJson(body)
+                                val nObj = JSONObject().apply {
+                                    put("app", json.optString("app", "Phone"))
+                                    put("title", json.optString("title", "Notification"))
+                                    put("body", json.optString("body", ""))
+                                    put("ts", System.currentTimeMillis())
+                                }
+                                val st = getStationState().apply { put("lastNotification", nObj.toString()) }
+                                saveStationState(st)
+                                onStateChanged(st)
+                                onActionEvent(JSONObject().put("notification", nObj))
+                                sendJson(output, 200, JSONObject().put("ok", true))
                             }
                             method == "POST" && path == "/api/flash" -> {
                                 val json = safeJson(body)
@@ -736,6 +792,8 @@ class LocalHubServer(
             put("battery", getBatteryInfo())
             put("state", state)
             put("files", listFilesJson())
+            put("lastCamError", security?.lastError ?: "")
+            put("motionHistory", security?.listMotionHistoryJson() ?: JSONArray())
             put("serverTimeMs", System.currentTimeMillis())
         }
     }

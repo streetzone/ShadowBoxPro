@@ -17,7 +17,9 @@ import android.view.WindowManager
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
+import android.webkit.PermissionRequest
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
@@ -110,9 +112,22 @@ class MainActivity : AppCompatActivity() {
         settings.mediaPlaybackRequiresUserGesture = false
         settings.cacheMode = WebSettings.LOAD_DEFAULT
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+        settings.setGeolocationEnabled(true)
 
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = object : WebChromeClient() {
+            override fun onPermissionRequest(request: PermissionRequest?) {
+                runOnUiThread {
+                    request?.grant(request.resources)
+                }
+            }
+
+            override fun onGeolocationPermissionsShowPrompt(
+                origin: String?,
+                callback: GeolocationPermissions.Callback?
+            ) {
+                callback?.invoke(origin, true, false)
+            }
             override fun onShowFileChooser(
                 webView: WebView?,
                 callback: ValueCallback<Array<Uri>>?,
@@ -154,7 +169,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        if (::securityHelper.isInitialized) securityHelper.stopStream()
+        if (::securityHelper.isInitialized) {
+            securityHelper.stopSiren()
+            securityHelper.stopStream()
+        }
         if (::hubServer.isInitialized) hubServer.stop()
         super.onDestroy()
     }
@@ -178,7 +196,12 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun requestSecurityPermissions() {
-            val perms = mutableListOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
+            val perms = mutableListOf(
+                Manifest.permission.CAMERA,
+                Manifest.permission.RECORD_AUDIO,
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            )
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 perms.add(Manifest.permission.POST_NOTIFICATIONS)
             }
@@ -205,6 +228,105 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun stopCameraStream() {
             try { (activity as? MainActivity)?.securityHelper?.stopStream() } catch (_: Exception) {}
+        }
+
+        @JavascriptInterface
+        fun captureCloudFrameAsync(lens: String) {
+            thread(name = "HomeDock-CloudFrame") {
+                try {
+                    val sec = (activity as? MainActivity)?.securityHelper ?: return@thread
+                    if (!sec.hasCameraPermission()) {
+                        val errJson = JSONObject().put("error", "Camera permission missing").toString()
+                        val esc = JSONObject.quote(errJson)
+                        webView.post { webView.evaluateJavascript("window.onCloudFrameReady && window.onCloudFrameReady($esc);", null) }
+                        return@thread
+                    }
+                    val (jpeg, motion) = sec.captureSnapshot(lens)
+                    val out = if (jpeg == null) {
+                        JSONObject().put("error", sec.lastError.ifBlank { "No frame" }).toString()
+                    } else {
+                        val b64 = Base64.encodeToString(jpeg, Base64.NO_WRAP)
+                        JSONObject().put("motion", motion).put("lens", lens).put("jpeg", b64).toString()
+                    }
+                    val esc = JSONObject.quote(out)
+                    webView.post { webView.evaluateJavascript("window.onCloudFrameReady && window.onCloudFrameReady($esc);", null) }
+                } catch (_: Exception) {}
+            }
+        }
+
+        @JavascriptInterface
+        fun getCameraError(): String {
+            return (activity as? MainActivity)?.securityHelper?.lastError ?: ""
+        }
+
+        @JavascriptInterface
+        fun setNightVision(on: Boolean): Boolean {
+            return (activity as? MainActivity)?.securityHelper?.setNightVision(on) ?: false
+        }
+
+        @JavascriptInterface
+        fun startNativePtt(): Boolean {
+            return (activity as? MainActivity)?.securityHelper?.startPttRecording() ?: false
+        }
+
+        @JavascriptInterface
+        fun stopNativePttAndGetBase64(): String {
+            return (activity as? MainActivity)?.securityHelper?.stopPttRecordingBase64Wav() ?: ""
+        }
+
+        @JavascriptInterface
+        fun playPttBase64Audio(b64: String, mime: String, boost: Boolean): Boolean {
+            return (activity as? MainActivity)?.securityHelper?.playBase64Audio(b64, mime, boost) ?: false
+        }
+
+        @JavascriptInterface
+        fun setSpeakerVolumeBoost(pct: Int) {
+            (activity as? MainActivity)?.securityHelper?.setSpeakerVolumePct(pct)
+        }
+
+        @JavascriptInterface
+        fun startSiren() {
+            (activity as? MainActivity)?.securityHelper?.startSiren()
+        }
+
+        @JavascriptInterface
+        fun stopSiren() {
+            (activity as? MainActivity)?.securityHelper?.stopSiren()
+        }
+
+        @JavascriptInterface
+        fun getMotionHistoryJson(): String {
+            return ((activity as? MainActivity)?.securityHelper?.listMotionHistoryJson()?.toString()) ?: "[]"
+        }
+
+        @JavascriptInterface
+        fun getMotionSnapshotDataUrl(name: String): String {
+            return try {
+                val f = (activity as? MainActivity)?.securityHelper?.getMotionSnapshotFile(name) ?: return ""
+                val b64 = Base64.encodeToString(f.readBytes(), Base64.NO_WRAP)
+                "data:image/jpeg;base64,$b64"
+            } catch (_: Exception) { "" }
+        }
+
+        @JavascriptInterface
+        fun openGoogleMaps(queryOrCoords: String) {
+            try {
+                val q = Uri.encode(queryOrCoords.ifBlank { "navigation" })
+                val uri = Uri.parse("google.navigation:q=$q")
+                val intent = Intent(Intent.ACTION_VIEW, uri).apply {
+                    setPackage("com.google.android.apps.maps")
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                activity.startActivity(intent)
+            } catch (_: Exception) {
+                try {
+                    val q = Uri.encode(queryOrCoords)
+                    val webUri = Uri.parse("https://www.google.com/maps/search/?api=1&query=$q")
+                    activity.startActivity(Intent(Intent.ACTION_VIEW, webUri).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    })
+                } catch (_: Exception) {}
+            }
         }
 
         @JavascriptInterface
@@ -331,6 +453,8 @@ class MainActivity : AppCompatActivity() {
                 put("audio", hubServer.listAudioJson())
                 put("hasCamPerm", (activity as? MainActivity)?.securityHelper?.hasCameraPermission() ?: false)
                 put("hasMicPerm", (activity as? MainActivity)?.securityHelper?.hasAudioPermission() ?: false)
+                put("hasLocPerm", (activity as? MainActivity)?.securityHelper?.hasLocationPermission() ?: false)
+                put("lastCamError", (activity as? MainActivity)?.securityHelper?.lastError ?: "")
             }.toString()
         }
 
