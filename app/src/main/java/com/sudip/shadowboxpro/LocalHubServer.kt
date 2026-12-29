@@ -46,6 +46,15 @@ class LocalHubServer(
         private set
 
     private val validTokens = mutableSetOf<String>()
+    @Volatile private var lastReplyId: Long = 0L
+    @Volatile private var lastReplyB64: String = ""
+    @Volatile private var lastReplyMime: String = "audio/webm"
+
+    fun queueStationReply(b64: String, mime: String) {
+        lastReplyB64 = b64
+        lastReplyMime = mime.ifBlank { "audio/webm" }
+        lastReplyId = System.currentTimeMillis()
+    }
 
     init {
         val savedTokens = prefs.getStringSet("tokens", emptySet()) ?: emptySet()
@@ -131,6 +140,29 @@ class LocalHubServer(
         } catch (_: Exception) {
             "Offline"
         }
+    }
+
+    fun getTailscaleIpAddress(): String {
+        return try {
+            val interfaces = NetworkInterface.getNetworkInterfaces() ?: return ""
+            while (interfaces.hasMoreElements()) {
+                val intf = interfaces.nextElement()
+                if (!intf.isUp || intf.isLoopback) continue
+                val addrs = intf.inetAddresses
+                while (addrs.hasMoreElements()) {
+                    val addr = addrs.nextElement()
+                    if (addr is Inet4Address) {
+                        val ip = addr.hostAddress ?: continue
+                        val parts = ip.split(".")
+                        val second = parts.getOrNull(1)?.toIntOrNull() ?: -1
+                        if (parts.firstOrNull() == "100" && second in 64..127) {
+                            return ip
+                        }
+                    }
+                }
+            }
+            ""
+        } catch (_: Exception) { "" }
     }
 
     fun getBatteryInfo(): JSONObject {
@@ -465,6 +497,7 @@ class LocalHubServer(
                             put("name", "HomeDock")
                             put("mode", "station")
                             put("ip", getLocalIpAddress())
+            put("tailscaleIp", getTailscaleIpAddress())
                             put("port", port)
                         })
                     }
@@ -568,7 +601,58 @@ class LocalHubServer(
                                 val ok = deleteAudioFile(name)
                                 sendJson(output, if (ok) 200 else 404, JSONObject().put("ok", ok).put("audio", listAudioJson()))
                             }
-                            method == "GET" && path == "/api/cam/snapshot" -> {
+                            method == "GET" && path == "/api/cam/stream" -> {
+                                val lens = query["lens"] ?: getStationState().optString("activeLens", "back")
+                                val sec = security
+                                if (sec == null || !sec.hasCameraPermission()) {
+                                    sendJson(output, 403, JSONObject().put("ok", false).put("error", "Camera permission missing"))
+                                } else if (!sec.ensureStreamStarted(lens)) {
+                                    sendJson(output, 500, JSONObject().put("ok", false).put("error", "Could not start live stream"))
+                                } else {
+                                    val boundary = "homedockframe"
+                                    val hdr = "HTTP/1.1 200 OK\r\n" +
+                                        "Content-Type: multipart/x-mixed-replace; boundary=$boundary\r\n" +
+                                        "Access-Control-Allow-Origin: *\r\n" +
+                                        "Cache-Control: no-cache, no-store, must-revalidate\r\n" +
+                                        "Connection: close\r\n\r\n"
+                                    output.write(hdr.toByteArray(Charsets.UTF_8))
+                                    output.flush()
+                                    var lastSeq = -1L
+                                    var errCount = 0
+                                    while (running && sec.streaming && errCount < 3) {
+                                        val seq = sec.latestFrameSeq
+                                        val frame = sec.latestFrame
+                                        if (frame != null && seq != lastSeq) {
+                                            lastSeq = seq
+                                            try {
+                                                val part = "--$boundary\r\nContent-Type: image/jpeg\r\nContent-Length: ${frame.size}\r\nX-Motion: ${sec.latestMotionScore}\r\n\r\n"
+                                                output.write(part.toByteArray(Charsets.UTF_8))
+                                                output.write(frame)
+                                                output.write("\r\n".toByteArray(Charsets.UTF_8))
+                                                output.flush()
+                                                errCount = 0
+                                            } catch (_: Exception) {
+                                                errCount = 99
+                                            }
+                                        } else {
+                                            try { Thread.sleep(65) } catch (_: Exception) { errCount++ }
+                                        }
+                                    }
+                                }
+                            }
+                            method == "POST" && path == "/api/cam/stop" -> {
+                                security?.stopStream()
+                                sendJson(output, 200, JSONObject().put("ok", true))
+                            }
+                            method == "GET" && path == "/api/intercom/reply" -> {
+                                val since = query["since"]?.toLongOrNull() ?: 0L
+                                if (lastReplyId > since && lastReplyB64.isNotBlank()) {
+                                    sendJson(output, 200, JSONObject().put("ok", true).put("hasReply", true).put("id", lastReplyId).put("data", lastReplyB64).put("mime", lastReplyMime))
+                                } else {
+                                    sendJson(output, 200, JSONObject().put("ok", true).put("hasReply", false).put("id", lastReplyId))
+                                }
+                            }
+                                                        method == "GET" && path == "/api/cam/snapshot" -> {
                                 val lens = query["lens"] ?: getStationState().optString("activeLens", "back")
                                 val sec = security
                                 if (sec == null || !sec.hasCameraPermission()) {

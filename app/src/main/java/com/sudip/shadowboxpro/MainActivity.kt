@@ -154,6 +154,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        if (::securityHelper.isInitialized) securityHelper.stopStream()
         if (::hubServer.isInitialized) hubServer.stop()
         super.onDestroy()
     }
@@ -182,6 +183,28 @@ class MainActivity : AppCompatActivity() {
                 perms.add(Manifest.permission.POST_NOTIFICATIONS)
             }
             (activity as? MainActivity)?.requestSecurityPermissionsLauncher?.launch(perms.toTypedArray())
+        }
+
+        @JavascriptInterface
+        fun sendStationIntercomReply(base64Audio: String, mimeType: String) {
+            hubServer.queueStationReply(base64Audio, mimeType)
+        }
+
+        @JavascriptInterface
+        fun captureSnapshotBase64(lens: String): String {
+            return try {
+                val sec = (activity as? MainActivity)?.securityHelper ?: return ""
+                if (!sec.hasCameraPermission()) return ""
+                val (jpeg, motion) = sec.captureSnapshot(lens)
+                if (jpeg == null) return ""
+                val b64 = Base64.encodeToString(jpeg, Base64.NO_WRAP)
+                JSONObject().put("motion", motion).put("lens", lens).put("jpeg", b64).toString()
+            } catch (_: Exception) { "" }
+        }
+
+        @JavascriptInterface
+        fun stopCameraStream() {
+            try { (activity as? MainActivity)?.securityHelper?.stopStream() } catch (_: Exception) {}
         }
 
         @JavascriptInterface
@@ -299,6 +322,7 @@ class MainActivity : AppCompatActivity() {
             return JSONObject().apply {
                 put("running", hubServer.isRunning())
                 put("ip", hubServer.getLocalIpAddress())
+                put("tailscaleIp", hubServer.getTailscaleIpAddress())
                 put("port", hubServer.getPort())
                 put("pin", hubServer.pairingPin)
                 put("battery", hubServer.getBatteryInfo())

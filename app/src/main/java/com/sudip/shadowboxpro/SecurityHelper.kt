@@ -29,7 +29,22 @@ class SecurityHelper(private val context: Context) {
 
     private val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
     private var prevLuma: IntArray? = null
-    private val captureLock = Any()
+    private val streamLock = Any()
+
+    // Persistent live stream state (prevents blinking camera on/off!)
+    private var streamDevice: CameraDevice? = null
+    private var streamSession: CameraCaptureSession? = null
+    private var streamReader: ImageReader? = null
+    private var streamThread: HandlerThread? = null
+    private var streamLens: String = "back"
+    @Volatile var streaming: Boolean = false
+        private set
+    @Volatile var latestFrame: ByteArray? = null
+        private set
+    @Volatile var latestMotionScore: Int = 0
+        private set
+    @Volatile var latestFrameSeq: Long = 0L
+        private set
 
     fun hasCameraPermission(): Boolean {
         return ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
@@ -45,8 +60,19 @@ class SecurityHelper(private val context: Context) {
         return try {
             val id = findCameraId("back") ?: return false
             val chars = cameraManager.getCameraCharacteristics(id)
-            val hasFlash = chars.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
-            if (!hasFlash) return false
+            if (chars.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) != true) return false
+            if (streaming && streamLens == "back" && streamSession != null) {
+                val dev = streamDevice ?: return false
+                val surf = streamReader?.surface ?: return false
+                val req = dev.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).apply {
+                    addTarget(surf)
+                    set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_VIDEO)
+                    set(CaptureRequest.FLASH_MODE, if (enabled) CaptureRequest.FLASH_MODE_TORCH else CaptureRequest.FLASH_MODE_OFF)
+                    set(CaptureRequest.JPEG_QUALITY, 68.toByte())
+                }
+                streamSession?.setRepeatingRequest(req.build(), null, Handler(streamThread!!.looper))
+                return true
+            }
             cameraManager.setTorchMode(id, enabled)
             true
         } catch (_: Exception) {
@@ -73,85 +99,132 @@ class SecurityHelper(private val context: Context) {
     }
 
     @SuppressLint("MissingPermission")
-    fun captureSnapshot(lens: String = "back"): Pair<ByteArray?, Int> {
-        if (!hasCameraPermission()) return Pair(null, 0)
-        synchronized(captureLock) {
-            val camId = findCameraId(lens) ?: return Pair(null, 0)
-            val ht = HandlerThread("HomeDockCam").apply { start() }
+    fun ensureStreamStarted(lens: String = "back"): Boolean {
+        if (!hasCameraPermission()) return false
+        val normLens = if (lens.equals("front", ignoreCase = true)) "front" else "back"
+        synchronized(streamLock) {
+            if (streaming && streamLens == normLens && streamDevice != null) {
+                return true
+            }
+            stopStreamLocked()
+
+            val camId = findCameraId(normLens) ?: return false
+            val ht = HandlerThread("HomeDockStream").apply { start() }
             val handler = Handler(ht.looper)
-            val latch = CountDownLatch(1)
-            var resultBytes: ByteArray? = null
-            var camDevice: CameraDevice? = null
-            var reader: ImageReader? = null
+            streamThread = ht
+            streamLens = normLens
 
-            try {
-                reader = ImageReader.newInstance(640, 480, ImageFormat.JPEG, 2)
-                reader.setOnImageAvailableListener({ ir ->
-                    val img = ir.acquireLatestImage() ?: return@setOnImageAvailableListener
-                    try {
-                        val buf = img.planes[0].buffer
-                        val bytes = ByteArray(buf.remaining())
-                        buf.get(bytes)
-                        resultBytes = bytes
-                    } finally {
-                        img.close()
-                        latch.countDown()
+            val reader = ImageReader.newInstance(480, 360, ImageFormat.JPEG, 2)
+            var frameCounter = 0
+            reader.setOnImageAvailableListener({ ir ->
+                val img = ir.acquireLatestImage() ?: return@setOnImageAvailableListener
+                try {
+                    val buf = img.planes[0].buffer
+                    val bytes = ByteArray(buf.remaining())
+                    buf.get(bytes)
+                    latestFrame = bytes
+                    latestFrameSeq++
+                    frameCounter++
+                    if (frameCounter % 6 == 0) {
+                        latestMotionScore = computeMotionScore(bytes)
                     }
-                }, handler)
+                } catch (_: Exception) {
+                } finally {
+                    img.close()
+                }
+            }, handler)
+            streamReader = reader
 
-                val openedLatch = CountDownLatch(1)
+            val openedLatch = CountDownLatch(1)
+            var openedDev: CameraDevice? = null
+            try {
                 cameraManager.openCamera(camId, object : CameraDevice.StateCallback() {
                     override fun onOpened(camera: CameraDevice) {
-                        camDevice = camera
+                        openedDev = camera
+                        streamDevice = camera
                         openedLatch.countDown()
                     }
                     override fun onDisconnected(camera: CameraDevice) {
                         camera.close()
                         openedLatch.countDown()
-                        latch.countDown()
+                        streaming = false
                     }
                     override fun onError(camera: CameraDevice, error: Int) {
                         camera.close()
                         openedLatch.countDown()
-                        latch.countDown()
+                        streaming = false
                     }
                 }, handler)
-
                 openedLatch.await(4, TimeUnit.SECONDS)
-                val device = camDevice ?: return Pair(null, 0)
-                val surface = reader.surface
+                val device = openedDev ?: run { stopStreamLocked(); return false }
 
+                val surface = reader.surface
+                val cfgLatch = CountDownLatch(1)
                 @Suppress("DEPRECATION")
                 device.createCaptureSession(listOf(surface), object : CameraCaptureSession.StateCallback() {
                     override fun onConfigured(session: CameraCaptureSession) {
                         try {
-                            val req = device.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE).apply {
+                            streamSession = session
+                            val req = device.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).apply {
                                 addTarget(surface)
-                                set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
-                                set(CaptureRequest.JPEG_QUALITY, 72.toByte())
+                                set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_VIDEO)
+                                set(CaptureRequest.JPEG_QUALITY, 68.toByte())
                             }
-                            session.capture(req.build(), null, handler)
+                            session.setRepeatingRequest(req.build(), null, handler)
+                            streaming = true
                         } catch (_: Exception) {
-                            latch.countDown()
+                            streaming = false
+                        } finally {
+                            cfgLatch.countDown()
                         }
                     }
                     override fun onConfigureFailed(session: CameraCaptureSession) {
-                        latch.countDown()
+                        streaming = false
+                        cfgLatch.countDown()
                     }
                 }, handler)
-
-                latch.await(5, TimeUnit.SECONDS)
+                cfgLatch.await(4, TimeUnit.SECONDS)
             } catch (_: Exception) {
-            } finally {
-                try { camDevice?.close() } catch (_: Exception) {}
-                try { reader?.close() } catch (_: Exception) {}
-                try { ht.quitSafely() } catch (_: Exception) {}
+                stopStreamLocked()
+                return false
             }
-
-            val bytes = resultBytes
-            val score = if (bytes != null) computeMotionScore(bytes) else 0
-            return Pair(bytes, score)
+            return streaming
         }
+    }
+
+    fun stopStream() {
+        synchronized(streamLock) { stopStreamLocked() }
+    }
+
+    private fun stopStreamLocked() {
+        streaming = false
+        try { streamSession?.close() } catch (_: Exception) {}
+        try { streamDevice?.close() } catch (_: Exception) {}
+        try { streamReader?.close() } catch (_: Exception) {}
+        try { streamThread?.quitSafely() } catch (_: Exception) {}
+        streamSession = null
+        streamDevice = null
+        streamReader = null
+        streamThread = null
+    }
+
+    fun captureSnapshot(lens: String = "back"): Pair<ByteArray?, Int> {
+        if (!hasCameraPermission()) return Pair(null, 0)
+        // Reuse live stream frame if already streaming on that lens (zero blink!)
+        if (streaming && streamLens == lens && latestFrame != null) {
+            val f = latestFrame
+            return Pair(f, latestMotionScore)
+        }
+        val started = ensureStreamStarted(lens)
+        if (!started) return Pair(null, 0)
+        val deadline = System.currentTimeMillis() + 2500L
+        while (latestFrame == null && System.currentTimeMillis() < deadline) {
+            try { Thread.sleep(60) } catch (_: Exception) {}
+        }
+        val f = latestFrame
+        val score = if (f != null) computeMotionScore(f) else 0
+        latestMotionScore = score
+        return Pair(f, score)
     }
 
     private fun computeMotionScore(jpeg: ByteArray): Int {
@@ -176,11 +249,8 @@ class SecurityHelper(private val context: Context) {
             prevLuma = cur
             if (prev == null || prev.size != cur.size) return 0
             var diffSum = 0L
-            for (i in cur.indices) {
-                diffSum += abs(cur[i] - prev[i])
-            }
-            val avg = diffSum.toDouble() / cur.size.toDouble()
-            (avg * 2.5).toInt().coerceIn(0, 100)
+            for (i in cur.indices) diffSum += abs(cur[i] - prev[i])
+            ((diffSum.toDouble() / cur.size.toDouble()) * 2.5).toInt().coerceIn(0, 100)
         } catch (_: Exception) {
             0
         }
@@ -225,10 +295,9 @@ class SecurityHelper(private val context: Context) {
 
     private fun wrapPcmAsWav(pcm: ByteArray, sampleRate: Int, channels: Int, bitsPerSample: Int): ByteArray {
         val byteRate = sampleRate * channels * bitsPerSample / 8
-        val totalDataLen = pcm.size + 36
         val header = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
         header.put("RIFF".toByteArray())
-        header.putInt(totalDataLen)
+        header.putInt(pcm.size + 36)
         header.put("WAVE".toByteArray())
         header.put("fmt ".toByteArray())
         header.putInt(16)
