@@ -5,6 +5,8 @@ import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
+import android.view.KeyEvent
 import android.content.pm.ActivityInfo
 import android.net.Uri
 import android.os.Build
@@ -166,9 +168,20 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(AndroidBridge(this, webView, hubServer), "AndroidBridge")
         webView.loadUrl("file:///android_asset/index.html")
 
+        var lastBackPressMs = 0L
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (webView.canGoBack()) webView.goBack() else finish()
+                webView.evaluateJavascript("(window.hdHandleBack ? window.hdHandleBack() : 'exit')") { res ->
+                    val cleaned = res?.trim()?.trim('"') ?: "exit"
+                    if (cleaned == "consumed") return@evaluateJavascript
+                    val now = System.currentTimeMillis()
+                    if (now - lastBackPressMs < 2000L) {
+                        finish()
+                    } else {
+                        lastBackPressMs = now
+                        webView.evaluateJavascript("window.HomeDockCore && window.HomeDockCore.showToast('Press Back again to exit HomeDock');", null)
+                    }
+                }
             }
         })
     }
@@ -705,6 +718,59 @@ class MainActivity : AppCompatActivity() {
                 } catch (e: Exception) {
                     postProgress(0, "Download failed: ${e.message}")
                 }
+            }
+        }
+
+
+        @JavascriptInterface
+        fun mediaControl(action: String) {
+            val am = activity.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
+            try {
+                when (action.lowercase()) {
+                    "vol_up" -> am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_RAISE, AudioManager.FLAG_SHOW_UI)
+                    "vol_down" -> am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_LOWER, AudioManager.FLAG_SHOW_UI)
+                    else -> {
+                        val code = when (action.lowercase()) {
+                            "playpause", "toggle" -> KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
+                            "next" -> KeyEvent.KEYCODE_MEDIA_NEXT
+                            "prev", "previous" -> KeyEvent.KEYCODE_MEDIA_PREVIOUS
+                            else -> KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
+                        }
+                        am.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
+                        am.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
+                    }
+                }
+            } catch (_: Exception) {}
+        }
+
+        @JavascriptInterface
+        fun launchAppKind(kind: String) {
+            val pm = activity.packageManager
+            val candidates = when (kind.lowercase()) {
+                "youtube" -> listOf("com.google.android.youtube", "app.revanced.android.youtube")
+                "music" -> listOf("com.spotify.music", "com.google.android.apps.youtube.music", "com.android.music", "com.sec.android.app.music")
+                "video" -> listOf("org.videolan.vlc", "com.mxtech.videoplayer.ad", "com.google.android.videos", "com.android.gallery3d")
+                "maps" -> listOf("com.google.android.apps.maps")
+                else -> emptyList()
+            }
+            for (pkg in candidates) {
+                val launch = pm.getLaunchIntentForPackage(pkg)
+                if (launch != null) {
+                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    activity.startActivity(launch)
+                    return
+                }
+            }
+            val fallbackUrl = when (kind.lowercase()) {
+                "youtube" -> "https://m.youtube.com"
+                "music" -> "https://music.youtube.com"
+                "maps" -> "https://maps.google.com"
+                else -> ""
+            }
+            if (fallbackUrl.isNotEmpty()) {
+                activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(fallbackUrl)).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                })
             }
         }
 

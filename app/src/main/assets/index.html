@@ -1234,7 +1234,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 }
 
 
-/* ==================== v7.2.0 SIGNATURE CLUSTERS (EV HORIZON / RR RACE PRO / CARBON NEON) ==================== */
+/* ==================== v7.3.0 SIGNATURE CLUSTERS (EV HORIZON / RR RACE PRO / CARBON NEON) ==================== */
 @keyframes roadDashScroll {
   from { stroke-dashoffset: 0; }
   to   { stroke-dashoffset: -72; }
@@ -1298,7 +1298,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 }
 
 
-/* ==================== v7.2.0 UNIFIED CLOCK / SPEEDOMETER DISPLAY STAGE ==================== */
+/* ==================== v7.3.0 UNIFIED CLOCK / SPEEDOMETER DISPLAY STAGE ==================== */
 body.bike-inline #clockInner,
 body.bike-inline #stationSideRail,
 body.bike-inline #fsHint {
@@ -1343,7 +1343,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 }
 
 
-/* ==================== v7.2.0 KINETIC TEXT COMBINATION ANIMATIONS & NEW FUTURISTIC CLUSTERS ==================== */
+/* ==================== v7.3.0 KINETIC TEXT COMBINATION ANIMATIONS & NEW FUTURISTIC CLUSTERS ==================== */
 @keyframes hdTextMorph {
   0%   { opacity: 0; transform: translateY(10px) scale(0.92); filter: blur(6px); letter-spacing: 6px; }
   65%  { opacity: 1; transform: translateY(-2px) scale(1.03); filter: blur(0); letter-spacing: 0px; }
@@ -1404,7 +1404,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 .aero-speed { font-size: clamp(72px, 16vw, 118px); font-weight: 900; font-style: italic; line-height: 0.85; letter-spacing: -4px; color: #F8FAFC; }
 
 
-/* ==================== v7.2.0 CLASSIC PROFESSIONAL DESIGN SYSTEM (LINEAR / PORSCHE PCM / GARMIN) ==================== */
+/* ==================== v7.3.0 CLASSIC PROFESSIONAL DESIGN SYSTEM (LINEAR / PORSCHE PCM / GARMIN) ==================== */
 :root {
   --bg: #0A0B0D;
   --surface: #121419;
@@ -1529,7 +1529,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 .trip-stat-cell span { font-size: 9.5px; color: #8B93A1; text-transform: uppercase; letter-spacing: 0.6px; }
 
 
-/* ==================== v7.2.0 UNIFIED 18 DESIGNER FONTS (CLOCK + SPEEDOMETER + PREVIEW) ==================== */
+/* ==================== v7.3.0 UNIFIED 18 DESIGNER FONTS (CLOCK + SPEEDOMETER + PREVIEW) ==================== */
 .font-bold, .hd-font-bold       { font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-weight: 800 !important; letter-spacing: -1.5px !important; font-style: normal !important; }
 .font-mono, .hd-font-mono       { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important; font-weight: 700 !important; letter-spacing: -1px !important; font-style: normal !important; }
 .font-serif, .hd-font-serif     { font-family: "Playfair Display", Georgia, "Times New Roman", serif !important; font-weight: 800 !important; letter-spacing: 0.5px !important; font-style: normal !important; }
@@ -1637,7 +1637,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 }
 
 
-/* ==================== v7.2.0 REAL MOTORCYCLE CARPLAY / ANDROID AUTO SHELL ==================== */
+/* ==================== v7.3.0 REAL MOTORCYCLE CARPLAY / ANDROID AUTO SHELL ==================== */
 .cp-shell {
   position: relative; z-index: 3; display: flex; flex: 1; min-height: 0; width: 100%;
   border-radius: 18px; overflow: hidden;
@@ -1753,6 +1753,73 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 /* Hide old redundant topbar / dock inside cockpit to keep it ultra-clean like Carpuride */
 #bikeCockpitOverlay .bc-topbar { padding: 4px 10px 0 !important; }
 #bikeCockpitOverlay .bc-app-dock { display: none !important; }
+
+
+/* ==================== v7.3.0 STYLISH AUTO-DISMISS MESSAGE BANNER ==================== */
+.clock-banner {
+  position: relative; overflow: hidden;
+  padding: 12px 22px 15px !important;
+  border-radius: 16px !important;
+  background: rgba(17, 22, 31, 0.90) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--accent-glow, rgba(34,211,238,0.35)) !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.48) !important;
+  animation: hdMsgIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.clock-banner.hd-msg-exit {
+  animation: hdMsgOut 0.32s cubic-bezier(0.4, 0, 1, 1) both !important;
+}
+.hd-msg-bar {
+  position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  background: linear-gradient(90deg, var(--accent, #22D3EE), var(--accent-2, #38BDF8));
+  transform-origin: left center;
+}
+@keyframes hdMsgIn {
+  from { opacity: 0; transform: translateY(-14px) scale(0.95); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes hdMsgOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-10px) scale(0.94); filter: blur(3px); }
+}
+
+/* Cockpit Remote Message Banner */
+.bc-remote-msg {
+  position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
+  z-index: 15; min-width: 240px; max-width: 82vw; overflow: hidden;
+  padding: 10px 18px 13px; border-radius: 14px;
+  background: rgba(14, 19, 28, 0.94); backdrop-filter: blur(16px);
+  border: 1px solid var(--bc-accent, #22D3EE);
+  color: #F8FAFC; font-size: 13px; font-weight: 700; text-align: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+  animation: hdMsgIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bc-remote-msg.hd-msg-exit { animation: hdMsgOut 0.32s ease both; }
+
+/* In-App Media / YouTube Modal */
+.hd-media-modal {
+  position: fixed; inset: 0; z-index: 120;
+  background: rgba(5, 8, 14, 0.88); backdrop-filter: blur(18px);
+  display: flex; flex-direction: column; padding: 14px; gap: 10px;
+}
+.hd-media-modal.hidden { display: none !important; }
+.hd-media-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hd-media-frame {
+  flex: 1; width: 100%; border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px; background: #000; min-height: 180px;
+}
+.hd-media-bar {
+  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; border-radius: 16px;
+  background: rgba(18, 24, 36, 0.92); border: 1px solid rgba(255,255,255,0.10);
+}
+.hd-mctrl-btn {
+  padding: 9px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06); color: #F8FAFC; font-size: 12px; font-weight: 700;
+  cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; gap: 6px;
+}
+.hd-mctrl-btn:active { transform: scale(0.93); }
+.hd-mctrl-btn.primary { background: var(--accent, #22D3EE); color: #051118; border-color: transparent; }
 
 </style>
 </head>
@@ -1926,6 +1993,8 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
     <button class="btn sm ghost" id="bcNotifClose">OK</button>
   </div>
 
+
+  <div class="bc-remote-msg hidden" id="bcRemoteMsg"><span id="bcRemoteMsgText"></span><div class="hd-msg-bar" id="bcRemoteMsgBar"></div></div>
   <div class="cp-shell" id="cpShell">
     <!-- Left Frosted CarPlay / Android Auto Rail (Matches Carpuride W702) -->
     <aside class="cp-sidebar" aria-label="Smart Bike Display Dock">
@@ -2226,7 +2295,18 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
         <div class="card-title">Bike Smart Cockpit (Fallback)</div>
         <p class="note-inline" style="margin:0 0 10px">Normally launched &amp; styled from your <strong>Remote phone</strong>. Open here only if needed directly on this phone.</p>
         <div style="background:#161920;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:12px;line-height:1.55;color:#CBD5E1">
-          <div style="font-weight:700;color:#F4F5F7;margin-bottom:4px">Private Invisible Gestures</div>
+          
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+            <label class="field-label">Remote Message Auto-Hide Timer</label>
+            <select id="hdMsgTtlSelect" class="input" style="max-width:220px">
+              <option value="10">10 seconds</option>
+              <option value="30" selected>30 seconds (Default)</option>
+              <option value="60">1 minute</option>
+              <option value="300">5 minutes</option>
+              <option value="0">Stay until cleared</option>
+            </select>
+          </div>
+<div style="font-weight:700;color:#F4F5F7;margin-bottom:4px">Private Invisible Gestures</div>
           <div>&bull; <strong>1-finger swipe from right edge:</strong> Open Ride Menu (Styles, Fonts, Trip Map, Safety, Exit)</div>
           <div>&bull; <strong>2-finger swipe from side:</strong> Open Walkie-Talkie PTT instantly</div>
           <div>&bull; <strong>Pull down from top edge:</strong> Quick Cockpit Drawer</div>
@@ -2854,7 +2934,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       nightDim: 0, keepScreenOn: true, fullscreenClock: false,
       message: "", sound: "off", volume: 55,
       batteryWarnPct: 85, batteryWarnTemp: 40,
-      alarms: [{ id: "alm_demo_1", time: "07:00", label: "Morning Alarm", enabled: true }],
+      alarms: [],
       timerDurationSec: 1500, timerRemainingSec: 1500, timerRunning: false, timerEndEpochMs: 0
     };
   }
@@ -5529,7 +5609,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       const lim = Number(core.state.bikeSpeedLimit || 80);
       ov.classList.toggle("overspeed", (core.state.bikeRedlineGlow !== false) && sp >= lim);
     }
-    // v7.2.0 Signature Clusters Dynamic Telemetry
+    // v7.3.0 Signature Clusters Dynamic Telemetry
     const pct160 = Math.max(0, Math.min(1, sp / 160));
     const evL = document.getElementById("evArcL"), evR = document.getElementById("evArcR");
     if (evL) evL.style.strokeDashoffset = String(235 - 235 * pct160);
@@ -5550,7 +5630,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
     if (document.getElementById("rrLapTime") && document.getElementById("bcTimeVal")) document.getElementById("rrLapTime").textContent = document.getElementById("bcTimeVal").textContent;
     if (document.getElementById("rrMaxFoot") && document.getElementById("bcMaxVal")) document.getElementById("rrMaxFoot").textContent = "MAX " + document.getElementById("bcMaxVal").textContent;
 
-    // v7.2.0 Cyber Prism / Hyper Arc / Aero Blade live telemetry
+    // v7.3.0 Cyber Prism / Hyper Arc / Aero Blade live telemetry
     const prLit = Math.round(pct160 * 12);
     for (let i = 0; i < 12; i++) {
       const e = document.getElementById("prSeg" + i);
@@ -5721,7 +5801,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 
     // Edge handle, top grab, menu button, gestures
     const ov = document.getElementById("bikeCockpitOverlay");
-    ["bcEdgeHandle", "bcTopGrab", "bcBtnOpenDrawer"].forEach(id => {
+    ["bcEdgeHandle", "bcTopGrab"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.onclick = openDrawer;
     });
@@ -5844,7 +5924,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 
 
 
-// ==================== v7.2.0 TRIP MAP, MONTHLY HISTORY, 12 FONTS, 2-FINGER PTT GESTURE & SAFETY ====================
+// ==================== v7.3.0 TRIP MAP, MONTHLY HISTORY, 12 FONTS, 2-FINGER PTT GESTURE & SAFETY ====================
 (function () {
   const ALL_FONT_IDS = ["bold","mono","serif","thin","outline","italic","orbit","cyber","racing","stencil","lcd","condensed","audio","pixel","russo","rajdhani","michroma","sync"];
   const FONT_CLASSES = ALL_FONT_IDS.flatMap(x => ["hd-font-" + x, "font-" + x]);
@@ -6108,7 +6188,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       });
     });
 
-    // ==================== v7.2.0 CARPLAY / ANDROID AUTO SHELL CONTROLLER ====================
+    // ==================== v7.3.0 CARPLAY / ANDROID AUTO SHELL CONTROLLER ====================
     const cpViewMeter = document.getElementById("cpViewMeter");
     const cpViewApps = document.getElementById("cpViewApps");
     const cpToggleBtn = document.getElementById("cpBtnToggleGrid");
@@ -6153,6 +6233,174 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
         else if (act === "settings") openCockpitTab("alarm");
       });
     });
+
+
+    // ==================== v7.3.0 BUGFIX & PRO UPGRADES ====================
+    // A) Purge legacy hardcoded 7 AM demo alarm ("alm_demo_1") if still saved locally
+    if (core && core.state && Array.isArray(core.state.alarms)) {
+      const cleaned = core.state.alarms.filter(a => a && a.id !== "alm_demo_1");
+      if (cleaned.length !== core.state.alarms.length) {
+        core.state.alarms = cleaned;
+        if (core.sendCommand) core.sendCommand({ alarms: cleaned });
+      }
+    }
+
+    // B) Top "Menu" button opens the 4x2 CarPlay App Launcher directly (faster on bike!)
+    const topMenuBtn = document.getElementById("bcBtnOpenDrawer");
+    if (topMenuBtn) {
+      topMenuBtn.textContent = "Apps";
+      topMenuBtn.onclick = e => {
+        e.stopPropagation();
+        setCarPlayView(!showingApps);
+      };
+    }
+
+    // C) In-App Media & YouTube Player Modal
+    const mediaModal = document.getElementById("hdMediaModal");
+    const ytFrame = document.getElementById("hdYtFrame");
+    const ytInput = document.getElementById("hdYtUrlInput");
+    function extractYtId(raw) {
+      const s = (raw || "").trim();
+      if (!s) return "";
+      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      if (m) return m[1];
+      if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+      return "";
+    }
+    function openMediaModal(defaultVid) {
+      if (!mediaModal) return;
+      mediaModal.classList.remove("hidden");
+      if (ytFrame && (!ytFrame.src || defaultVid)) {
+        const vid = defaultVid || "jfKfPfyJRdk"; // lofi girl chill ride stream
+        ytFrame.src = "https://www.youtube.com/embed/" + vid + "?autoplay=0&rel=0";
+      }
+    }
+    function closeMediaModal() {
+      if (mediaModal) mediaModal.classList.add("hidden");
+      if (ytFrame) ytFrame.src = "";
+    }
+    const closeMediaBtn = document.getElementById("hdBtnCloseMedia");
+    if (closeMediaBtn) closeMediaBtn.onclick = closeMediaModal;
+    const loadYtBtn = document.getElementById("hdBtnLoadYt");
+    if (loadYtBtn) loadYtBtn.onclick = () => {
+      const id = extractYtId(ytInput ? ytInput.value : "");
+      if (id && ytFrame) ytFrame.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+      else if (core && core.showToast) core.showToast("Enter a valid YouTube link or 11-char ID");
+    };
+    const openRealYT = document.getElementById("hdBtnOpenRealYT");
+    if (openRealYT) openRealYT.onclick = () => {
+      if (core && core.hasNative && window.AndroidBridge.launchAppKind) window.AndroidBridge.launchAppKind("youtube");
+      else window.open("https://m.youtube.com", "_blank");
+    };
+    const openRealMusic = document.getElementById("hdBtnOpenRealMusic");
+    if (openRealMusic) openRealMusic.onclick = () => {
+      if (core && core.hasNative && window.AndroidBridge.launchAppKind) window.AndroidBridge.launchAppKind("music");
+      else window.open("https://music.youtube.com", "_blank");
+    };
+    const openRealVideo = document.getElementById("hdBtnOpenRealVideo");
+    if (openRealVideo) openRealVideo.onclick = () => {
+      if (core && core.hasNative && window.AndroidBridge.launchAppKind) window.AndroidBridge.launchAppKind("video");
+      else if (core && core.showToast) core.showToast("Video App launch available in Android APK");
+    };
+    document.querySelectorAll("[data-mctrl]").forEach(btn => {
+      btn.onclick = () => {
+        const act = btn.dataset.mctrl;
+        if (core && core.hasNative && window.AndroidBridge.mediaControl) {
+          window.AndroidBridge.mediaControl(act);
+          if (core.showToast) core.showToast("Media: " + act.toUpperCase());
+        } else if (core && core.showToast) {
+          core.showToast("Phone media control (" + act + ") works in Android APK");
+        }
+      };
+    });
+
+    // Re-route CarPlay YouTube & Music icons to open the fast In-App Media Modal directly
+    document.querySelectorAll('[data-cp="youtube"], [data-cp="music"]').forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopImmediatePropagation();
+        openMediaModal();
+      }, true);
+    });
+
+    // D) Stylish Remote Message Auto-Dismiss Timer (10s / 30s / 60s / 5m / Stay)
+    const MSG_TTL_KEY = "hd_msg_ttl_v73";
+    const ttlSel = document.getElementById("hdMsgTtlSelect");
+    if (ttlSel) {
+      ttlSel.value = localStorage.getItem(MSG_TTL_KEY) || "30";
+      ttlSel.onchange = () => localStorage.setItem(MSG_TTL_KEY, ttlSel.value);
+    }
+    let lastMsgShown = "";
+    let msgHideTimer = null;
+    function showAnimatedBanner(text) {
+      const ttlSec = Number(localStorage.getItem(MSG_TTL_KEY) ?? "30");
+      const clkB = document.getElementById("clockBanner");
+      const bcB = document.getElementById("bcRemoteMsg");
+      const bcTxt = document.getElementById("bcRemoteMsgText");
+      const bcBar = document.getElementById("bcRemoteMsgBar");
+      if (msgHideTimer) { clearTimeout(msgHideTimer); msgHideTimer = null; }
+      if (!text || !text.trim()) {
+        if (clkB) clkB.classList.add("hidden");
+        if (bcB) bcB.classList.add("hidden");
+        return;
+      }
+      if (clkB) {
+        clkB.classList.remove("hidden", "hd-msg-exit");
+        let bar = clkB.querySelector(".hd-msg-bar");
+        if (!bar) { bar = document.createElement("div"); bar.className = "hd-msg-bar"; clkB.appendChild(bar); }
+        bar.style.transition = "none"; bar.style.transform = "scaleX(1)";
+        if (ttlSec > 0) {
+          void bar.offsetWidth;
+          bar.style.transition = `transform ${ttlSec}s linear`;
+          bar.style.transform = "scaleX(0)";
+        }
+      }
+      if (bcB && bcTxt && bcBar) {
+        bcTxt.textContent = text;
+        bcB.classList.remove("hidden", "hd-msg-exit");
+        bcBar.style.transition = "none"; bcBar.style.transform = "scaleX(1)";
+        if (ttlSec > 0) {
+          void bcBar.offsetWidth;
+          bcBar.style.transition = `transform ${ttlSec}s linear`;
+          bcBar.style.transform = "scaleX(0)";
+        }
+      }
+      if (ttlSec > 0) {
+        msgHideTimer = setTimeout(() => {
+          if (clkB) clkB.classList.add("hd-msg-exit");
+          if (bcB) bcB.classList.add("hd-msg-exit");
+          setTimeout(() => {
+            if (clkB) clkB.classList.add("hidden");
+            if (bcB) bcB.classList.add("hidden");
+            if (core && core.sendCommand && core.state.message === text) {
+              core.sendCommand({ message: "" });
+            }
+          }, 340);
+        }, ttlSec * 1000);
+      }
+    }
+    setInterval(() => {
+      const m = (core && core.state && core.state.message) || "";
+      if (m !== lastMsgShown) {
+        lastMsgShown = m;
+        showAnimatedBanner(m);
+      }
+    }, 500);
+
+    // E) Smart Layered Back Handler (used by Android MainActivity.kt onBackPressed)
+    window.hdHandleBack = function() {
+      if (mediaModal && !mediaModal.classList.contains("hidden")) { closeMediaModal(); return "consumed"; }
+      const dr = document.getElementById("bcDrawer");
+      if (dr && dr.classList.contains("open")) {
+        dr.classList.remove("open");
+        const bd = document.getElementById("bcDrawerBackdrop");
+        if (bd) bd.classList.add("hidden");
+        return "consumed";
+      }
+      const ptt = document.getElementById("stPttDrawer");
+      if (ptt && !ptt.classList.contains("hidden")) { ptt.classList.add("hidden"); return "consumed"; }
+      if (showingApps) { setCarPlayView(false); return "consumed"; }
+      return "exit";
+    };
 
     // Also populate visual font & theme grids on initial load
     if (core && core.renderThemeGrids) core.renderThemeGrids();
@@ -6276,6 +6524,32 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
     </div>
   </div>
 </aside>
+
+
+<!-- ==================== v7.3.0 IN-APP YOUTUBE & MEDIA CONTROLLER MODAL ==================== -->
+<div class="hd-media-modal hidden" id="hdMediaModal" aria-label="In-App Media and YouTube Player">
+  <div class="hd-media-head">
+    <strong style="font-size:15px;color:#F8FAFC">Media &amp; YouTube Player</strong>
+    <div style="display:flex;gap:7px">
+      <button class="btn sm ghost" id="hdBtnOpenRealYT">Open YouTube App</button>
+      <button class="btn sm ghost" id="hdBtnOpenRealMusic">Music App</button>
+      <button class="btn sm danger" id="hdBtnCloseMedia">Back to Meter</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:7px">
+    <input class="input" id="hdYtUrlInput" placeholder="Paste YouTube URL or Video ID (e.g. dQw4w9WgXcQ)..." style="flex:1;padding:9px 12px;font-size:12px" />
+    <button class="btn sm primary" id="hdBtnLoadYt">Play</button>
+  </div>
+  <iframe class="hd-media-frame" id="hdYtFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube Player"></iframe>
+  <div class="hd-media-bar">
+    <button class="hd-mctrl-btn" data-mctrl="prev">Prev</button>
+    <button class="hd-mctrl-btn primary" data-mctrl="playpause">Play / Pause</button>
+    <button class="hd-mctrl-btn" data-mctrl="next">Next</button>
+    <button class="hd-mctrl-btn" data-mctrl="vol_down">Vol -</button>
+    <button class="hd-mctrl-btn" data-mctrl="vol_up">Vol +</button>
+    <button class="hd-mctrl-btn" id="hdBtnOpenRealVideo">Video App</button>
+  </div>
+</div>
 
 </body>
 </html>
