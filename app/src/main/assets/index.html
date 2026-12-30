@@ -1234,7 +1234,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 }
 
 
-/* ==================== v7.3.0 SIGNATURE CLUSTERS (EV HORIZON / RR RACE PRO / CARBON NEON) ==================== */
+/* ==================== v7.5.0 SIGNATURE CLUSTERS (EV HORIZON / RR RACE PRO / CARBON NEON) ==================== */
 @keyframes roadDashScroll {
   from { stroke-dashoffset: 0; }
   to   { stroke-dashoffset: -72; }
@@ -1298,7 +1298,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 }
 
 
-/* ==================== v7.3.0 UNIFIED CLOCK / SPEEDOMETER DISPLAY STAGE ==================== */
+/* ==================== v7.5.0 UNIFIED CLOCK / SPEEDOMETER DISPLAY STAGE ==================== */
 body.bike-inline #clockInner,
 body.bike-inline #stationSideRail,
 body.bike-inline #fsHint {
@@ -1343,7 +1343,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 }
 
 
-/* ==================== v7.3.0 KINETIC TEXT COMBINATION ANIMATIONS & NEW FUTURISTIC CLUSTERS ==================== */
+/* ==================== v7.5.0 KINETIC TEXT COMBINATION ANIMATIONS & NEW FUTURISTIC CLUSTERS ==================== */
 @keyframes hdTextMorph {
   0%   { opacity: 0; transform: translateY(10px) scale(0.92); filter: blur(6px); letter-spacing: 6px; }
   65%  { opacity: 1; transform: translateY(-2px) scale(1.03); filter: blur(0); letter-spacing: 0px; }
@@ -1404,7 +1404,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 .aero-speed { font-size: clamp(72px, 16vw, 118px); font-weight: 900; font-style: italic; line-height: 0.85; letter-spacing: -4px; color: #F8FAFC; }
 
 
-/* ==================== v7.3.0 CLASSIC PROFESSIONAL DESIGN SYSTEM (LINEAR / PORSCHE PCM / GARMIN) ==================== */
+/* ==================== v7.5.0 CLASSIC PROFESSIONAL DESIGN SYSTEM (LINEAR / PORSCHE PCM / GARMIN) ==================== */
 :root {
   --bg: #0A0B0D;
   --surface: #121419;
@@ -1529,7 +1529,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 .trip-stat-cell span { font-size: 9.5px; color: #8B93A1; text-transform: uppercase; letter-spacing: 0.6px; }
 
 
-/* ==================== v7.3.0 UNIFIED 18 DESIGNER FONTS (CLOCK + SPEEDOMETER + PREVIEW) ==================== */
+/* ==================== v7.5.0 UNIFIED 18 DESIGNER FONTS (CLOCK + SPEEDOMETER + PREVIEW) ==================== */
 .font-bold, .hd-font-bold       { font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-weight: 800 !important; letter-spacing: -1.5px !important; font-style: normal !important; }
 .font-mono, .hd-font-mono       { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important; font-weight: 700 !important; letter-spacing: -1px !important; font-style: normal !important; }
 .font-serif, .hd-font-serif     { font-family: "Playfair Display", Georgia, "Times New Roman", serif !important; font-weight: 800 !important; letter-spacing: 0.5px !important; font-style: normal !important; }
@@ -1637,7 +1637,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 }
 
 
-/* ==================== v7.3.0 REAL MOTORCYCLE CARPLAY / ANDROID AUTO SHELL ==================== */
+/* ==================== v7.5.0 REAL MOTORCYCLE CARPLAY / ANDROID AUTO SHELL ==================== */
 .cp-shell {
   position: relative; z-index: 3; display: flex; flex: 1; min-height: 0; width: 100%;
   border-radius: 18px; overflow: hidden;
@@ -1755,7 +1755,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 #bikeCockpitOverlay .bc-app-dock { display: none !important; }
 
 
-/* ==================== v7.3.0 STYLISH AUTO-DISMISS MESSAGE BANNER ==================== */
+/* ==================== v7.5.0 STYLISH AUTO-DISMISS MESSAGE BANNER ==================== */
 .clock-banner {
   position: relative; overflow: hidden;
   padding: 12px 22px 15px !important;
@@ -1820,6 +1820,243 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 }
 .hd-mctrl-btn:active { transform: scale(0.93); }
 .hd-mctrl-btn.primary { background: var(--accent, #22D3EE); color: #051118; border-color: transparent; }
+
+
+/* ==================== v7.5.0 WALL CLOCK, CENTER FIX & ZERO-BLINK ==================== */
+body.fs-lock .clock-stage,
+body.fs-lock.has-rail .clock-stage {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-sizing: border-box !important;
+}
+body.fs-lock .clock-stage > #clockInner {
+  margin: 0 auto !important;
+  text-align: center !important;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), left 0.55s ease, top 0.55s ease, opacity 0.35s ease !important;
+}
+body.fs-lock .clock-hint { opacity: 0 !important; pointer-events: none !important; }
+
+/* Bigger Wall-Distance Clock in Landscape Fullscreen */
+@media (orientation: landscape) {
+  body.fs-lock .face-stacked { flex-direction: row !important; gap: 28px !important; align-items: baseline !important; }
+  body.fs-lock .face-stacked .st-hh,
+  body.fs-lock .face-stacked .st-mm {
+    font-size: clamp(108px, 38vh, 236px) !important;
+    line-height: 0.92 !important;
+  }
+  body.fs-lock .clock-digits {
+    font-size: clamp(86px, 30vh, 190px) !important;
+    line-height: 0.96 !important;
+  }
+  body.fs-lock .clock-ring-wrap {
+    width: min(350px, 82vh) !important;
+    height: min(350px, 82vh) !important;
+    display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  }
+  body.fs-lock .clock-ring-wrap .clock-digits {
+    font-size: clamp(54px, 16vh, 96px) !important;
+    z-index: 3 !important; position: relative !important;
+  }
+  body.fs-lock .face-analog-svg {
+    width: min(340px, 82vh) !important;
+    height: min(340px, 82vh) !important;
+    display: block !important; margin: 0 auto !important;
+  }
+  body.fs-lock .flip-tile {
+    font-size: clamp(92px, 32vh, 180px) !important;
+    padding: 16px 26px !important;
+  }
+}
+
+/* ==================== HALF-SCREEN DROP PHOTO / PHOTO FRAME OVERLAY ==================== */
+.hd-photo-stage {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 52vw; z-index: 90;
+  background: rgba(8, 11, 17, 0.96);
+  border-left: 1px solid rgba(255,255,255,0.10);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 14px 14px 44px;
+  transform: translateX(102%); opacity: 0; pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+}
+body.hd-photo-active .hd-photo-stage {
+  transform: translateX(0); opacity: 1; pointer-events: auto;
+}
+.hd-photo-stage img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  object-fit: contain; border-radius: 14px;
+  box-shadow: 0 18px 46px rgba(0,0,0,0.65);
+  transition: opacity 0.6s ease;
+}
+.hd-photo-caption {
+  position: absolute; top: 10px; left: 16px; right: 16px;
+  font-size: 11px; color: rgba(226,232,240,0.72); font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+}
+/* Two very small, unobtrusive actions at bottom for wall viewing */
+.hd-photo-mini-actions {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; opacity: 0.55; transition: opacity 0.2s;
+}
+.hd-photo-mini-actions:hover { opacity: 1; }
+.hd-photo-mini-actions button {
+  font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+  color: #CBD5E1; cursor: pointer;
+}
+.hd-photo-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px;
+  background: rgba(255,255,255,0.08);
+}
+.hd-photo-bar-fill {
+  height: 100%; width: 100%; background: var(--accent, #22D3EE); transform-origin: left center;
+}
+
+/* Corner Mini-Clock readable from ~15 ft away while Photo Drop or Slideshow is active! */
+.hd-corner-clock {
+  position: fixed; left: 4vw; top: 50%; transform: translateY(-50%) scale(0.9);
+  width: 40vw; z-index: 91; opacity: 0; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.hd-photo-active .hd-corner-clock {
+  opacity: 1; transform: translateY(-50%) scale(1);
+}
+body.hd-photo-active #clockStage { opacity: 0.06 !important; pointer-events: none !important; }
+.hd-cc-time {
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(46px, 11vw, 84px);
+  font-weight: 800; line-height: 1; letter-spacing: -2px;
+  color: #FFFFFF; font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.55);
+}
+.hd-cc-date {
+  margin-top: 8px; font-size: clamp(13px, 2vw, 18px);
+  font-weight: 600; color: #94A3B8; letter-spacing: 0.4px;
+}
+.hd-cc-mode {
+  margin-top: 10px; font-size: 10px; font-weight: 700; letter-spacing: 1.4px;
+  text-transform: uppercase; color: var(--accent, #22D3EE); opacity: 0.85;
+}
+
+/* Portrait layout for photo drop */
+@media (orientation: portrait) {
+  .hd-photo-stage { top: 32vh; left: 0; right: 0; bottom: 0; width: 100vw; border-left: none; border-top: 1px solid rgba(255,255,255,0.12); transform: translateY(102%); }
+  body.hd-photo-active .hd-photo-stage { transform: translateY(0); }
+  .hd-corner-clock { left: 0; right: 0; top: 15vh; width: 100vw; transform: translateY(-50%) scale(0.95); }
+}
+
+/* Zero unintended blinking on speed digits */
+#clSpeedText, .prism-speed, .hyper-num, .aero-speed, .rr-speed, .ev-speed {
+  animation: none !important;
+}
+
+
+/* ==================== v7.5.0 FLOATING TOP TIMER NOTIFICATION BAR ==================== */
+.hd-timer-bar {
+  position: fixed; top: 14px; left: 50%; transform: translate(-50%, -140%);
+  z-index: 95; min-width: 240px; max-width: 90vw;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px 13px; border-radius: 999px;
+  background: rgba(15, 20, 30, 0.94); backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.58);
+  opacity: 0; pointer-events: none; overflow: hidden;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+}
+body.hd-timer-live .hd-timer-bar {
+  transform: translate(-50%, 0); opacity: 1; pointer-events: auto;
+}
+body.hd-timer-live #clockInner {
+  transform: translateY(22px) scale(0.94) !important;
+}
+.hd-tb-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #22D3EE);
+  box-shadow: 0 0 10px var(--accent, #22D3EE); flex-shrink: 0;
+}
+.hd-tb-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: #94A3B8; text-transform: uppercase; }
+.hd-tb-digits {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 20px; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+.hd-tb-btn {
+  padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.08); color: #E2E8F0; font-size: 10.5px; font-weight: 700; cursor: pointer;
+}
+.hd-tb-prog {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: rgba(255,255,255,0.08);
+}
+.hd-tb-prog-fill {
+  height: 100%; width: 100%; background: var(--accent, #22D3EE); transform-origin: left center;
+  transition: transform 0.9s linear;
+}
+
+/* ==================== FULL-SCREEN TIMER COMPLETION TRANSITION ==================== */
+.hd-timer-done {
+  position: fixed; inset: 0; z-index: 140;
+  background: rgba(8, 11, 18, 0.92); backdrop-filter: blur(22px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  opacity: 0; pointer-events: none; transform: scale(1.06);
+  transition: opacity 0.38s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hd-timer-done.show { opacity: 1; pointer-events: auto; transform: scale(1); }
+.hd-td-ring {
+  width: 112px; height: 112px; border-radius: 50%;
+  border: 4px solid var(--accent, #22D3EE);
+  display: flex; align-items: center; justify-content: center;
+  color: #FFFFFF; box-shadow: 0 0 42px var(--accent-glow, rgba(34,211,238,0.45));
+  animation: hdPulseRing 1.2s ease-in-out infinite;
+}
+@keyframes hdPulseRing {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 28px var(--accent-glow, rgba(34,211,238,0.35)); }
+  50% { transform: scale(1.08); box-shadow: 0 0 58px var(--accent-glow, rgba(34,211,238,0.75)); }
+}
+.hd-td-title { font-size: clamp(32px, 6vw, 56px); font-weight: 900; color: #FFFFFF; letter-spacing: 1px; }
+.hd-td-sub { font-size: 14px; color: #94A3B8; font-weight: 600; }
+
+/* ==================== PHOTO-SAFE FLOATING MESSAGE STRIP ==================== */
+.hd-msg-strip {
+  position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 140%);
+  z-index: 98; min-width: 260px; max-width: 88vw; overflow: hidden;
+  padding: 12px 22px 15px; border-radius: 16px;
+  background: rgba(15, 20, 30, 0.96); backdrop-filter: blur(18px);
+  border: 1px solid var(--accent, #22D3EE);
+  box-shadow: 0 18px 46px rgba(0,0,0,0.65);
+  color: #F8FAFC; font-size: 15px; font-weight: 700; text-align: center;
+  opacity: 0; pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+body.hd-msg-active .hd-msg-strip {
+  transform: translate(-50%, 0); opacity: 1; pointer-events: auto;
+}
+/* When a photo is showing & a message arrives, gracefully shrink/lift photo so message sits cleanly underneath! */
+body.hd-photo-active.hd-msg-active .hd-photo-stage {
+  padding-bottom: 92px !important;
+}
+body.hd-photo-active.hd-msg-active .hd-photo-stage img {
+  transform: scale(0.84) translateY(-10px);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+body.hd-photo-active.hd-msg-active .hd-msg-strip {
+  left: 74vw !important; max-width: 44vw !important; font-size: 13.5px !important;
+}
+@media (orientation: portrait) {
+  body.hd-photo-active.hd-msg-active .hd-msg-strip {
+    left: 50% !important; max-width: 90vw !important;
+  }
+}
+/* Keep old under-clock banner hidden so message NEVER appears under the clock */
+#clockBanner { display: none !important; }
 
 </style>
 </head>
@@ -2306,6 +2543,47 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
               <option value="0">Stay until cleared</option>
             </select>
           </div>
+          <div style="margin-top:10px">
+            <button class="btn sm primary" id="stBtnLandLock">Auto-Landscape Lock: ON</button>
+          </div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+            <label class="field-label">Photo Frame &amp; Drop Transition</label>
+            <div class="grid-2" style="gap:8px;margin-bottom:8px">
+              <select id="hdDropDurSelect" class="input" style="font-size:12px;padding:7px 9px">
+                <option value="20">Drop Photo: 20 sec</option>
+                <option value="30" selected>Drop Photo: 30 sec</option>
+                <option value="60">Drop Photo: 60 sec</option>
+              </select>
+              <select id="hdFrameModeSelect" class="input" style="font-size:12px;padding:7px 9px">
+                <option value="off">Slideshow: Off</option>
+                <option value="1m">Every 1 min</option>
+                <option value="5m">Every 5 min</option>
+                <option value="30m_5m">Every 30 min (5m show)</option>
+                <option value="1h">Every 1 hour</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <label class="btn sm ghost" style="cursor:pointer">
+                Add Frame Photos
+                <input type="file" id="hdFrameFileInput" accept="image/*" multiple style="display:none" />
+              </label>
+              <button class="btn sm primary" id="hdBtnTestFrame" type="button">Preview Frame</button>
+              <button class="btn sm danger" id="hdBtnClearFrame" type="button">Clear</button>
+              <span id="hdFrameCountLabel" style="font-size:11px;color:var(--muted)">0 photos</span>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+            <label class="field-label">Custom Audio (Ambient / Alarm Ringtone)</label>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <label class="btn sm ghost" style="cursor:pointer">
+                Upload MP3 / WAV
+                <input type="file" id="hdCustomAudioInput" accept="audio/*" style="display:none" />
+              </label>
+              <span id="hdCustomAudioStatus" style="font-size:11px;color:var(--muted)">Synced via local Wi-Fi hub</span>
+            </div>
+          </div>
+
 <div style="font-weight:700;color:#F4F5F7;margin-bottom:4px">Private Invisible Gestures</div>
           <div>&bull; <strong>1-finger swipe from right edge:</strong> Open Ride Menu (Styles, Fonts, Trip Map, Safety, Exit)</div>
           <div>&bull; <strong>2-finger swipe from side:</strong> Open Walkie-Talkie PTT instantly</div>
@@ -3849,8 +4127,11 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
     if (patch.timerAction) {
       const now = Date.now();
       if (patch.timerAction === "start") {
+        const rem = Math.max(1, Number(patch.timerRemainingSec || state.timerRemainingSec || state.timerDurationSec || 1500));
+        state.timerRemainingSec = rem;
+        state.timerDurationSec = Math.max(rem, Number(patch.timerDurationSec || state.timerDurationSec || rem));
         state.timerRunning = true;
-        state.timerEndEpochMs = now + Math.max(1, state.timerRemainingSec || 1500) * 1000;
+        state.timerEndEpochMs = now + rem * 1000;
       } else if (patch.timerAction === "pause") {
         if (state.timerRunning) state.timerRemainingSec = getLiveTimerSec();
         state.timerRunning = false; state.timerEndEpochMs = 0;
@@ -4093,13 +4374,14 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       for (let t = 0; t < 12; t++) {
         ticks += `<line x1="110" y1="16" x2="110" y2="${t % 3 === 0 ? 28 : 22}" stroke="currentColor" stroke-width="${t % 3 === 0 ? 3 : 1.5}" stroke-linecap="round" opacity="${t % 3 === 0 ? 0.9 : 0.45}" transform="rotate(${t * 30} 110 110)"/>`;
       }
-      mount.innerHTML = `<svg class="face-analog-svg" viewBox="0 0 220 220" style="color:var(--clock-color)">
-        <circle cx="110" cy="110" r="102" fill="rgba(7,12,22,0.7)" stroke="currentColor" stroke-width="2.5" opacity="0.9"/>
-        ${ticks}
-        <line x1="110" y1="110" x2="110" y2="56" stroke="#F1F5F9" stroke-width="6" stroke-linecap="round" transform="rotate(${hAng} 110 110)"/>
-        <line x1="110" y1="110" x2="110" y2="34" stroke="currentColor" stroke-width="4" stroke-linecap="round" transform="rotate(${mAng} 110 110)"/>
-        ${state.showSeconds ? `<line x1="110" y1="126" x2="110" y2="28" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" transform="rotate(${sAng} 110 110)"/>` : ""}
-        <circle cx="110" cy="110" r="6" fill="currentColor"/>
+      mount.innerHTML = `<svg class="face-analog-svg" viewBox="0 0 240 240" style="color:var(--clock-color);overflow:visible">
+        <circle cx="120" cy="120" r="108" fill="rgba(10,14,22,0.88)" stroke="currentColor" stroke-width="3.5" opacity="0.95"/>
+        <circle cx="120" cy="120" r="96" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <g transform="translate(10,10)">${ticks}</g>
+        <line x1="120" y1="120" x2="120" y2="62" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" transform="rotate(${hAng} 120 120)"/>
+        <line x1="120" y1="120" x2="120" y2="36" stroke="currentColor" stroke-width="5" stroke-linecap="round" transform="rotate(${mAng} 120 120)"/>
+        ${state.showSeconds ? `<line x1="120" y1="138" x2="120" y2="28" stroke="#F43F5E" stroke-width="2.6" stroke-linecap="round" transform="rotate(${sAng} 120 120)"/>` : ""}
+        <circle cx="120" cy="120" r="7.5" fill="#FFFFFF" stroke="currentColor" stroke-width="2.5"/>
       </svg>`;
       $("clockDateAlt").textContent = `${hh}:${m}${ampm ? " " + ampm : ""}  •  ${dateStr}`;
       $("clockDateAlt").classList.remove("hidden");
@@ -4124,7 +4406,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       $("clockDateAlt").classList.add("hidden");
     }
 
-    if (typeof window.hdApplyGlobalFont === "function") window.hdApplyGlobalFont(state.fontStyle || "bold");
+    if (typeof window.hdApplyGlobalFont === "function") window.hdApplyGlobalFont(state.fontStyle || "bold", false);
     const banner = $("clockBanner");
     if (state.message && state.message.trim()) { banner.textContent = state.message; banner.classList.remove("hidden"); }
     else banner.classList.add("hidden");
@@ -4184,7 +4466,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       }
       pixelShiftTick++;
       if (pixelShiftTick % 60 === 0) {
-        $("clockInner").style.transform = `translate(${Math.floor(Math.random()*14)-7}px, ${Math.floor(Math.random()*10)-5}px)`;
+        if (!document.body.classList.contains("hd-photo-active")) { $("clockInner").style.transform = `translate(${Math.floor(Math.random()*5)-2}px, ${Math.floor(Math.random()*5)-2}px)`; }
       }
     }
   }
@@ -4223,7 +4505,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       el.querySelectorAll("button").forEach(b => {
         b.onclick = () => {
           sendCommand({ fontStyle: b.dataset.font });
-          if (typeof window.hdApplyGlobalFont === "function") window.hdApplyGlobalFont(b.dataset.font);
+          if (typeof window.hdApplyGlobalFont === "function") window.hdApplyGlobalFont(b.dataset.font, true);
         };
       });
     });
@@ -4500,7 +4782,13 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
     $("stSwKeepOn").onclick = () => sendCommand({ keepScreenOn: !state.keepScreenOn });
     $("stSw24h").onclick = () => sendCommand({ is24h: !state.is24h });
     $("stSwSeconds").onclick = () => sendCommand({ showSeconds: !state.showSeconds });
-    $("stTimerStartBtn").onclick = () => sendCommand({ timerAction: state.timerRunning ? "pause" : "start" });
+    $("stTimerStartBtn").onclick = () => {
+      if (state.timerRunning) sendCommand({ timerAction: "pause" });
+      else {
+        const rem = Math.max(1, getLiveTimerSec() || state.timerDurationSec || 1500);
+        sendCommand({ timerAction: "start", timerRemainingSec: rem, timerDurationSec: Math.max(rem, state.timerDurationSec || rem) });
+      }
+    };
     $("stTimerResetBtn").onclick = () => sendCommand({ timerAction: "reset" });
     $("stBtnCheckUpdate").onclick = () => {
       if (hasNative) window.AndroidBridge.checkAppUpdate();
@@ -4552,7 +4840,13 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
     document.querySelectorAll("[data-preset]").forEach(btn => {
       btn.onclick = () => sendCommand({ timerAction: "reset", durationSec: Number(btn.dataset.preset) });
     });
-    $("rmBtnTimerStart").onclick = () => sendCommand({ timerAction: state.timerRunning ? "pause" : "start" });
+    $("rmBtnTimerStart").onclick = () => {
+      if (state.timerRunning) sendCommand({ timerAction: "pause" });
+      else {
+        const rem = Math.max(1, getLiveTimerSec() || state.timerDurationSec || 1500);
+        sendCommand({ timerAction: "start", timerRemainingSec: rem, timerDurationSec: Math.max(rem, state.timerDurationSec || rem) });
+      }
+    };
     $("rmBtnTimerReset").onclick = () => sendCommand({ timerAction: "reset" });
     $("rmBtnAddAlarm").onclick = () => {
       const time = $("rmAlarmTime").value; if (!time) return;
@@ -5493,7 +5787,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
           <div id="prHead">0° N</div>
         </div>
         <div style="text-align:center">
-          <div class="prism-speed fx-text-glitch" id="clSpeedText" style="text-shadow:0 0 28px ${col}">0</div>
+          <div class="prism-speed" id="clSpeedText" style="text-shadow:0 0 28px ${col}">0</div>
           <div style="font-family:monospace;font-size:12px;letter-spacing:4px;color:${col};margin-top:6px">KM / H</div>
           <div style="height:3px;width:160px;margin:10px auto 0;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden"><div id="cyberBar" style="height:100%;width:0%;background:${col};box-shadow:0 0 10px ${col}"></div></div>
         </div>
@@ -5514,7 +5808,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
         </svg>
         <div class="hyper-center">
           <div style="font-size:9px;letter-spacing:3px;color:${col};font-weight:800;margin-bottom:4px">HYPER EV</div>
-          <div class="hyper-num fx-text-morph" id="clSpeedText">0</div>
+          <div class="hyper-num" id="clSpeedText">0</div>
           <div style="font-size:11px;letter-spacing:3px;color:#94A3B8;font-weight:600;margin-top:4px">KM/H</div>
           <div id="hyLoad" style="font-size:10px;font-family:monospace;color:#34D399;margin-top:6px">ECO 0%</div>
         </div>
@@ -5530,7 +5824,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
             <div style="margin-top:8px" id="abTrip">0.0 km</div>
           </div>
           <div style="text-align:center">
-            <div class="aero-speed fx-text-glitch" id="clSpeedText" style="text-shadow:0 0 32px ${col}">0</div>
+            <div class="aero-speed" id="clSpeedText" style="text-shadow:0 0 32px ${col}">0</div>
             <div style="font-size:11px;letter-spacing:4px;color:${col};font-weight:800;margin-top:4px">KM / H</div>
           </div>
           <div style="text-align:right;font-family:monospace">
@@ -5609,7 +5903,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       const lim = Number(core.state.bikeSpeedLimit || 80);
       ov.classList.toggle("overspeed", (core.state.bikeRedlineGlow !== false) && sp >= lim);
     }
-    // v7.3.0 Signature Clusters Dynamic Telemetry
+    // v7.5.0 Signature Clusters Dynamic Telemetry
     const pct160 = Math.max(0, Math.min(1, sp / 160));
     const evL = document.getElementById("evArcL"), evR = document.getElementById("evArcR");
     if (evL) evL.style.strokeDashoffset = String(235 - 235 * pct160);
@@ -5630,7 +5924,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
     if (document.getElementById("rrLapTime") && document.getElementById("bcTimeVal")) document.getElementById("rrLapTime").textContent = document.getElementById("bcTimeVal").textContent;
     if (document.getElementById("rrMaxFoot") && document.getElementById("bcMaxVal")) document.getElementById("rrMaxFoot").textContent = "MAX " + document.getElementById("bcMaxVal").textContent;
 
-    // v7.3.0 Cyber Prism / Hyper Arc / Aero Blade live telemetry
+    // v7.5.0 Cyber Prism / Hyper Arc / Aero Blade live telemetry
     const prLit = Math.round(pct160 * 12);
     for (let i = 0; i < 12; i++) {
       const e = document.getElementById("prSeg" + i);
@@ -5924,7 +6218,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 
 
 
-// ==================== v7.3.0 TRIP MAP, MONTHLY HISTORY, 12 FONTS, 2-FINGER PTT GESTURE & SAFETY ====================
+// ==================== v7.5.0 TRIP MAP, MONTHLY HISTORY, 12 FONTS, 2-FINGER PTT GESTURE & SAFETY ====================
 (function () {
   const ALL_FONT_IDS = ["bold","mono","serif","thin","outline","italic","orbit","cyber","racing","stencil","lcd","condensed","audio","pixel","russo","rajdhani","michroma","sync"];
   const FONT_CLASSES = ALL_FONT_IDS.flatMap(x => ["hd-font-" + x, "font-" + x]);
@@ -5939,7 +6233,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
   let lastBeepMs = 0;
   let overspeedBeep = false;
 
-  function applyGlobalFontClass(fontName) {
+  function applyGlobalFontClass(fontName, animate) {
     const f = fontName || "bold";
     const cls1 = "hd-font-" + f, cls2 = "font-" + f;
     ["clSpeedText", "clockDigits", "rmPrevTime"].forEach(id => {
@@ -5947,7 +6241,11 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       if (!el) return;
       FONT_CLASSES.forEach(c => el.classList.remove(c));
       el.classList.add(cls1, cls2);
-      el.classList.remove("fx-text-morph"); void el.offsetWidth; el.classList.add("fx-text-morph");
+      if (animate) {
+        el.classList.remove("fx-text-morph"); void el.offsetWidth; el.classList.add("fx-text-morph");
+      } else {
+        el.classList.remove("fx-text-morph", "fx-text-glitch", "fx-combo-anim");
+      }
     });
     document.querySelectorAll(".flip-tile, .st-hh, .st-mm").forEach(el => {
       FONT_CLASSES.forEach(c => el.classList.remove(c));
@@ -6188,7 +6486,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       });
     });
 
-    // ==================== v7.3.0 CARPLAY / ANDROID AUTO SHELL CONTROLLER ====================
+    // ==================== v7.5.0 CARPLAY / ANDROID AUTO SHELL CONTROLLER ====================
     const cpViewMeter = document.getElementById("cpViewMeter");
     const cpViewApps = document.getElementById("cpViewApps");
     const cpToggleBtn = document.getElementById("cpBtnToggleGrid");
@@ -6235,7 +6533,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
     });
 
 
-    // ==================== v7.3.0 BUGFIX & PRO UPGRADES ====================
+    // ==================== v7.5.0 BUGFIX & PRO UPGRADES ====================
     // A) Purge legacy hardcoded 7 AM demo alarm ("alm_demo_1") if still saved locally
     if (core && core.state && Array.isArray(core.state.alarms)) {
       const cleaned = core.state.alarms.filter(a => a && a.id !== "alm_demo_1");
@@ -6388,6 +6686,8 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 
     // E) Smart Layered Back Handler (used by Android MainActivity.kt onBackPressed)
     window.hdHandleBack = function() {
+      if (tdOverlay && tdOverlay.classList.contains("show")) { tdOverlay.classList.remove("show"); return "consumed"; }
+      if (photoActive) { hideHalfScreenPhoto(); return "consumed"; }
       if (mediaModal && !mediaModal.classList.contains("hidden")) { closeMediaModal(); return "consumed"; }
       const dr = document.getElementById("bcDrawer");
       if (dr && dr.classList.contains("open")) {
@@ -6401,6 +6701,351 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
       if (showingApps) { setCarPlayView(false); return "consumed"; }
       return "exit";
     };
+
+
+    // ==================== v7.5.0 STATION (OLD PHONE) AUTO-LANDSCAPE LOCK ====================
+    const LAND_KEY = "hd_station_landscape_lock_v731";
+    function isStationLandLocked() {
+      const v = localStorage.getItem(LAND_KEY);
+      return v === null ? true : v === "1"; // Default ON for Old Phone / Station Mode
+    }
+    function syncStationOrientationLock() {
+      const mode = (core && core.appMode) || "welcome";
+      const target = mode === "station"
+        ? (isStationLandLocked() ? "landscape" : "auto")
+        : (mode === "remote" ? "portrait" : "auto");
+      try {
+        if (core && core.hasNative && window.AndroidBridge && window.AndroidBridge.setScreenOrientation) {
+          window.AndroidBridge.setScreenOrientation(target);
+        } else if (screen.orientation && screen.orientation.lock && target === "landscape") {
+          screen.orientation.lock("landscape").catch(() => {});
+        }
+      } catch (_) {}
+    }
+    window.hdSyncOrientationLock = syncStationOrientationLock;
+    syncStationOrientationLock();
+    // Re-sync whenever user switches between Welcome / Station / Remote
+    let lastOrientMode = (core && core.appMode) || "";
+    setInterval(() => {
+      const m = (core && core.appMode) || "";
+      if (m !== lastOrientMode) {
+        lastOrientMode = m;
+        syncStationOrientationLock();
+      }
+    }, 600);
+
+    // Wire Station Settings toggle button
+    const landBtn = document.getElementById("stBtnLandLock");
+    function paintLandBtn() {
+      if (!landBtn) return;
+      const on = isStationLandLocked();
+      landBtn.textContent = "Auto-Landscape Lock: " + (on ? "ON" : "OFF");
+      landBtn.classList.toggle("primary", on);
+    }
+    if (landBtn) {
+      paintLandBtn();
+      landBtn.onclick = () => {
+        localStorage.setItem(LAND_KEY, isStationLandLocked() ? "0" : "1");
+        paintLandBtn();
+        syncStationOrientationLock();
+        if (core && core.showToast) core.showToast(isStationLandLocked() ? "Station locked to Landscape" : "Rotation unlocked");
+      };
+    }
+
+
+    // ==================== v7.5.0 HALF-SCREEN PHOTO DROP, PHOTO FRAME & AUDIO UPLOAD ====================
+    const FRAME_KEY = "hd_frame_photos_v74";
+    const FRAME_MODE_KEY = "hd_frame_mode_v74";
+    const DROP_DUR_KEY = "hd_drop_dur_v74";
+    let framePhotos = [];
+    try { framePhotos = JSON.parse(localStorage.getItem(FRAME_KEY) || "[]"); } catch (_) { framePhotos = []; }
+    let frameIdx = 0;
+    let photoHideTimer = null;
+    let slideTimer = null;
+    let cooldownTimer = null;
+    let photoActive = false;
+
+    const imgEl = document.getElementById("hdPhotoImg");
+    const capEl = document.getElementById("hdPhotoCaption");
+    const barFill = document.getElementById("hdPhotoBarFill");
+    const ccTime = document.getElementById("hdCcTime");
+    const ccDate = document.getElementById("hdCcDate");
+    const ccMode = document.getElementById("hdCcMode");
+    const countLbl = document.getElementById("hdFrameCountLabel");
+
+    function updateCornerClock() {
+      const d = new Date();
+      let h = d.getHours();
+      const is24 = core && core.state && core.state.is24h;
+      const m = String(d.getMinutes()).padStart(2, "0");
+      if (!is24) h = h % 12 || 12;
+      const hh = is24 ? String(h).padStart(2, "0") : String(h);
+      if (ccTime) ccTime.textContent = hh + ":" + m;
+      if (ccDate) ccDate.textContent = d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+    }
+    updateCornerClock();
+    setInterval(updateCornerClock, 1000);
+
+    function showHalfScreenPhoto(src, label, durationSec, modeTag) {
+      if (!imgEl || !src) return;
+      photoActive = true;
+      updateCornerClock();
+      imgEl.style.opacity = "0";
+      imgEl.src = src;
+      setTimeout(() => { imgEl.style.opacity = "1"; }, 40);
+      if (capEl) capEl.textContent = label || "";
+      if (ccMode) ccMode.textContent = modeTag || "PHOTO";
+      document.body.classList.add("hd-photo-active");
+      if (barFill) {
+        barFill.style.transition = "none";
+        barFill.style.transform = "scaleX(1)";
+        if (durationSec > 0) {
+          void barFill.offsetWidth;
+          barFill.style.transition = `transform ${durationSec}s linear`;
+          barFill.style.transform = "scaleX(0)";
+        }
+      }
+      if (photoHideTimer) clearTimeout(photoHideTimer);
+      if (durationSec > 0) {
+        photoHideTimer = setTimeout(() => hideHalfScreenPhoto(), durationSec * 1000);
+      }
+    }
+    function hideHalfScreenPhoto() {
+      photoActive = false;
+      document.body.classList.remove("hd-photo-active");
+      if (photoHideTimer) { clearTimeout(photoHideTimer); photoHideTimer = null; }
+    }
+    window.hdShowDroppedPhoto = (src, name) => {
+      const dur = Number(localStorage.getItem(DROP_DUR_KEY) || "30");
+      showHalfScreenPhoto(src, name || "Dropped Photo", dur, "NEW DROP");
+    };
+
+    const btnCloseP = document.getElementById("hdBtnPhotoClose");
+    if (btnCloseP) btnCloseP.onclick = hideHalfScreenPhoto;
+    const btnNextP = document.getElementById("hdBtnPhotoNext");
+    if (btnNextP) btnNextP.onclick = () => {
+      if (!framePhotos.length) return hideHalfScreenPhoto();
+      frameIdx = (frameIdx + 1) % framePhotos.length;
+      showHalfScreenPhoto(framePhotos[frameIdx].data, framePhotos[frameIdx].name, 30, "PHOTO FRAME");
+    };
+
+    // Hook existing Drop HUD image display to trigger the big-to-corner half-screen transition!
+    const origDropImg = document.getElementById("dropHudImg");
+    if (origDropImg) {
+      const obs = new MutationObserver(() => {
+        if (!origDropImg.classList.contains("hidden") && origDropImg.src && !origDropImg.src.endsWith("/")) {
+          const nm = (document.getElementById("dropHudName") && document.getElementById("dropHudName").textContent) || "Dropped Photo";
+          window.hdShowDroppedPhoto(origDropImg.src, nm);
+        }
+      });
+      obs.observe(origDropImg, { attributes: true, attributeFilter: ["src", "class"] });
+    }
+
+    // Photo Frame Slideshow Scheduler (including 30m -> 5m show then cooldown!)
+    function refreshFrameCount() {
+      if (countLbl) countLbl.textContent = framePhotos.length + (framePhotos.length === 1 ? " photo" : " photos");
+    }
+    refreshFrameCount();
+
+    function stopFrameScheduler() {
+      if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+      if (cooldownTimer) { clearTimeout(cooldownTimer); cooldownTimer = null; }
+    }
+    function runSlideshowBurst(burstSec, nextWaitMs) {
+      if (!framePhotos.length) return;
+      const step = () => {
+        frameIdx = (frameIdx + 1) % framePhotos.length;
+        showHalfScreenPhoto(framePhotos[frameIdx].data, framePhotos[frameIdx].name, 25, "PHOTO FRAME");
+      };
+      step();
+      slideTimer = setInterval(step, 26000);
+      if (burstSec > 0) {
+        cooldownTimer = setTimeout(() => {
+          if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+          hideHalfScreenPhoto();
+          if (nextWaitMs > 0) cooldownTimer = setTimeout(() => runSlideshowBurst(burstSec, nextWaitMs), nextWaitMs);
+        }, burstSec * 1000);
+      }
+    }
+    function applyFrameMode() {
+      stopFrameScheduler();
+      const mode = localStorage.getItem(FRAME_MODE_KEY) || "off";
+      if (mode === "off" || !framePhotos.length) return;
+      if (mode === "1m") slideTimer = setInterval(() => {
+        frameIdx = (frameIdx + 1) % framePhotos.length;
+        showHalfScreenPhoto(framePhotos[frameIdx].data, framePhotos[frameIdx].name, 25, "PHOTO FRAME");
+      }, 60000);
+      else if (mode === "5m") slideTimer = setInterval(() => {
+        frameIdx = (frameIdx + 1) % framePhotos.length;
+        showHalfScreenPhoto(framePhotos[frameIdx].data, framePhotos[frameIdx].name, 30, "PHOTO FRAME");
+      }, 300000);
+      else if (mode === "30m_5m") {
+        // Show 5-minute slideshow burst every 30 minutes, then return to big clock cooldown!
+        cooldownTimer = setTimeout(() => runSlideshowBurst(300, 30 * 60000), 30 * 60000);
+      } else if (mode === "1h") slideTimer = setInterval(() => {
+        frameIdx = (frameIdx + 1) % framePhotos.length;
+        showHalfScreenPhoto(framePhotos[frameIdx].data, framePhotos[frameIdx].name, 45, "PHOTO FRAME");
+      }, 3600000);
+    }
+
+    const dropDurSel = document.getElementById("hdDropDurSelect");
+    if (dropDurSel) {
+      dropDurSel.value = localStorage.getItem(DROP_DUR_KEY) || "30";
+      dropDurSel.onchange = () => localStorage.setItem(DROP_DUR_KEY, dropDurSel.value);
+    }
+    const frameModeSel = document.getElementById("hdFrameModeSelect");
+    if (frameModeSel) {
+      frameModeSel.value = localStorage.getItem(FRAME_MODE_KEY) || "off";
+      frameModeSel.onchange = () => {
+        localStorage.setItem(FRAME_MODE_KEY, frameModeSel.value);
+        applyFrameMode();
+        if (core && core.showToast) core.showToast("Photo Frame: " + frameModeSel.options[frameModeSel.selectedIndex].text);
+      };
+    }
+    const frameInput = document.getElementById("hdFrameFileInput");
+    if (frameInput) frameInput.onchange = e => {
+      const files = Array.from(e.target.files || []).slice(0, 12);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          framePhotos.push({ name: file.name, data: ev.target.result });
+          try { localStorage.setItem(FRAME_KEY, JSON.stringify(framePhotos.slice(-12))); } catch (_) {}
+          refreshFrameCount();
+          applyFrameMode();
+        };
+        reader.readAsDataURL(file);
+      });
+    };
+    const testFrameBtn = document.getElementById("hdBtnTestFrame");
+    if (testFrameBtn) testFrameBtn.onclick = () => {
+      if (framePhotos.length) {
+        showHalfScreenPhoto(framePhotos[frameIdx % framePhotos.length].data, framePhotos[frameIdx % framePhotos.length].name, 20, "PHOTO FRAME");
+      } else {
+        const sampleSvg = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0F172A"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><text x="400" y="245" fill="#FFF" font-family="sans-serif" font-size="38" font-weight="700" text-anchor="middle">HomeDock Photo Frame</text><text x="400" y="295" fill="#CBD5E1" font-family="sans-serif" font-size="20" text-anchor="middle">Add photos in Settings to start your wall slideshow</text></svg>'
+        );
+        showHalfScreenPhoto(sampleSvg, "Sample Wall Frame Preview", 20, "PREVIEW");
+      }
+    };
+    const clearFrameBtn = document.getElementById("hdBtnClearFrame");
+    if (clearFrameBtn) clearFrameBtn.onclick = () => {
+      framePhotos = []; localStorage.removeItem(FRAME_KEY);
+      refreshFrameCount(); hideHalfScreenPhoto(); stopFrameScheduler();
+      if (core && core.showToast) core.showToast("Photo Frame cleared");
+    };
+
+    // Custom Audio Upload (Ambient / Alarm Ringtone) via existing /api/audio/upload
+    const audioInp = document.getElementById("hdCustomAudioInput");
+    const audioStat = document.getElementById("hdCustomAudioStatus");
+    if (audioInp) audioInp.onchange = async e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (audioStat) audioStat.textContent = "Uploading " + f.name + "...";
+      try {
+        const res = await fetch("/api/audio/upload?name=" + encodeURIComponent(f.name), {
+          method: "POST", body: f
+        });
+        if (res.ok) {
+          if (audioStat) audioStat.textContent = "Uploaded: " + f.name;
+          if (core && core.showToast) core.showToast("Custom audio saved to Station!");
+        } else {
+          if (audioStat) audioStat.textContent = "Preview mode: upload works when paired to Station APK";
+        }
+      } catch (_) {
+        if (audioStat) audioStat.textContent = "Preview mode: upload works when paired to Station APK";
+      }
+    };
+    applyFrameMode();
+
+
+    // ==================== v7.5.0 TIMER BAR, DONE TRANSITION & PHOTO-SAFE MESSAGE STRIP ====================
+    const tbDigits = document.getElementById("hdTbDigits");
+    const tbFill = document.getElementById("hdTbProgFill");
+    const tbPause = document.getElementById("hdTbPause");
+    const tbStop = document.getElementById("hdTbStop");
+    const tdOverlay = document.getElementById("hdTimerDoneOverlay");
+    const tdDismiss = document.getElementById("hdTdDismiss");
+    const msgStrip = document.getElementById("hdMsgStrip");
+    const msgStripText = document.getElementById("hdMsgStripText");
+    const msgStripBar = document.getElementById("hdMsgStripBar");
+    let wasTimerRunning = false;
+    let tdAutoTimer = null;
+    let stripHideTimer = null;
+    let lastStripMsg = "";
+
+    function fmtMMSS(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return (h > 0 ? String(h).padStart(2, "0") + ":" : "") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+    function showTimerDone() {
+      if (!tdOverlay) return;
+      tdOverlay.classList.add("show");
+      if (tdAutoTimer) clearTimeout(tdAutoTimer);
+      tdAutoTimer = setTimeout(() => tdOverlay.classList.remove("show"), 8500);
+    }
+    if (tdDismiss) tdDismiss.onclick = () => {
+      if (tdOverlay) tdOverlay.classList.remove("show");
+      if (tdAutoTimer) { clearTimeout(tdAutoTimer); tdAutoTimer = null; }
+    };
+    if (tbPause) tbPause.onclick = () => { if (core && core.sendCommand) core.sendCommand({ timerAction: "pause" }); };
+    if (tbStop) tbStop.onclick = () => { if (core && core.sendCommand) core.sendCommand({ timerAction: "reset" }); };
+
+    setInterval(() => {
+      if (!core || !core.state) return;
+      const running = !!core.state.timerRunning;
+      const rem = (running && core.state.timerEndEpochMs > 0)
+        ? Math.max(0, Math.ceil((core.state.timerEndEpochMs - Date.now()) / 1000))
+        : Math.max(0, Math.floor(core.state.timerRemainingSec || 0));
+      const dur = Math.max(1, Number(core.state.timerDurationSec || rem || 1));
+
+      if (running && rem > 0) {
+        document.body.classList.add("hd-timer-live");
+        if (tbDigits) tbDigits.textContent = fmtMMSS(rem);
+        if (tbFill) tbFill.style.transform = `scaleX(${Math.max(0, Math.min(1, rem / dur))})`;
+        wasTimerRunning = true;
+      } else {
+        document.body.classList.remove("hd-timer-live");
+        if (wasTimerRunning && rem === 0) {
+          wasTimerRunning = false;
+          showTimerDone();
+        } else if (!running) {
+          wasTimerRunning = false;
+        }
+      }
+
+      // Photo-safe floating message strip (default 10s when photo active, or user's TTL setting)
+      const m = (core.state.message || "").trim();
+      if (m !== lastStripMsg) {
+        lastStripMsg = m;
+        if (stripHideTimer) { clearTimeout(stripHideTimer); stripHideTimer = null; }
+        if (!m) {
+          document.body.classList.remove("hd-msg-active");
+          return;
+        }
+        const photoOpen = document.body.classList.contains("hd-photo-active");
+        const cfgTtl = Number(localStorage.getItem("hd_msg_ttl_v73") ?? "10");
+        const showSec = photoOpen ? 10 : (cfgTtl > 0 ? cfgTtl : 0);
+        if (msgStripText) msgStripText.textContent = m;
+        document.body.classList.add("hd-msg-active");
+        if (msgStripBar) {
+          msgStripBar.style.transition = "none"; msgStripBar.style.transform = "scaleX(1)";
+          if (showSec > 0) {
+            void msgStripBar.offsetWidth;
+            msgStripBar.style.transition = `transform ${showSec}s linear`;
+            msgStripBar.style.transform = "scaleX(0)";
+          }
+        }
+        if (showSec > 0) {
+          stripHideTimer = setTimeout(() => {
+            document.body.classList.remove("hd-msg-active");
+            if (core.state.message === m && core.sendCommand) core.sendCommand({ message: "" });
+          }, showSec * 1000);
+        }
+      }
+    }, 450);
 
     // Also populate visual font & theme grids on initial load
     if (core && core.renderThemeGrids) core.renderThemeGrids();
@@ -6526,7 +7171,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 </aside>
 
 
-<!-- ==================== v7.3.0 IN-APP YOUTUBE & MEDIA CONTROLLER MODAL ==================== -->
+<!-- ==================== v7.5.0 IN-APP YOUTUBE & MEDIA CONTROLLER MODAL ==================== -->
 <div class="hd-media-modal hidden" id="hdMediaModal" aria-label="In-App Media and YouTube Player">
   <div class="hd-media-head">
     <strong style="font-size:15px;color:#F8FAFC">Media &amp; YouTube Player</strong>
@@ -6549,6 +7194,48 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
     <button class="hd-mctrl-btn" data-mctrl="vol_up">Vol +</button>
     <button class="hd-mctrl-btn" id="hdBtnOpenRealVideo">Video App</button>
   </div>
+</div>
+
+
+<!-- ==================== v7.5.0 HALF-SCREEN DROP PHOTO & PHOTO FRAME SLIDESHOW ==================== -->
+<div class="hd-corner-clock" id="hdCornerClock" aria-hidden="true">
+  <div class="hd-cc-time" id="hdCcTime">--:--</div>
+  <div class="hd-cc-date" id="hdCcDate"></div>
+  <div class="hd-cc-mode" id="hdCcMode">PHOTO FRAME</div>
+</div>
+<div class="hd-photo-stage" id="hdPhotoStage" aria-label="Dropped photo or photo frame view">
+  <div class="hd-photo-caption" id="hdPhotoCaption"></div>
+  <img id="hdPhotoImg" alt="Displayed photo" src="" />
+  <div class="hd-photo-mini-actions">
+    <button id="hdBtnPhotoNext" type="button">Next</button>
+    <button id="hdBtnPhotoClose" type="button">Hide</button>
+  </div>
+  <div class="hd-photo-bar"><div class="hd-photo-bar-fill" id="hdPhotoBarFill"></div></div>
+</div>
+
+
+<!-- ==================== v7.5.0 TOP TIMER BAR, DONE OVERLAY & PHOTO-SAFE MESSAGE STRIP ==================== -->
+<div class="hd-timer-bar" id="hdTimerBar" aria-label="Running Timer">
+  <span class="hd-tb-dot"></span>
+  <span class="hd-tb-label">TIMER</span>
+  <span class="hd-tb-digits" id="hdTbDigits">00:00</span>
+  <button class="hd-tb-btn" id="hdTbPause" type="button">Pause</button>
+  <button class="hd-tb-btn" id="hdTbStop" type="button">Stop</button>
+  <div class="hd-tb-prog"><div class="hd-tb-prog-fill" id="hdTbProgFill"></div></div>
+</div>
+
+<div class="hd-timer-done" id="hdTimerDoneOverlay" role="alertdialog" aria-label="Timer Finished">
+  <div class="hd-td-ring">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+  </div>
+  <div class="hd-td-title">TIME'S UP</div>
+  <div class="hd-td-sub">Countdown finished</div>
+  <button class="btn primary" id="hdTdDismiss" type="button" style="margin-top:6px;padding:10px 26px">Dismiss</button>
+</div>
+
+<div class="hd-msg-strip" id="hdMsgStrip" aria-live="polite">
+  <span id="hdMsgStripText"></span>
+  <div class="hd-msg-bar" id="hdMsgStripBar"></div>
 </div>
 
 </body>
