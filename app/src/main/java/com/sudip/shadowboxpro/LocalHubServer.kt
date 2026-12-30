@@ -237,7 +237,7 @@ class LocalHubServer(
             put("activeLens", "back")
             put("lastMotionAt", 0L)
             put("stationViewMode", "clock")
-            put("bikeStyle", "sport")
+            put("bikeStyle", "ev_horizon")
             put("bikeNeedleColor", "#22D3EE")
             put("bikeSpeedLimit", 80)
             put("bikeRedlineGlow", true)

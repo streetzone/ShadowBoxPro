@@ -1,10 +1,21 @@
-# HomeDock
+# HomeDock v6.0.1
 
-Turn your old Android phone into a dedicated **Smart Desk Station** and control it wirelessly from your daily phone over local Wi-Fi or Hotspot — zero cloud, zero subscription.
+Turn an Android phone into a Smart Desk Station and control it from another phone over local Wi-Fi or the configured Cloud Bridge.
 
-## Modes (One APK)
-- **Station Mode (Old Phone on Stand):** Always-on desk clock (4 themes, anti-burn-in pixel shift, night dim overlay), remote screen messages, offline Web Audio ambient sounds (rain, white/brown noise, calm drone), alarms, Pomodoro/countdown timer, battery safety guard (`%` & `°C`), and a built-in local Wi-Fi File Drop server (`http://<ip>:8080`).
-- **Remote Mode (Primary Phone):** 1-tap pairing via Station IP + **6-digit PIN**. Live Station battery/temperature/status, remote controls for display/night-dim/notes/sound/alarms/timers, and wireless File Drop upload/download.
+## Modes
+- **Station Mode:** desk clock, ambient audio, alarms, timers, battery monitoring, notifications, local file drop, and GPS bike dashboard/cockpit.
+- **Remote Mode:** station pairing, status monitoring, remote controls, alarms, timers, notes, and file transfer.
 
-## Build & Auto-Update
-Every push to `main` triggers `.github/workflows/build-apk.yml` using the permanent `app/fixed-debug.keystore` and publishes a GitHub Release APK (`HomeDock-v3.0.0.apk`) for in-app auto-updates.
+## Bike Cockpit notes
+- The classic Bike HUD and fullscreen cockpit now share the same live GPS telemetry state.
+- Location permission is requested only when the Bike dashboard/cockpit is opened.
+- Low-accuracy GPS fixes are ignored, and short valid movements are accumulated into trip distance.
+- Simulated speed is a demonstration only and must not be treated as real riding data.
+
+## Build
+Open this project in Android Studio with JDK 17 and a compatible Android Gradle Plugin/Gradle installation, then build the `debug` variant for local testing.
+
+The repository workflow currently builds a development/debug APK. A public production release should use a privately managed release keystore and a separately verified release-signing pipeline; never use a debug keystore as a production signing identity.
+
+## Verification status
+JavaScript syntax was checked during this refinement. An Android Gradle build and on-device GPS/permission testing still need to be run in Android Studio or CI before calling this release production-ready.

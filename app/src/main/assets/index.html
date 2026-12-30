@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>HomeDock — Smart Station &amp; Remote Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Bebas+Neue&family=Black+Ops+One&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@500;700;800&family=Michroma&family=Orbitron:wght@500;700;900&family=Oxanium:wght@500;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Rajdhani:wght@600;700&family=Russo+One&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@300;400;700&family=Syncopate:wght@700&family=Teko:wght@500;700&display=swap">
+
 <style>
   :root {
     --bg: #05080F;
@@ -1055,6 +1059,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 /* Tactile Material 3 Buttons (min 42-44px hit target) */
 .btn {
   min-height: 42px;
+  touch-action: manipulation;
   border-radius: 13px !important;
   border: 1px solid var(--border-bright) !important;
   background: var(--surface-2) !important;
@@ -1228,6 +1233,527 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
   font-weight: 600 !important;
 }
 
+
+/* ==================== v7.2.0 SIGNATURE CLUSTERS (EV HORIZON / RR RACE PRO / CARBON NEON) ==================== */
+@keyframes roadDashScroll {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -72; }
+}
+.ev-wrap {
+  width: min(760px, 96vw); height: min(310px, 66vh);
+  background: radial-gradient(circle at 50% 60%, #14171D 0%, #07080B 72%);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 155px;
+  display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center;
+  padding: 16px 26px; position: relative; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.ev-side { display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; z-index:2; gap:4px; }
+.ev-speed { font-size: clamp(48px, 11vw, 76px); font-weight: 400; letter-spacing: -2px; line-height: 0.95; color: #F8FAFC; font-variant-numeric: tabular-nums; }
+.ev-unit { font-size: 11px; letter-spacing: 2px; color: #94A3B8; font-weight: 600; }
+.ev-pill { font-size: 10px; font-weight: 700; color: #CBD5E1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 3px 9px; margin-top: 4px; }
+.ev-road-svg { width: 100%; height: 100%; max-height: 260px; }
+.ev-lane-dash { animation: roadDashScroll 0.85s linear infinite; }
+.ev-arc-glow { filter: drop-shadow(0 0 12px rgba(249,115,22,0.72)); transition: stroke-dashoffset 0.2s ease; }
+
+.rr-wrap {
+  width: min(760px, 96vw); height: min(315px, 66vh);
+  background: linear-gradient(180deg, #0D1117 0%, #170807 62%, #2B0805 100%);
+  border: 1px solid rgba(251,146,60,0.28);
+  border-radius: 34px;
+  padding: 14px 24px 12px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 22px 58px rgba(0,0,0,0.72), inset 0 -24px 55px rgba(239,68,68,0.18);
+}
+.rr-mid { display:flex; align-items:center; justify-content:space-between; flex:1; position:relative; z-index:2; padding: 0 10px; }
+.rr-speed { font-size: clamp(66px, 14vw, 108px); font-weight: 900; font-style: italic; letter-spacing: -4px; line-height: 0.86; color: #FFFFFF; text-shadow: 0 0 24px rgba(249,115,22,0.45); font-variant-numeric: tabular-nums; }
+.rr-lap { font-size: 15px; font-weight: 700; letter-spacing: 1.5px; color: #E2E8F0; margin-top: 6px; font-family: monospace; }
+.rr-lap em { color: #EF4444; font-style: normal; }
+.rr-gear-box { font-size: clamp(46px, 10vw, 68px); font-weight: 900; font-style: italic; color: transparent; -webkit-text-stroke: 2.5px #FB923C; text-shadow: 0 0 16px rgba(249,115,22,0.55); line-height: 1; }
+.rr-foot { display:flex; justify-content:space-between; align-items:center; font-family:monospace; font-size:11px; color:#CBD5E1; border-top:1px solid rgba(255,255,255,0.1); padding-top:7px; z-index:2; }
+.rr-rpm-track { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+
+.carbon-wrap {
+  width: min(720px, 96vw);
+  display: flex; align-items: center; justify-content: space-around; gap: 12px;
+  padding: 6px 8px;
+}
+.carbon-sat { display:flex; flex-direction:column; gap:10px; align-items:center; min-width:118px; }
+.sat-pod {
+  width: 112px; height: 112px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #0D1420, #05080D);
+  border: 2.5px solid #22D3EE;
+  box-shadow: 0 0 16px rgba(34,211,238,0.32), inset 0 0 14px rgba(34,211,238,0.12);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.sat-pod.red { border-color: #F43F5E; box-shadow: 0 0 16px rgba(244,63,94,0.36); width: 72px; height: 72px; }
+.sat-pod.em  { border-color: #10B981; box-shadow: 0 0 16px rgba(16,185,129,0.36); width: 72px; height: 72px; }
+.sat-lbl { font-size: 9px; font-weight: 800; letter-spacing: 0.9px; color: #CBD5E1; text-transform: uppercase; }
+.sat-val { font-size: 20px; font-weight: 800; font-style: italic; color: #22D3EE; font-family: monospace; }
+.carbon-dial-svg { width: min(290px, 46vw); height: min(290px, 56vh); filter: drop-shadow(0 12px 30px rgba(0,0,0,0.65)); }
+@media (max-width: 600px) {
+  .ev-wrap { border-radius: 42px; grid-template-columns: 1fr 0.9fr 1fr; padding: 12px; }
+  .carbon-sat { display: none; }
+  .carbon-dial-svg { width: 250px; height: 250px; }
+}
+
+
+/* ==================== v7.2.0 UNIFIED CLOCK / SPEEDOMETER DISPLAY STAGE ==================== */
+body.bike-inline #clockInner,
+body.bike-inline #stationSideRail,
+body.bike-inline #fsHint {
+  display: none !important;
+}
+body.bike-inline #clockStage {
+  padding: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+}
+body.bike-inline #bikeCockpitOverlay {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  min-height: 310px !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  z-index: 5 !important;
+}
+body.bike-inline.fs-lock #bikeCockpitOverlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  z-index: 940 !important;
+}
+@media (orientation: landscape) {
+  body.bike-inline #bikeCockpitOverlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    z-index: 940 !important;
+  }
+}
+
+
+/* ==================== v7.2.0 KINETIC TEXT COMBINATION ANIMATIONS & NEW FUTURISTIC CLUSTERS ==================== */
+@keyframes hdTextMorph {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.92); filter: blur(6px); letter-spacing: 6px; }
+  65%  { opacity: 1; transform: translateY(-2px) scale(1.03); filter: blur(0); letter-spacing: 0px; }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); letter-spacing: inherit; }
+}
+@keyframes hdTextGlitch {
+  0%   { opacity: 0; transform: skewX(-18deg) translateX(-14px); filter: blur(4px); }
+  55%  { opacity: 1; transform: skewX(6deg) translateX(4px); filter: blur(0); }
+  100% { opacity: 1; transform: skewX(0deg) translateX(0); }
+}
+@keyframes hdClockPop {
+  0%   { opacity: 0.15; transform: scale(0.90) rotateX(22deg); filter: blur(5px); }
+  100% { opacity: 1; transform: scale(1) rotateX(0deg); filter: blur(0); }
+}
+.fx-text-morph { animation: hdTextMorph 0.42s cubic-bezier(.16,1,.3,1) both; }
+.fx-text-glitch { animation: hdTextGlitch 0.36s cubic-bezier(.2,1.15,.36,1) both; }
+.clock-digits.fx-combo-anim { animation: hdClockPop 0.45s cubic-bezier(.16,1,.3,1) both; }
+
+@keyframes slowOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes slowOrbitRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+/* Cyber Prism HUD */
+.prism-wrap {
+  width: min(760px, 96vw); height: min(300px, 64vh);
+  background: linear-gradient(135deg, rgba(6,12,24,0.96), rgba(9,20,38,0.92));
+  border: 1px solid rgba(34,211,238,0.34);
+  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+  display: grid; grid-template-columns: 1fr 1.5fr 1fr; align-items: center;
+  padding: 18px 22px; position: relative; overflow: hidden;
+}
+.prism-speed { font-size: clamp(64px, 14vw, 104px); font-weight: 800; font-family: monospace; line-height: 0.9; letter-spacing: -3px; color: #F8FAFC; }
+.prism-wing { display:flex; flex-direction:column; gap:6px; font-family:monospace; font-size:11px; color:#94A3B8; }
+.prism-seg-col { display:flex; flex-direction:column-reverse; gap:4px; height:120px; width:28px; }
+.prism-seg { flex:1; border-radius:2px; background:rgba(255,255,255,0.08); transition:background 0.14s, box-shadow 0.14s; }
+
+/* Hyper Arc EV */
+.hyper-wrap {
+  position: relative; width: min(320px, 76vw); height: min(300px, 64vh);
+  display: flex; align-items: center; justify-content: center;
+}
+.hyper-svg { width: 100%; height: 100%; overflow: visible; }
+.hyper-ring-spin { transform-origin: 150px 150px; animation: slowOrbit 18s linear infinite; }
+.hyper-ring-rev { transform-origin: 150px 150px; animation: slowOrbitRev 24s linear infinite; }
+.hyper-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
+.hyper-num { font-size: clamp(62px, 14vw, 94px); font-weight: 200; letter-spacing: -4px; line-height: 0.9; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+
+/* Aero Blade Shift */
+.aero-wrap {
+  width: min(760px, 96vw); height: min(300px, 64vh);
+  background: radial-gradient(circle at 50% 88%, rgba(244,63,94,0.16), #07090F 66%);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 26px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 16px 24px; position: relative; overflow: hidden;
+}
+.aero-shift-bar { display:flex; gap:5px; width:100%; height:14px; }
+.aero-led { flex:1; border-radius:4px; background:rgba(255,255,255,0.08); transform:skewX(-18deg); transition:background 0.12s, box-shadow 0.12s; }
+.aero-speed { font-size: clamp(72px, 16vw, 118px); font-weight: 900; font-style: italic; line-height: 0.85; letter-spacing: -4px; color: #F8FAFC; }
+
+
+/* ==================== v7.2.0 CLASSIC PROFESSIONAL DESIGN SYSTEM (LINEAR / PORSCHE PCM / GARMIN) ==================== */
+:root {
+  --bg: #0A0B0D;
+  --surface: #121419;
+  --surface-solid: #111318;
+  --surface-2: #1A1D24;
+  --surface-3: #232730;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-bright: rgba(255, 255, 255, 0.13);
+  --text: #F4F5F7;
+  --muted: #8B93A1;
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+.bg-aura, .aura-orb { display: none !important; } /* Zero AI glowing orbs! Clean matte OLED */
+body { background: #0A0B0D !important; }
+
+.topbar {
+  background: #0D0F13 !important;
+  border-bottom: 1px solid var(--border) !important;
+  backdrop-filter: none !important;
+}
+.card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.4) !important;
+}
+.card-title {
+  color: #9CA3AF !important;
+  letter-spacing: 0.7px !important;
+  font-weight: 600 !important;
+}
+.btn {
+  border-radius: 10px !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border-bright) !important;
+  box-shadow: none !important;
+}
+.btn.primary {
+  background: #F4F5F7 !important;
+  color: #0A0B0D !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.btn.primary:hover { background: #E2E5E9 !important; }
+.btn.active {
+  background: rgba(56, 189, 248, 0.12) !important;
+  border-color: #38BDF8 !important;
+  color: #7DD3FC !important;
+}
+.bottom-nav {
+  background: #0E1015 !important;
+  border: 1px solid var(--border-bright) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.55) !important;
+}
+.nav-btn { border-radius: 10px !important; }
+.nav-btn.active { background: #1C2029 !important; color: #F4F5F7 !important; }
+
+/* Invisible Gesture Zones (clean, zero visual lines on screen!) */
+.bc-edge-handle, .bc-top-grab {
+  background: transparent !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  opacity: 0 !important;
+}
+.bc-edge-handle { width: 28px !important; height: 100% !important; top: 0 !important; transform: none !important; }
+.bc-top-grab { width: 100% !important; height: 22px !important; }
+
+/* Unified Single-Slot Display Stage (Clock & Speedometer share exact same card!) */
+body.bike-inline #clockStage {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  padding: 0 !important;
+}
+body.bike-inline #bikeCockpitOverlay {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  min-height: 315px !important;
+  border: none !important;
+  border-radius: 14px !important;
+  background: #0A0B0D !important;
+}
+body.bike-inline.fs-lock #clockStage,
+body.bike-inline.fs-lock #bikeCockpitOverlay {
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+/* 12 Designer Font Personalities (Clock + Speedometer!) */
+.hd-font-bold       { font-weight: 800 !important; letter-spacing: -1px !important; font-style: normal !important; }
+.hd-font-mono       { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace !important; letter-spacing: -1px !important; }
+.hd-font-serif      { font-family: Georgia, "Times New Roman", serif !important; font-weight: 700 !important; letter-spacing: 0.5px !important; }
+.hd-font-thin       { font-weight: 200 !important; letter-spacing: -3px !important; }
+.hd-font-outline    { color: transparent !important; -webkit-text-stroke: 2px currentColor !important; text-shadow: none !important; }
+.hd-font-italic     { font-style: italic !important; font-weight: 800 !important; }
+.hd-font-orbit      { font-family: "Eurostile", "Segoe UI", system-ui, sans-serif !important; font-weight: 700 !important; letter-spacing: 3px !important; }
+.hd-font-cyber      { font-family: ui-monospace, monospace !important; font-weight: 900 !important; letter-spacing: 1px !important; text-transform: uppercase !important; }
+.hd-font-racing     { font-style: italic !important; font-weight: 900 !important; letter-spacing: -3px !important; transform: skewX(-8deg); display: inline-block; }
+.hd-font-stencil    { font-family: Impact, "Arial Narrow", sans-serif !important; letter-spacing: 3px !important; font-weight: 700 !important; }
+.hd-font-lcd        { font-family: ui-monospace, monospace !important; font-weight: 700 !important; letter-spacing: 4px !important; }
+.hd-font-condensed  { font-family: "Arial Narrow", "Roboto Condensed", sans-serif !important; font-weight: 800 !important; letter-spacing: -1.5px !important; }
+
+/* Trip Map & Monthly Summary Styles */
+.trip-map-box {
+  width: 100%; height: 150px; background: #0C0E13; border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  margin-bottom: 10px;
+}
+.trip-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 10px; border-radius: 9px; background: #161920; border: 1px solid var(--border);
+  margin-bottom: 7px; font-size: 12px;
+}
+.trip-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+.trip-stat-cell { background: #161920; border: 1px solid var(--border); border-radius: 9px; padding: 8px; text-align: center; }
+.trip-stat-cell strong { display: block; font-size: 15px; font-weight: 700; color: #F4F5F7; font-variant-numeric: tabular-nums; }
+.trip-stat-cell span { font-size: 9.5px; color: #8B93A1; text-transform: uppercase; letter-spacing: 0.6px; }
+
+
+/* ==================== v7.2.0 UNIFIED 18 DESIGNER FONTS (CLOCK + SPEEDOMETER + PREVIEW) ==================== */
+.font-bold, .hd-font-bold       { font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-weight: 800 !important; letter-spacing: -1.5px !important; font-style: normal !important; }
+.font-mono, .hd-font-mono       { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important; font-weight: 700 !important; letter-spacing: -1px !important; font-style: normal !important; }
+.font-serif, .hd-font-serif     { font-family: "Playfair Display", Georgia, "Times New Roman", serif !important; font-weight: 800 !important; letter-spacing: 0.5px !important; font-style: normal !important; }
+.font-thin, .hd-font-thin       { font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif !important; font-weight: 300 !important; letter-spacing: 2px !important; font-style: normal !important; }
+.font-outline, .hd-font-outline { font-family: "Russo One", "Arial Black", sans-serif !important; font-weight: 900 !important; letter-spacing: 1px !important; color: transparent !important; -webkit-text-stroke: 2px var(--bc-accent, var(--clock-color, #22D3EE)) !important; text-shadow: none !important; }
+.font-italic, .hd-font-italic   { font-family: "Chakra Petch", -apple-system, sans-serif !important; font-weight: 700 !important; font-style: italic !important; letter-spacing: -1px !important; }
+.font-orbit, .hd-font-orbit     { font-family: "Orbitron", "Eurostile", system-ui, sans-serif !important; font-weight: 700 !important; letter-spacing: 2px !important; font-style: normal !important; }
+.font-cyber, .hd-font-cyber     { font-family: "Oxanium", "Chakra Petch", ui-monospace, monospace !important; font-weight: 800 !important; letter-spacing: 1.5px !important; font-style: normal !important; }
+.font-racing, .hd-font-racing   { font-family: "Chakra Petch", "Impact", sans-serif !important; font-weight: 700 !important; font-style: italic !important; letter-spacing: -2px !important; transform: skewX(-10deg); display: inline-block; }
+.font-stencil, .hd-font-stencil { font-family: "Black Ops One", "Impact", "Arial Narrow", sans-serif !important; font-weight: 400 !important; letter-spacing: 2px !important; font-style: normal !important; }
+.font-lcd, .hd-font-lcd         { font-family: "Share Tech Mono", ui-monospace, monospace !important; font-weight: 700 !important; letter-spacing: 3px !important; font-style: normal !important; }
+.font-condensed, .hd-font-condensed { font-family: "Bebas Neue", "Teko", "Arial Narrow", sans-serif !important; font-weight: 700 !important; letter-spacing: 1px !important; font-style: normal !important; }
+.font-audio, .hd-font-audio     { font-family: "Audiowide", "Orbitron", sans-serif !important; font-weight: 400 !important; letter-spacing: 1px !important; font-style: normal !important; }
+.font-pixel, .hd-font-pixel     { font-family: "Silkscreen", ui-monospace, monospace !important; font-weight: 700 !important; letter-spacing: -1px !important; font-style: normal !important; }
+.font-russo, .hd-font-russo     { font-family: "Russo One", "Arial Black", sans-serif !important; font-weight: 400 !important; letter-spacing: 0.5px !important; font-style: normal !important; }
+.font-rajdhani, .hd-font-rajdhani { font-family: "Rajdhani", "Segoe UI", sans-serif !important; font-weight: 700 !important; letter-spacing: 0px !important; font-style: normal !important; }
+.font-michroma, .hd-font-michroma { font-family: "Michroma", "Eurostile", sans-serif !important; font-weight: 400 !important; letter-spacing: 1px !important; font-style: normal !important; }
+.font-sync, .hd-font-sync       { font-family: "Syncopate", "Orbitron", sans-serif !important; font-weight: 700 !important; letter-spacing: 2px !important; font-style: normal !important; }
+
+/* Live Visual Font Preview Card Grid */
+.font-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.font-card-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 9px 5px 7px; border-radius: 12px; border: 1px solid var(--border);
+  background: rgba(16, 20, 28, 0.85); color: #CBD5E1; cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, transform 0.12s;
+  min-height: 58px; overflow: hidden;
+}
+.font-card-btn:hover { border-color: var(--border-bright); background: rgba(24, 30, 42, 0.95); }
+.font-card-btn.active {
+  border-color: var(--accent, #22D3EE);
+  background: var(--accent-dim, rgba(34,211,238,0.14));
+  color: #F8FAFC;
+  box-shadow: 0 0 0 1px var(--accent, #22D3EE) inset;
+}
+.font-card-sample {
+  font-size: 20px; line-height: 1.05; color: #F8FAFC; white-space: nowrap;
+  display: inline-block; max-width: 100%; overflow: hidden; text-overflow: clip;
+}
+.font-card-btn.active .font-card-sample { color: var(--accent, #22D3EE); }
+.font-card-btn .font-outline { font-size: 20px; -webkit-text-stroke: 1.4px var(--accent, #22D3EE) !important; color: transparent !important; }
+.font-card-btn .font-pixel { font-size: 16px; }
+.font-card-btn .font-sync { font-size: 15px; }
+.font-card-btn .font-michroma { font-size: 15px; }
+.font-card-name {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 9.5px; font-weight: 600; color: #94A3B8; letter-spacing: 0.2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.font-card-btn.active .font-card-name { color: #E2E8F0; }
+
+/* Cockpit theme swatch grid */
+.bc-theme-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+.bc-theme-chip {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 6px 4px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03); color: #CBD5E1; font-size: 9.5px; font-weight: 600; cursor: pointer;
+}
+.bc-theme-chip.active { border-color: var(--bc-accent, #22D3EE); background: rgba(255,255,255,0.09); color: #FFF; }
+.bc-theme-dot { width: 18px; height: 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); }
+
+/* ==================== ANDROID AUTO / BIKE SMART DISPLAY ICON DOCK ==================== */
+.bc-body-row { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 8px; z-index: 2; position: relative; }
+.bc-app-dock {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 7px 10px; border-radius: 18px;
+  background: rgba(14, 17, 23, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px);
+  z-index: 4; flex-shrink: 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+.bc-app-dock::-webkit-scrollbar { display: none; }
+.bc-dock-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: transparent; border: none; color: #CBD5E1; cursor: pointer; padding: 2px 3px;
+  border-radius: 12px; flex-shrink: 0; transition: transform 0.14s ease, opacity 0.14s;
+  touch-action: manipulation;
+}
+.bc-dock-btn:active { transform: scale(0.91); }
+.bc-dock-ico {
+  width: 38px; height: 38px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  color: #FFFFFF; box-shadow: 0 3px 10px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+.bc-dock-ico svg { width: 20px; height: 20px; stroke-width: 2; }
+.bc-dock-lbl { font-size: 9px; font-weight: 700; letter-spacing: 0.25px; color: #94A3B8; line-height: 1; }
+.bc-dock-btn:hover .bc-dock-lbl { color: #F8FAFC; }
+
+/* Real Android Auto / CarPlay left rail on Landscape */
+@media (orientation: landscape) {
+  .bc-body-row { flex-direction: row-reverse; align-items: stretch; gap: 10px; }
+  .bc-app-dock {
+    flex-direction: column; justify-content: space-between;
+    padding: 10px 7px; border-radius: 20px; width: 58px; overflow-y: auto; overflow-x: hidden;
+  }
+  .bc-dock-ico { width: 36px; height: 36px; border-radius: 10px; }
+  .bc-dock-lbl { font-size: 8.5px; }
+}
+/* Compact icon-only feel on very short screens */
+@media (max-height: 400px) and (orientation: landscape) {
+  .bc-dock-lbl { display: none; }
+  .bc-app-dock { width: 52px; padding: 8px 6px; gap: 6px; }
+  .bc-dock-ico { width: 34px; height: 34px; }
+}
+
+
+/* ==================== v7.2.0 REAL MOTORCYCLE CARPLAY / ANDROID AUTO SHELL ==================== */
+.cp-shell {
+  position: relative; z-index: 3; display: flex; flex: 1; min-height: 0; width: 100%;
+  border-radius: 18px; overflow: hidden;
+  background: radial-gradient(circle at 22% 18%, rgba(30, 58, 138, 0.28), transparent 52%),
+              radial-gradient(circle at 82% 84%, rgba(15, 118, 110, 0.22), transparent 50%),
+              #090C12;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Left frosted CarPlay status & quick-dock rail (like Carpuride W702) */
+.cp-sidebar {
+  width: 68px; flex-shrink: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between;
+  padding: 10px 6px;
+  background: rgba(18, 24, 36, 0.78);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255,255,255,0.10);
+  z-index: 5;
+}
+.cp-sb-status { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.cp-sb-time { font-size: 13px; font-weight: 800; color: #F8FAFC; font-variant-numeric: tabular-nums; letter-spacing: -0.3px; }
+.cp-sb-meta { display: flex; align-items: center; gap: 3px; font-size: 9px; font-weight: 700; color: #94A3B8; }
+.cp-sb-dot { width: 6px; height: 6px; border-radius: 50%; background: #10B981; box-shadow: 0 0 6px #10B981; }
+.cp-sb-batt {
+  width: 22px; height: 11px; border: 1.5px solid rgba(255,255,255,0.7); border-radius: 3px;
+  padding: 1px; position: relative; display: flex; align-items: center;
+}
+.cp-sb-batt::after {
+  content: ""; position: absolute; right: -3.5px; top: 2.5px; width: 2px; height: 4px;
+  background: rgba(255,255,255,0.7); border-radius: 0 1px 1px 0;
+}
+.cp-sb-batt-fill { height: 100%; background: #10B981; border-radius: 1px; width: 80%; }
+
+.cp-sb-pins { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cp-pin-btn {
+  width: 42px; height: 42px; border-radius: 12px; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.28);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  touch-action: manipulation; padding: 0;
+}
+.cp-pin-btn:active { transform: scale(0.90); }
+.cp-pin-btn svg { width: 21px; height: 21px; stroke-width: 2; }
+.cp-pin-btn.active { box-shadow: 0 0 0 2px #FFFFFF, 0 4px 14px rgba(0,0,0,0.5); }
+
+.cp-grid-toggle {
+  width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.08); color: #F8FAFC; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+  transition: background 0.14s, transform 0.14s;
+  touch-action: manipulation;
+}
+.cp-grid-toggle:hover { background: rgba(255,255,255,0.15); }
+.cp-grid-toggle:active { transform: scale(0.90); }
+.cp-grid-toggle.active { background: #F8FAFC; color: #0B1120; }
+
+/* Main CarPlay Content Area (switches between Speedometer Stage & 4x2 App Grid) */
+.cp-main { flex: 1; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.cp-view { position: absolute; inset: 0; display: flex; flex-direction: column; transition: opacity 0.22s ease, transform 0.22s ease; }
+.cp-view.hidden-view { opacity: 0; pointer-events: none; transform: scale(0.96); }
+
+/* 4x2 Full App Launcher Home Screen */
+.cp-launcher {
+  align-items: center; justify-content: center; padding: 14px 16px;
+  background: radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.24), transparent 52%),
+              radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.20), transparent 50%),
+              linear-gradient(145deg, #0D1526 0%, #09111F 55%, #0C1A24 100%);
+}
+.cp-app-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 14px; width: 100%; max-width: 560px; align-items: center; justify-items: center;
+}
+.cp-app-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: transparent; border: none; cursor: pointer; padding: 4px;
+  color: #F8FAFC; transition: transform 0.14s ease; touch-action: manipulation; width: 100%;
+}
+.cp-app-tile:active { transform: scale(0.91); }
+.cp-app-squircle {
+  width: clamp(54px, 11vw, 72px); height: clamp(54px, 11vw, 72px);
+  border-radius: 18px; display: flex; align-items: center; justify-content: center;
+  color: #FFFFFF; position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45), inset 0 1.5px 0 rgba(255,255,255,0.34);
+}
+.cp-app-squircle svg { width: 52%; height: 52%; stroke-width: 2; }
+.cp-app-badge {
+  position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px; padding: 0 5px;
+  border-radius: 999px; background: #EF4444; color: #FFF; font-size: 10px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; border: 2px solid #0B1220;
+}
+.cp-app-name {
+  font-size: 11px; font-weight: 600; color: #E2E8F0; letter-spacing: 0.15px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8); white-space: nowrap;
+}
+.cp-launcher-dots {
+  display: flex; gap: 6px; margin-top: 14px;
+}
+.cp-launcher-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.28); }
+.cp-launcher-dots span.active { width: 16px; border-radius: 99px; background: #FFFFFF; }
+
+/* Portrait Adaptation: top status rail + 2x4 icon grid */
+@media (orientation: portrait) {
+  .cp-shell { flex-direction: column-reverse; }
+  .cp-sidebar {
+    width: 100%; height: 62px; flex-direction: row; padding: 6px 12px;
+    border-right: none; border-top: 1px solid rgba(255,255,255,0.10);
+  }
+  .cp-sb-status { flex-direction: row; width: auto; gap: 8px; }
+  .cp-sb-pins { flex-direction: row; gap: 10px; }
+  .cp-app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 280px; gap: 14px; }
+  .cp-app-squircle { width: 68px; height: 68px; border-radius: 19px; }
+}
+/* Hide old redundant topbar / dock inside cockpit to keep it ultra-clean like Carpuride */
+#bikeCockpitOverlay .bc-topbar { padding: 4px 10px 0 !important; }
+#bikeCockpitOverlay .bc-app-dock { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -1373,6 +1899,141 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
           </div>
           <div id="railDropSlot"></div>
         </aside>
+        <div id="bikeCockpitOverlay" class="bike-cockpit-overlay hidden">
+  <div class="bc-top-grab" id="bcTopGrab" role="button" tabindex="0" aria-label="Pull down for Ride Cockpit Menu" title="Pull down for Ride Menu"><span></span></div>
+  <div class="bc-edge-handle" id="bcEdgeHandle" role="button" tabindex="0" aria-label="Open Ride Cockpit Menu" title="Swipe for Ride Menu"><span></span></div>
+
+  <div class="bc-topbar">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="bc-pill"><span class="dot-live" id="bcLiveDot"></span><span id="bcGpsLabel">GPS READY</span></span>
+      <span class="bc-pill mono" id="bcClockPill">--:--</span>
+      <span class="bc-pill" id="bcStylePill">MOTORSPORT</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="bc-pill" id="bcWeatherMini">--°C</span>
+      <span class="bc-pill mono" id="bcBattMini">--%</span>
+      <button class="btn sm ghost" id="bcBtnOpenDrawer" style="padding:5px 10px">Menu</button>
+    </div>
+  </div>
+
+  <!-- Live Notification Mirror Banner inside Cockpit -->
+  <div class="bike-notif-banner hidden" id="bcNotifBanner" style="position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:10;min-width:260px;max-width:86vw">
+    <div>
+      <div class="bike-notif-app" id="bcNotifApp">PHONE</div>
+      <div class="bike-notif-title" id="bcNotifTitle">Alert</div>
+      <div class="bike-notif-body" id="bcNotifBody"></div>
+    </div>
+    <button class="btn sm ghost" id="bcNotifClose">OK</button>
+  </div>
+
+  <div class="cp-shell" id="cpShell">
+    <!-- Left Frosted CarPlay / Android Auto Rail (Matches Carpuride W702) -->
+    <aside class="cp-sidebar" aria-label="Smart Bike Display Dock">
+      <div class="cp-sb-status">
+        <span class="cp-sb-time" id="cpSbTime">--:--</span>
+        <span class="cp-sb-meta"><span class="cp-sb-dot"></span><span id="cpSbNet">GPS</span></span>
+        <span class="cp-sb-batt" aria-label="Battery"><span class="cp-sb-batt-fill" id="cpSbBattFill"></span></span>
+      </div>
+
+      <div class="cp-sb-pins">
+        <button class="cp-pin-btn" data-cp="maps" title="Navigation" aria-label="Maps" style="background:linear-gradient(135deg,#22C55E,#0EA5E9)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="cp-pin-btn" data-cp="music" title="Music" aria-label="Music" style="background:linear-gradient(135deg,#F43F5E,#EC4899)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </button>
+        <button class="cp-pin-btn" data-cp="phone" title="Phone &amp; SOS" aria-label="Phone and SOS" style="background:linear-gradient(135deg,#34D399,#10B981)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L9.1 11a16 16 0 0 0 3.9 3.9l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        </button>
+      </div>
+
+      <button class="cp-grid-toggle" id="cpBtnToggleGrid" title="Switch Apps / Speedometer" aria-label="Toggle App Launcher Grid">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="3" y="3" width="4.5" height="4.5" rx="1.2"/><rect x="9.75" y="3" width="4.5" height="4.5" rx="1.2"/><rect x="16.5" y="3" width="4.5" height="4.5" rx="1.2"/>
+          <rect x="3" y="9.75" width="4.5" height="4.5" rx="1.2"/><rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1.2"/><rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1.2"/>
+          <rect x="3" y="16.5" width="4.5" height="4.5" rx="1.2"/><rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1.2"/><rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1.2"/>
+        </svg>
+      </button>
+    </aside>
+
+    <!-- Main Smart Display Screen: View A (Live Speedometer) & View B (4x2 CarPlay App Grid) -->
+    <div class="cp-main">
+      <!-- View A: Live Futuristic Speedometer Cockpit -->
+      <div class="cp-view" id="cpViewMeter">
+        <div class="bc-stage" id="bcClusterStage"></div>
+      </div>
+
+      <!-- View B: Full 4x2 Motorcycle Smart Display App Launcher -->
+      <div class="cp-view cp-launcher hidden-view" id="cpViewApps" aria-label="App Launcher">
+        <div class="cp-app-grid">
+          <button class="cp-app-tile" data-cp="meter">
+            <span class="cp-app-squircle" style="background:linear-gradient(135deg,#0EA5E9,#2563EB)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            </span>
+            <span class="cp-app-name">Speedometer</span>
+          </button>
+          <button class="cp-app-tile" data-cp="maps">
+            <span class="cp-app-squircle" style="background:linear-gradient(135deg,#4ADE80,#0284C7)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="cp-app-name">Maps</span>
+          </button>
+          <button class="cp-app-tile" data-cp="youtube">
+            <span class="cp-app-squircle" style="background:linear-gradient(135deg,#F87171,#DC2626)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2.5" y="5" width="19" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="cp-app-name">YouTube</span>
+          </button>
+          <button class="cp-app-tile" data-cp="music">
+            <span class="cp-app-squircle" style="background:linear-gradient(135deg,#FB7185,#E11D48)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </span>
+            <span class="cp-app-name">Music</span>
+          </button>
+          <button class="cp-app-tile" data-cp="phone">
+            <span class="cp-app-squircle" style="background:linear-gradient(135deg,#4ADE80,#059669)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L9.1 11a16 16 0 0 0 3.9 3.9l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            </span>
+            <span class="cp-app-name">Phone / SOS</span>
+          </button>
+          <button class="cp-app-tile" data-cp="trips">
+            <span class="cp-app-squircle" style="background:linear-gradient(135deg,#FBBF24,#D97706)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>
+            </span>
+            <span class="cp-app-name">Trip Map</span>
+          </button>
+          <button class="cp-app-tile" data-cp="style">
+            <span class="cp-app-squircle" style="background:linear-gradient(135deg,#A78BFA,#6D28D9)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>
+            </span>
+            <span class="cp-app-name">Themes &amp; Fonts</span>
+          </button>
+          <button class="cp-app-tile" data-cp="settings">
+            <span class="cp-app-squircle" style="background:linear-gradient(135deg,#64748B,#334155)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
+            <span class="cp-app-name">Alerts &amp; Setup</span>
+          </button>
+        </div>
+        <div class="cp-launcher-dots"><span class="active"></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bc-footer">
+    <div class="bc-tele-strip">
+      <div class="bc-tele-item"><span class="bc-tele-lbl">Trip</span><span class="bc-tele-val mono" id="bcTripVal">0.00 km</span></div>
+      <div class="bc-tele-item"><span class="bc-tele-lbl">Max</span><span class="bc-tele-val mono" id="bcMaxVal">0 km/h</span></div>
+      <div class="bc-tele-item"><span class="bc-tele-lbl">Avg</span><span class="bc-tele-val mono" id="bcAvgVal">0 km/h</span></div>
+      <div class="bc-tele-item"><span class="bc-tele-lbl">Ride</span><span class="bc-tele-val mono" id="bcTimeVal">00:00</span></div>
+      <div class="bc-tele-item"><span class="bc-tele-lbl">Heading</span><span class="bc-tele-val mono" id="bcHeadVal">N 0°</span></div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn sm ghost" id="bcBtnSimQuick">Sim</button>
+      <button class="btn sm danger" id="bcBtnExitQuick">Exit</button>
+    </div>
+  </div>
+</div>
         <div class="fs-hint" id="fsHint">Tap dial for fullscreen desk mode</div>
       </div>
 
@@ -1564,7 +2225,14 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
       <div class="card">
         <div class="card-title">Bike Smart Cockpit (Fallback)</div>
         <p class="note-inline" style="margin:0 0 10px">Normally launched &amp; styled from your <strong>Remote phone</strong>. Open here only if needed directly on this phone.</p>
-        <button class="btn primary block" id="stBtnOpenBikeFromSettings" style="margin-bottom:4px">Launch Landscape Speedometer</button>
+        <div style="background:#161920;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:12px;line-height:1.55;color:#CBD5E1">
+          <div style="font-weight:700;color:#F4F5F7;margin-bottom:4px">Private Invisible Gestures</div>
+          <div>&bull; <strong>1-finger swipe from right edge:</strong> Open Ride Menu (Styles, Fonts, Trip Map, Safety, Exit)</div>
+          <div>&bull; <strong>2-finger swipe from side:</strong> Open Walkie-Talkie PTT instantly</div>
+          <div>&bull; <strong>Pull down from top edge:</strong> Quick Cockpit Drawer</div>
+          <div>&bull; <strong>Triple-tap Clock:</strong> Quick Walkie-Talkie Reply</div>
+        </div>
+        <button class="btn primary block" id="stBtnOpenBikeFromSettings" style="margin-bottom:4px">Launch Speedometer in Clock Display</button>
       </div>
       <div class="card">
         <div class="card-title">Display &amp; Power</div>
@@ -1888,23 +2556,23 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
             <button class="btn active" id="rmBtnViewClock">Desk Clock Mode</button>
             <button class="btn primary" id="rmBtnViewBike">Launch Bike Cockpit</button>
           </div>
-          <label class="field-label" style="margin-top:4px">Speedometer Style (6 Instrument Clusters)</label>
+          <label class="field-label" style="margin-top:4px">Futuristic Cockpit Clusters (6)</label>
           <div class="grid-3" id="rmBikeStyleGrid" style="margin-bottom:10px">
-            <button class="btn sm active" data-bstyle="sport">Motorsport</button>
-            <button class="btn sm" data-bstyle="superbike">Superbike</button>
-            <button class="btn sm" data-bstyle="gt">Dual GT</button>
-            <button class="btn sm" data-bstyle="cyber">Jet HUD</button>
-            <button class="btn sm" data-bstyle="minimal">Minimal</button>
-            <button class="btn sm" data-bstyle="retro">Café Retro</button>
+            <button class="btn sm active" data-bstyle="ev_horizon">EV Horizon</button>
+            <button class="btn sm" data-bstyle="race_rr">RR Race Pro</button>
+            <button class="btn sm" data-bstyle="carbon_pro">Carbon Neon</button>
+            <button class="btn sm" data-bstyle="cyber_prism">Cyber Prism</button>
+            <button class="btn sm" data-bstyle="hyper_arc">Hyper Arc</button>
+            <button class="btn sm" data-bstyle="aero_blade">Aero Blade</button>
           </div>
           <label class="field-label">Needle &amp; Accent Color</label>
           <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap" id="rmBikeColorRow">
-            <button class="bcol-dot active" data-bcol="#22D3EE" style="background:#22D3EE" title="Cyan Ion"></button>
-            <button class="bcol-dot" data-bcol="#F43F5E" style="background:#F43F5E" title="Corsa Red"></button>
-            <button class="bcol-dot" data-bcol="#A3E635" style="background:#A3E635" title="Acid Lime"></button>
-            <button class="bcol-dot" data-bcol="#F59E0B" style="background:#F59E0B" title="Solar Amber"></button>
-            <button class="bcol-dot" data-bcol="#A78BFA" style="background:#A78BFA" title="Hyper Violet"></button>
-            <button class="bcol-dot" data-bcol="#F8FAFC" style="background:#F8FAFC" title="Pure Ice"></button>
+            <button class="bcol-dot active" data-bcol="#22D3EE" style="background:#22D3EE" title="Cyan Ion" aria-label="Cyan Ion needle color"></button>
+            <button class="bcol-dot" data-bcol="#F43F5E" style="background:#F43F5E" title="Corsa Red" aria-label="Corsa Red needle color"></button>
+            <button class="bcol-dot" data-bcol="#A3E635" style="background:#A3E635" title="Acid Lime" aria-label="Acid Lime needle color"></button>
+            <button class="bcol-dot" data-bcol="#F59E0B" style="background:#F59E0B" title="Solar Amber" aria-label="Solar Amber needle color"></button>
+            <button class="bcol-dot" data-bcol="#A78BFA" style="background:#A78BFA" title="Hyper Violet" aria-label="Hyper Violet needle color"></button>
+            <button class="bcol-dot" data-bcol="#F8FAFC" style="background:#F8FAFC" title="Pure Ice" aria-label="Pure Ice needle color"></button>
           </div>
           <div class="grid-2" style="margin-bottom:10px">
             <select id="rmBikeLimitSel" class="input">
@@ -2065,16 +2733,36 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
     violet:  { name: "Violet",  color: "#A78BFA", color2: "#818CF8", dim: "rgba(167,139,250,0.15)", glow: "rgba(167,139,250,0.34)", orb1: "rgba(139,92,246,0.24)",  orb2: "rgba(56,189,248,0.15)" },
     ice:     { name: "Arctic",  color: "#7DD3FC", color2: "#E0F2FE", dim: "rgba(125,211,252,0.14)", glow: "rgba(125,211,252,0.32)", orb1: "rgba(14,165,233,0.20)",  orb2: "rgba(186,230,253,0.14)" },
     crimson: { name: "Crimson", color: "#F87171", color2: "#DC2626", dim: "rgba(248,113,113,0.14)", glow: "rgba(248,113,113,0.30)", orb1: "rgba(220,38,38,0.20)",   orb2: "rgba(127,29,29,0.18)" },
-    white:   { name: "OLED",    color: "#F1F5F9", color2: "#CBD5E1", dim: "rgba(241,245,249,0.12)", glow: "rgba(241,245,249,0.22)", orb1: "rgba(148,163,184,0.12)", orb2: "rgba(71,85,105,0.12)" }
+    white:   { name: "OLED",      color: "#F1F5F9", color2: "#CBD5E1", dim: "rgba(241,245,249,0.12)", glow: "rgba(241,245,249,0.22)", orb1: "rgba(148,163,184,0.12)", orb2: "rgba(71,85,105,0.12)" },
+    porsche: { name: "GT Silver", color: "#CBD5E1", color2: "#94A3B8", dim: "rgba(203,213,225,0.13)", glow: "rgba(203,213,225,0.24)", orb1: "rgba(148,163,184,0.14)", orb2: "rgba(100,116,139,0.12)" },
+    british: { name: "BRG",       color: "#22C55E", color2: "#15803D", dim: "rgba(34,197,94,0.14)",   glow: "rgba(34,197,94,0.28)",   orb1: "rgba(21,128,61,0.20)",   orb2: "rgba(20,83,45,0.16)" },
+    gulf:    { name: "Gulf",      color: "#38BDF8", color2: "#F97316", dim: "rgba(56,189,248,0.14)",  glow: "rgba(249,115,22,0.26)",  orb1: "rgba(56,189,248,0.18)",  orb2: "rgba(249,115,22,0.16)" },
+    gold:    { name: "Champagne", color: "#EAB308", color2: "#CA8A04", dim: "rgba(234,179,8,0.14)",   glow: "rgba(234,179,8,0.28)",   orb1: "rgba(202,138,4,0.18)",   orb2: "rgba(161,98,7,0.14)" },
+    cobalt:  { name: "Cobalt",    color: "#60A5FA", color2: "#2563EB", dim: "rgba(96,165,250,0.14)",  glow: "rgba(37,99,235,0.30)",   orb1: "rgba(37,99,235,0.20)",   orb2: "rgba(30,64,175,0.16)" },
+    copper:  { name: "Copper",    color: "#FB923C", color2: "#C2410C", dim: "rgba(251,146,60,0.14)",  glow: "rgba(194,65,12,0.30)",   orb1: "rgba(234,88,12,0.18)",   orb2: "rgba(154,52,18,0.14)" },
+    teal:    { name: "Titanium",  color: "#2DD4BF", color2: "#0F766E", dim: "rgba(45,212,191,0.14)",  glow: "rgba(15,118,110,0.28)",  orb1: "rgba(20,184,166,0.18)",  orb2: "rgba(17,94,89,0.14)" },
+    slate:   { name: "Graphite",  color: "#E2E8F0", color2: "#64748B", dim: "rgba(226,232,240,0.12)", glow: "rgba(100,116,139,0.24)", orb1: "rgba(100,116,139,0.14)", orb2: "rgba(51,65,85,0.14)" }
   };
 
   const FONTS = [
-    { id: "bold",    name: "Bold" },
-    { id: "mono",    name: "Mono HUD" },
-    { id: "serif",   name: "Serif" },
-    { id: "thin",    name: "Airy Thin" },
-    { id: "outline", name: "Outline" },
-    { id: "italic",  name: "Kinetic" }
+    { id: "bold",      name: "Space Bold",  sample: "12:45" },
+    { id: "orbit",     name: "Orbitron",    sample: "12:45" },
+    { id: "racing",    name: "Race Slant",  sample: "188" },
+    { id: "cyber",     name: "Oxanium",     sample: "12:45" },
+    { id: "mono",      name: "JetBrains",   sample: "12:45" },
+    { id: "lcd",       name: "Digital LCD", sample: "88:45" },
+    { id: "stencil",   name: "Stencil Ops", sample: "186" },
+    { id: "condensed", name: "Bebas Tall",  sample: "12:45" },
+    { id: "audio",     name: "Audiowide",   sample: "12:45" },
+    { id: "russo",     name: "Russo Pro",   sample: "186" },
+    { id: "rajdhani",  name: "Rajdhani",    sample: "12:45" },
+    { id: "outline",   name: "Outline",     sample: "188" },
+    { id: "italic",    name: "Chakra Ital", sample: "12:45" },
+    { id: "pixel",     name: "Pixel HUD",   sample: "12:45" },
+    { id: "serif",     name: "Playfair",    sample: "12:45" },
+    { id: "thin",      name: "Airy Thin",   sample: "12:45" },
+    { id: "michroma",  name: "Michroma",    sample: "88" },
+    { id: "sync",      name: "Syncopate",   sample: "88" }
   ];
 
   const FACES = [
@@ -2910,7 +3598,15 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
     cloudClient.connect();
   }
 
-  function applyThemePalette() {
+  let _lastClockComboKey = "";
+  function triggerClockTextAnim() {
+    const k = `${state.theme}|${state.fontStyle}|${state.clockFace}|${state.fxMode}`;
+    if (k === _lastClockComboKey) return;
+    _lastClockComboKey = k;
+    const d = document.getElementById("clockDigits");
+    if (d) { d.classList.remove("fx-combo-anim"); void d.offsetWidth; d.classList.add("fx-combo-anim"); }
+  }
+  function applyThemePalette() { triggerClockTextAnim();
     const th = state.nightMode
       ? { color: "#F43F5E", color2: "#E11D48", dim: "rgba(244,63,94,0.14)", glow: "rgba(244,63,94,0.22)", orb1: "rgba(244,63,94,0.12)", orb2: "rgba(127,29,29,0.12)" }
       : (THEMES[state.theme] || THEMES.cyan);
@@ -3295,7 +3991,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
     if (!state.is24h) { ampm = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; }
     const hh = state.is24h ? String(h).padStart(2, "0") : String(h);
     const dateStr = now.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-    const fClass = "font-" + (state.fontStyle || "bold");
+    const fClass = "font-" + (state.fontStyle || "bold") + " hd-font-" + (state.fontStyle || "bold");
     const face = state.clockFace || "ring";
     const mount = $("clockFaceMount");
     const rem = getLiveTimerSec();
@@ -3348,6 +4044,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
       $("clockDateAlt").classList.add("hidden");
     }
 
+    if (typeof window.hdApplyGlobalFont === "function") window.hdApplyGlobalFont(state.fontStyle || "bold");
     const banner = $("clockBanner");
     if (state.message && state.message.trim()) { banner.textContent = state.message; banner.classList.remove("hidden"); }
     else banner.classList.add("hidden");
@@ -3433,13 +4130,36 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
       el.querySelectorAll("button").forEach(b => { b.onclick = () => sendCommand({ clockFace: b.dataset.face }); });
     });
 
-    ["stFontGrid", "rmFontGrid"].forEach(id => {
+    ["stFontGrid", "rmFontGrid", "bcFontGrid"].forEach(id => {
       const el = $(id); if (!el) return;
-      el.innerHTML = FONTS.map(f =>
-        `<button class="style-chip ${(state.fontStyle || "bold") === f.id ? "active" : ""}" data-font="${f.id}">${f.name}</button>`
-      ).join("");
-      el.querySelectorAll("button").forEach(b => { b.onclick = () => sendCommand({ fontStyle: b.dataset.font }); });
+      el.classList.add("font-card-grid");
+      el.innerHTML = FONTS.map(f => {
+        const samp = id === "bcFontGrid" ? "88" : (f.sample || "12:45");
+        return `<button class="font-card-btn ${(state.fontStyle || "bold") === f.id ? "active" : ""}" data-font="${f.id}" title="${f.name}">
+          <span class="font-card-sample font-${f.id}">${samp}</span>
+          <span class="font-card-name">${f.name}</span>
+        </button>`;
+      }).join("");
+      el.querySelectorAll("button").forEach(b => {
+        b.onclick = () => {
+          sendCommand({ fontStyle: b.dataset.font });
+          if (typeof window.hdApplyGlobalFont === "function") window.hdApplyGlobalFont(b.dataset.font);
+        };
+      });
     });
+
+    const bcTh = $("bcThemeGrid");
+    if (bcTh) {
+      bcTh.innerHTML = Object.entries(THEMES).map(([k, t]) =>
+        `<button class="bc-theme-chip ${state.theme === k && !state.nightMode ? "active" : ""}" data-btheme="${k}">
+          <span class="bc-theme-dot" style="background:linear-gradient(135deg,${t.color},${t.color2})"></span>
+          <span>${t.name}</span>
+        </button>`
+      ).join("");
+      bcTh.querySelectorAll("button").forEach(b => {
+        b.onclick = () => sendCommand({ theme: b.dataset.btheme, nightMode: false });
+      });
+    }
 
     ["stFxGrid", "rmFxGrid"].forEach(id => {
       const el = $(id); if (!el) return;
@@ -3984,7 +4704,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
           if (!items.length) { box.innerHTML = '<span class="note-inline">No motion snapshots yet</span>'; return; }
           box.innerHTML = items.map(it => {
             const tm = new Date(it.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-            return `<div class="motion-thumb"><img src="http://${remoteConn.ip}:${remoteConn.port}/api/motion/image?name=${encodeURIComponent(it.name)}&token=${encodeURIComponent(remoteConn.token)}" /><span>${tm}</span></div>`;
+            return `<div class="motion-thumb"><img alt="Motion snapshot at ${tm}" loading="lazy" src="http://${remoteConn.ip}:${remoteConn.port}/api/motion/image?name=${encodeURIComponent(it.name)}&token=${encodeURIComponent(remoteConn.token)}" /><span>${tm}</span></div>`;
           }).join("");
         }).catch(() => { box.innerHTML = '<span class="note-inline">Could not load history</span>'; });
     };
@@ -4195,7 +4915,10 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
     // ==================== v6.0.0 BIKE SMART METER GPS ENGINE & NOTIFICATIONS ====================
     let bikeWatchId = null, bikeSimTimer = null, bikeSimOn = false;
     let bikeLastPos = null, bikeTripKm = 0, bikeMaxKmh = 0, bikeSpeedSum = 0, bikeSpeedCnt = 0, bikeRideStartMs = Date.now();
+    let bikeCurrentSpeed = 0, bikeCurrentHeading = 0;
     let bikeNotifTimer = null;
+    let bikeLastGpsFixAt = 0;
+    let bikePermissionPending = false;
 
     function haversineKm(lat1, lon1, lat2, lon2) {
       const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
@@ -4207,7 +4930,12 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
       return dirs[Math.round(((deg || 0) % 360) / 45) % 8];
     }
     function updateBikeHud(speedKmh, headingDeg, accM, lat, lon) {
-      const sp = Math.max(0, Math.round(speedKmh || 0));
+      const safeSpeed = Number.isFinite(Number(speedKmh)) ? Math.max(0, Number(speedKmh)) : 0;
+      const sp = Math.round(safeSpeed);
+      // Keep the legacy Bike HUD and fullscreen cockpit synchronized through a window-level bridge.
+      const safeHeading = Number.isFinite(Number(headingDeg)) ? Number(headingDeg) : 0;
+      bikeCurrentSpeed = safeSpeed;
+      bikeCurrentHeading = safeHeading;
       if ($("bikeSpeedNum")) $("bikeSpeedNum").textContent = sp;
       const arc = $("bikeSpeedoArc");
       if (arc) {
@@ -4215,7 +4943,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
         arc.style.strokeDashoffset = String(433 - 433 * pct);
         arc.style.stroke = sp >= 95 ? "#F43F5E" : (sp >= 60 ? "#F59E0B" : "#22D3EE");
       }
-      if ($("bikeHeadingText")) $("bikeHeadingText").textContent = `${degToCompass(headingDeg)} • ${Math.round(headingDeg || 0)}°`;
+      if ($("bikeHeadingText")) $("bikeHeadingText").textContent = `${degToCompass(safeHeading)} • ${Math.round(safeHeading)}°`;
       if (sp > bikeMaxKmh) bikeMaxKmh = sp;
       if (sp > 0) { bikeSpeedSum += sp; bikeSpeedCnt++; }
       const avg = bikeSpeedCnt ? Math.round(bikeSpeedSum / bikeSpeedCnt) : 0;
@@ -4227,25 +4955,62 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
       if ($("bikeClockMini")) $("bikeClockMini").textContent = new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" });
       if ($("bikeAccChip") && accM != null) $("bikeAccChip").textContent = `Acc: ${Math.round(accM)}m`;
       if ($("bikeCoordsText") && lat != null) $("bikeCoordsText").textContent = `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
-      if ($("bikeWeatherChip") && $("railWeatherTemp")) $("bikeBtnWeatherChip").textContent = "Weather: " + $("railWeatherTemp").textContent;
+      if ($("bikeBtnWeatherChip") && $("railWeatherTemp")) $("bikeBtnWeatherChip").textContent = "Weather: " + $("railWeatherTemp").textContent;
+
+      if (typeof window.onBikeTelemetryUpdate === "function") {
+        window.onBikeTelemetryUpdate({
+          speed: safeSpeed,
+          heading: safeHeading,
+          tripKm: bikeTripKm,
+          maxKmh: bikeMaxKmh,
+          avgKmh: bikeSpeedCnt ? Math.round(bikeSpeedSum / bikeSpeedCnt) : 0,
+          rideTime: $("bikeRideTime")?.textContent || "00:00",
+          simulated: bikeSimOn
+        });
+      }
     }
     function startBikeGps() {
       if (!navigator.geolocation || bikeWatchId !== null) return;
+      if (hasNative && window.AndroidBridge && typeof window.AndroidBridge.hasBikeLocationPermission === "function" && !window.AndroidBridge.hasBikeLocationPermission()) {
+        if ($("bikeGpsChip")) { $("bikeGpsChip").textContent = "GPS: Allow Location"; $("bikeGpsChip").className = "chip amber"; }
+        if ($("bcGpsLabel")) $("bcGpsLabel").textContent = "LOCATION PERMISSION NEEDED";
+        if (!bikePermissionPending && window.AndroidBridge.requestBikeLocationPermission) {
+          bikePermissionPending = true;
+          window.AndroidBridge.requestBikeLocationPermission();
+        }
+        return;
+      }
       if ($("bikeGpsChip")) $("bikeGpsChip").textContent = "GPS: Locking...";
       bikeWatchId = navigator.geolocation.watchPosition(pos => {
         if (bikeSimOn) return;
         const c = pos.coords;
+        const now = Number(pos.timestamp) || Date.now();
+        if (Number.isFinite(c.accuracy) && c.accuracy > 60) {
+          if ($("bikeGpsChip")) { $("bikeGpsChip").textContent = "GPS: Weak Signal"; $("bikeGpsChip").className = "chip amber"; }
+          if ($("bcGpsLabel")) $("bcGpsLabel").textContent = "WEAK GPS";
+          return;
+        }
         if ($("bikeGpsChip")) { $("bikeGpsChip").textContent = "GPS: Active"; $("bikeGpsChip").className = "chip emerald"; }
-        let spKmh = (c.speed != null && c.speed >= 0) ? c.speed * 3.6 : 0;
+        let spKmh = (c.speed != null && Number.isFinite(c.speed) && c.speed >= 0) ? c.speed * 3.6 : 0;
         if (bikeLastPos) {
           const d = haversineKm(bikeLastPos.lat, bikeLastPos.lon, c.latitude, c.longitude);
-          if (d > 0.004 && d < 1.5) bikeTripKm += d;
+          const elapsedSec = Math.max(0.25, (now - bikeLastPos.at) / 1000);
+          if (d > 0.001 && d < 1.5) {
+            bikeTripKm += d;
+            if (c.speed == null || !Number.isFinite(c.speed) || c.speed <= 0) spKmh = (d / elapsedSec) * 3600;
+          }
         }
-        bikeLastPos = { lat: c.latitude, lon: c.longitude };
+        bikeLastPos = { lat: c.latitude, lon: c.longitude, at: now };
+        bikeLastGpsFixAt = now;
         updateBikeHud(spKmh, c.heading || 0, c.accuracy, c.latitude, c.longitude);
-      }, () => {
-        if ($("bikeGpsChip")) { $("bikeGpsChip").textContent = "GPS: Off / Allow"; $("bikeGpsChip").className = "chip rose"; }
-      }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 8000 });
+      }, err => {
+        if ($("bikeGpsChip")) { $("bikeGpsChip").textContent = err && err.code === 1 ? "GPS: Permission denied" : "GPS: Signal unavailable"; $("bikeGpsChip").className = "chip rose"; }
+        if ($("bcGpsLabel")) $("bcGpsLabel").textContent = err && err.code === 1 ? "LOCATION DENIED" : "GPS UNAVAILABLE";
+        if (err && err.code === 1 && bikeWatchId !== null) {
+          navigator.geolocation.clearWatch(bikeWatchId);
+          bikeWatchId = null;
+        }
+      }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 12000 });
     }
     window.showStationNotification = function (n) {
       if (!n || !n.title) return;
@@ -4269,12 +5034,16 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
       }, 15000);
     };
     if ($("bikeNotifClose")) $("bikeNotifClose").onclick = () => $("bikeNotifBanner").classList.add("hidden");
-    if ($("stBtnGoBike")) $("stBtnGoBike").onclick = () => { activeTab = "bike"; buildBottomNav(); startBikeGps(); };
-    if ($("bikeBtnBackClock")) $("bikeBtnBackClock").onclick = () => { activeTab = "clock"; buildBottomNav(); };
+        if ($("bikeBtnBackClock")) $("bikeBtnBackClock").onclick = () => { stopBikeGps(); activeTab = "clock"; buildBottomNav(); };
     if ($("bikeBtnContrast")) $("bikeBtnContrast").onclick = () => $("bikeHudCard").classList.toggle("daylight");
     if ($("bikeBtnResetTrip")) $("bikeBtnResetTrip").onclick = () => {
       bikeTripKm = 0; bikeMaxKmh = 0; bikeSpeedSum = 0; bikeSpeedCnt = 0; bikeRideStartMs = Date.now(); bikeLastPos = null;
-      updateBikeHud(0, 0, null, null, null); showToast("Trip reset");
+      updateBikeHud(0, 0, null, null, null);
+      if ($("bcTripVal")) $("bcTripVal").textContent = "0.00 km";
+      if ($("bcMaxVal")) $("bcMaxVal").textContent = "0 km/h";
+      if ($("bcAvgVal")) $("bcAvgVal").textContent = "0 km/h";
+      if ($("bcTimeVal")) $("bcTimeVal").textContent = "00:00";
+      showToast("Trip reset");
     };
     if ($("bikeBtnSim")) $("bikeBtnSim").onclick = () => {
       bikeSimOn = !bikeSimOn;
@@ -4302,7 +5071,37 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
       if (hasNative && typeof window.AndroidBridge.openGoogleMaps === "function") window.AndroidBridge.openGoogleMaps(q);
       else window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q), "_blank");
     };
-    startBikeGps();
+    // GPS is started only when the customer opens the Bike dashboard/cockpit.
+    function stopBikeGps() {
+      if (bikeWatchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(bikeWatchId);
+      bikeWatchId = null;
+      bikeLastPos = null;
+      if (bikeSimTimer !== null) clearInterval(bikeSimTimer);
+      bikeSimTimer = null;
+      bikeSimOn = false;
+    }
+    window.startHomeDockBikeGps = startBikeGps;
+    window.stopHomeDockBikeGps = stopBikeGps;
+    window.getHomeDockBikeTelemetry = function () {
+      return {
+        speed: bikeCurrentSpeed,
+        heading: bikeCurrentHeading,
+        tripKm: bikeTripKm,
+        maxKmh: bikeMaxKmh,
+        avgKmh: bikeSpeedCnt ? Math.round(bikeSpeedSum / bikeSpeedCnt) : 0,
+        rideTime: $("bikeRideTime")?.textContent || "00:00",
+        simulated: bikeSimOn,
+        gpsFresh: Date.now() - bikeLastGpsFixAt < 15000
+      };
+    };
+    window.onBikeLocationPermissionResult = function (granted) {
+      bikePermissionPending = false;
+      if (granted) startBikeGps();
+      else {
+        if ($("bikeGpsChip")) { $("bikeGpsChip").textContent = "GPS: Permission denied"; $("bikeGpsChip").className = "chip rose"; }
+        if ($("bcGpsLabel")) $("bcGpsLabel").textContent = "LOCATION DENIED";
+      }
+    };
 
     $("btnDismissModal").onclick = dismissAlert;
   }
@@ -4341,18 +5140,32 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
   clockTickTimer = setInterval(renderClockVisuals, 1000);
   if (fxRaf) cancelAnimationFrame(fxRaf);
   fxRaf = requestAnimationFrame(renderFxFrame);
+
+  // Explicit bridge for the separately-scoped fullscreen Bike Cockpit module.
+  window.HomeDockCore = {
+    get hasNative() { return hasNative; },
+    get state() { return state; },
+    get battery() { return battery; },
+    get appMode() { return appMode; },
+    sendCommand,
+    showToast,
+    buildBottomNav,
+    setActiveTab(tab) { activeTab = tab; buildBottomNav(); },
+    renderThemeGrids
+  };
 })();
 
 
 // ==================== v6.0.0 PRO BIKE COCKPIT ENGINE (6 CLUSTERS) ====================
 (function () {
+  const core = window.HomeDockCore || {};
   const STYLE_LABELS = {
-    sport: "MOTORSPORT",
-    superbike: "SUPERBIKE",
-    gt: "DUAL GT",
-    cyber: "JET HUD",
-    minimal: "MINIMAL",
-    retro: "CAFE RETRO"
+    ev_horizon: "EV HORIZON",
+    race_rr: "RR RACE PRO",
+    carbon_pro: "CARBON NEON",
+    cyber_prism: "CYBER PRISM",
+    hyper_arc: "HYPER ARC EV",
+    aero_blade: "AERO BLADE"
   };
   let curSpeed = 0, targetSpeed = 0, curHeading = 0, bikeOpen = false, simOn = false, simTimer = null;
   let lastStyleKey = "", touchStartX = 0, touchStartY = 0;
@@ -4378,6 +5191,128 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 
   function renderClusterMarkup(style, accent) {
     const col = accent || "#22D3EE";
+    if (style === "ev_horizon") {
+      return `<div class="ev-wrap">
+        <div class="ev-side">
+          <svg style="position:absolute;left:-14px;width:96px;height:180px;overflow:visible" viewBox="0 0 100 180">
+            <path d="M 85 16 A 78 78 0 0 0 85 164" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="11" stroke-linecap="round"/>
+            <path id="evArcL" class="ev-arc-glow" d="M 85 16 A 78 78 0 0 0 85 164" fill="none" stroke="#F97316" stroke-width="11" stroke-linecap="round" stroke-dasharray="235" stroke-dashoffset="160"/>
+          </svg>
+          <div class="ev-speed" id="clSpeedText">0</div>
+          <div class="ev-unit">KM/H</div>
+          <div class="ev-pill" id="evTripPill">0.0 km</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%">
+          <svg class="ev-road-svg" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="evHeadlight" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="rgba(255,255,255,0.22)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></linearGradient>
+              <linearGradient id="evRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,0.02)"/><stop offset="100%" stop-color="rgba(255,255,255,0.10)"/></linearGradient>
+            </defs>
+            <polygon points="88,42 132,42 205,212 15,212" fill="url(#evRoad)"/>
+            <line x1="88" y1="42" x2="15" y2="212" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+            <line x1="132" y1="42" x2="205" y2="212" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+            <line id="evLaneLine" class="ev-lane-dash" x1="110" y1="44" x2="110" y2="212" stroke="rgba(255,255,255,0.42)" stroke-width="2.5" stroke-dasharray="18 18"/>
+            <polygon points="88,132 54,58 166,58 132,132" fill="url(#evHeadlight)"/>
+            <g transform="translate(86,126)">
+              <rect x="0" y="10" width="48" height="24" rx="8" fill="#111827" stroke="rgba(255,255,255,0.38)" stroke-width="1.5"/>
+              <path d="M 8 10 L 14 0 L 34 0 L 40 10 Z" fill="#1E293B" stroke="rgba(255,255,255,0.32)" stroke-width="1.2"/>
+              <rect x="3" y="17" width="11" height="3.5" rx="1.5" fill="#F97316"/>
+              <rect x="34" y="17" width="11" height="3.5" rx="1.5" fill="#F97316"/>
+            </g>
+          </svg>
+        </div>
+        <div class="ev-side">
+          <svg style="position:absolute;right:-14px;width:96px;height:180px;overflow:visible" viewBox="0 0 100 180">
+            <path d="M 15 16 A 78 78 0 0 1 15 164" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="11" stroke-linecap="round"/>
+            <path id="evArcR" class="ev-arc-glow" d="M 15 16 A 78 78 0 0 1 15 164" fill="none" stroke="#F97316" stroke-width="11" stroke-linecap="round" stroke-dasharray="235" stroke-dashoffset="160"/>
+          </svg>
+          <div class="ev-speed" id="evGearText">1</div>
+          <div class="ev-unit" id="evModeText">ECO MODE</div>
+          <div class="ev-pill" id="evTempPill">--°C</div>
+        </div>
+      </div>`;
+    }
+    if (style === "race_rr") {
+      return `<div class="rr-wrap">
+        <svg class="rr-rpm-track" viewBox="0 0 760 315" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="rrGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="38%" stop-color="#FDE68A"/>
+              <stop offset="72%" stop-color="#F97316"/>
+              <stop offset="100%" stop-color="#EF4444"/>
+            </linearGradient>
+          </defs>
+          <path d="M 48 250 L 96 96 Q 112 52 172 52 L 668 52" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+          <path id="rrRpmPath" d="M 48 250 L 96 96 Q 112 52 172 52 L 668 52" fill="none" stroke="url(#rrGrad)" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="780" stroke-dashoffset="620" style="filter:drop-shadow(0 0 14px rgba(249,115,22,0.75));transition:stroke-dashoffset 0.16s ease"/>
+        </svg>
+        <div style="display:flex;justify-content:space-between;z-index:2;font-family:monospace;font-size:12px;color:#F8FAFC;font-weight:800;letter-spacing:2px">
+          <span>RR</span><span id="rrHeadBadge">0° N</span>
+        </div>
+        <div class="rr-mid">
+          <div style="width:76px"></div>
+          <div style="text-align:center">
+            <div class="rr-speed" id="clSpeedText">0</div>
+            <div class="rr-lap">LAP : <span id="rrLapTime">00:00</span><em>.00</em></div>
+          </div>
+          <div style="text-align:right;min-width:76px">
+            <div style="font-size:11px;color:#CBD5E1;font-family:monospace;margin-bottom:4px" id="rrLeanTxt">0°</div>
+            <div class="rr-gear-box" id="rrGearNum">N</div>
+          </div>
+        </div>
+        <div class="rr-foot">
+          <span id="rrMaxFoot">MAX 0</span>
+          <span style="color:#FB923C;font-weight:800;letter-spacing:2px">RACE PRO 1</span>
+          <span>DTC ON</span>
+        </div>
+      </div>`;
+    }
+    if (style === "carbon_pro") {
+      return `<div class="carbon-wrap">
+        <div class="carbon-sat">
+          <div class="sat-pod">
+            <div class="sat-lbl">Compass</div>
+            <div style="font-size:10px;color:#F43F5E;font-family:monospace;margin:3px 0;letter-spacing:1px">NW|N|NE</div>
+            <div class="sat-val" id="cpHeadVal">0°</div>
+          </div>
+          <div class="sat-pod em">
+            <div class="sat-lbl">GPS</div>
+            <div class="sat-val" style="font-size:15px;color:#34D399" id="cpAccVal">10m</div>
+          </div>
+        </div>
+        <svg class="carbon-dial-svg" viewBox="0 0 320 320">
+          <defs>
+            <pattern id="carbonWeave" width="10" height="10" patternUnits="userSpaceOnUse">
+              <rect width="10" height="10" fill="#0B0F17"/>
+              <rect width="5" height="5" fill="#171E2B"/>
+              <rect x="5" y="5" width="5" height="5" fill="#171E2B"/>
+            </pattern>
+          </defs>
+          <g transform="translate(160,160)">
+            <circle r="150" fill="#0A0F18" stroke="#334155" stroke-width="6"/>
+            <circle r="142" fill="url(#carbonWeave)" stroke="#22D3EE" stroke-opacity="0.72" stroke-width="3"/>
+            ${makeTicks(0, 0, 134, 114, 125, 135, 405, 160, 20, 10, 130, col)}
+            <text y="58" fill="#22D3EE" font-size="38" font-weight="900" font-style="italic" text-anchor="middle" font-family="monospace" id="clSpeedText">0</text>
+            <text y="78" fill="#94A3B8" font-size="12" font-weight="700" font-style="italic" text-anchor="middle">km/h</text>
+            <g id="clNeedle" style="transform:rotate(-135deg);transition:transform 0.2s cubic-bezier(.22,1.1,.36,1)">
+              <polygon points="-4,18 0,-122 4,18" fill="#F43F5E" stroke="#F8FAFC" stroke-width="1" style="filter:drop-shadow(0 0 8px rgba(244,63,94,0.85))"/>
+              <circle r="12" fill="#090D16" stroke="#22D3EE" stroke-width="2.5"/>
+            </g>
+          </g>
+        </svg>
+        <div class="carbon-sat">
+          <div class="sat-pod">
+            <div class="sat-lbl">Avg Speed</div>
+            <div class="sat-val" id="cpAvgVal">0.0</div>
+            <div class="sat-lbl" style="font-size:8px">km/h</div>
+          </div>
+          <div class="sat-pod red">
+            <div class="sat-lbl">Max</div>
+            <div class="sat-val" style="font-size:14px;color:#FB7185" id="cpMaxVal">0</div>
+          </div>
+        </div>
+      </div>`;
+    }
     if (style === "superbike") {
       const segs = Array.from({ length: 24 }, (_, i) => `<div class="rpm-seg" id="sbSeg${i}" style="height:${40 + Math.sin((i / 23) * Math.PI * 0.65) * 60}%"></div>`).join("");
       return `<div class="superbike-wrap">
@@ -4434,7 +5369,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
             <span class="mono" id="clSpeedText" style="font-size:clamp(74px,19vh,126px);font-weight:900;line-height:0.9;color:#F8FAFC;text-shadow:0 0 26px ${col}">0</span>
             <span style="font-size:14px;color:${col};font-weight:800">KMH</span>
           </div>
-          <div style="font-family:monospace;font-size:12px;color:#94A3B8" id="cyberLimitTag">LIM ${state.bikeSpeedLimit || 80}</div>
+          <div style="font-family:monospace;font-size:12px;color:#94A3B8" id="cyberLimitTag">LIM ${core.state.bikeSpeedLimit || 80}</div>
         </div>
         <div style="height:10px;border:1px solid rgba(255,255,255,0.2);border-radius:4px;overflow:hidden;padding:1px">
           <div id="cyberBar" style="height:100%;width:0%;background:linear-gradient(90deg, ${col}, #F43F5E);transition:width 0.16s"></div>
@@ -4469,6 +5404,65 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
         </g>
       </svg>`;
     }
+    if (style === "cyber_prism") {
+      const segs = Array.from({ length: 12 }, (_, i) => `<div class="prism-seg" id="prSeg${i}"></div>`).join("");
+      return `<div class="prism-wrap" style="border-color:${col}">
+        <div class="prism-wing" style="align-items:flex-start">
+          <div style="color:${col};font-weight:800;letter-spacing:2px">HUD // AR</div>
+          <div class="prism-seg-col">${segs}</div>
+          <div id="prHead">0° N</div>
+        </div>
+        <div style="text-align:center">
+          <div class="prism-speed fx-text-glitch" id="clSpeedText" style="text-shadow:0 0 28px ${col}">0</div>
+          <div style="font-family:monospace;font-size:12px;letter-spacing:4px;color:${col};margin-top:6px">KM / H</div>
+          <div style="height:3px;width:160px;margin:10px auto 0;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden"><div id="cyberBar" style="height:100%;width:0%;background:${col};box-shadow:0 0 10px ${col}"></div></div>
+        </div>
+        <div class="prism-wing" style="align-items:flex-end;text-align:right">
+          <div style="color:#F8FAFC;font-weight:800">LIM ${core.state.bikeSpeedLimit || 80}</div>
+          <div id="prGear" style="font-size:32px;font-weight:900;color:${col};line-height:1">P</div>
+          <div id="prAvg">AVG 0</div>
+        </div>
+      </div>`;
+    }
+    if (style === "hyper_arc") {
+      return `<div class="hyper-wrap">
+        <svg class="hyper-svg" viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="134" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2" stroke-dasharray="6 10" class="hyper-ring-spin"/>
+          <circle cx="150" cy="150" r="122" fill="none" stroke="${col}" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="40 24" class="hyper-ring-rev"/>
+          <circle cx="150" cy="150" r="108" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+          <circle id="hyArc" cx="150" cy="150" r="108" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="678.5" stroke-dashoffset="678.5" transform="rotate(-90 150 150)" style="filter:drop-shadow(0 0 14px ${col});transition:stroke-dashoffset 0.18s ease"/>
+        </svg>
+        <div class="hyper-center">
+          <div style="font-size:9px;letter-spacing:3px;color:${col};font-weight:800;margin-bottom:4px">HYPER EV</div>
+          <div class="hyper-num fx-text-morph" id="clSpeedText">0</div>
+          <div style="font-size:11px;letter-spacing:3px;color:#94A3B8;font-weight:600;margin-top:4px">KM/H</div>
+          <div id="hyLoad" style="font-size:10px;font-family:monospace;color:#34D399;margin-top:6px">ECO 0%</div>
+        </div>
+      </div>`;
+    }
+    if (style === "aero_blade") {
+      const leds = Array.from({ length: 18 }, (_, i) => `<div class="aero-led" id="abLed${i}"></div>`).join("");
+      return `<div class="aero-wrap">
+        <div class="aero-shift-bar">${leds}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex:1;padding:0 8px">
+          <div style="font-family:monospace;font-size:12px;color:#94A3B8">
+            <div style="color:${col};font-weight:800;letter-spacing:2px" id="abMode">STREET</div>
+            <div style="margin-top:8px" id="abTrip">0.0 km</div>
+          </div>
+          <div style="text-align:center">
+            <div class="aero-speed fx-text-glitch" id="clSpeedText" style="text-shadow:0 0 32px ${col}">0</div>
+            <div style="font-size:11px;letter-spacing:4px;color:${col};font-weight:800;margin-top:4px">KM / H</div>
+          </div>
+          <div style="text-align:right;font-family:monospace">
+            <div style="font-size:40px;font-weight:900;font-style:italic;color:${col};line-height:1" id="abGear">N</div>
+            <div style="font-size:10px;color:#94A3B8;margin-top:4px" id="abHead">0°</div>
+          </div>
+        </div>
+        <div style="height:4px;width:100%;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden">
+          <div id="abBar" style="height:100%;width:0%;background:linear-gradient(90deg, ${col}, #F43F5E);transition:width 0.16s"></div>
+        </div>
+      </div>`;
+    }
     // Default: Motorsport Analog (sport)
     return `<svg class="cluster-svg" viewBox="0 0 420 340">
       <defs>
@@ -4492,8 +5486,8 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
   }
 
   function applySpeedToCluster(sp, heading) {
-    const style = state.bikeStyle || "sport";
-    const col = state.bikeNeedleColor || "#22D3EE";
+    const style = STYLE_LABELS[core.state.bikeStyle] ? core.state.bikeStyle : "ev_horizon";
+    const col = core.state.bikeNeedleColor || "#22D3EE";
     const maxScale = style === "sport" ? 180 : 160;
     const clamped = Math.max(0, Math.min(maxScale, sp));
     const deg = -135 + (clamped / maxScale) * 270;
@@ -4532,21 +5526,91 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 
     const ov = document.getElementById("bikeCockpitOverlay");
     if (ov) {
-      const lim = Number(state.bikeSpeedLimit || 80);
-      ov.classList.toggle("overspeed", (state.bikeRedlineGlow !== false) && sp >= lim);
+      const lim = Number(core.state.bikeSpeedLimit || 80);
+      ov.classList.toggle("overspeed", (core.state.bikeRedlineGlow !== false) && sp >= lim);
     }
+    // v7.2.0 Signature Clusters Dynamic Telemetry
+    const pct160 = Math.max(0, Math.min(1, sp / 160));
+    const evL = document.getElementById("evArcL"), evR = document.getElementById("evArcR");
+    if (evL) evL.style.strokeDashoffset = String(235 - 235 * pct160);
+    if (evR) evR.style.strokeDashoffset = String(235 - 235 * pct160);
+    const evLane = document.getElementById("evLaneLine");
+    if (evLane) evLane.style.animationDuration = sp > 5 ? Math.max(0.18, 1.4 - pct160 * 1.15).toFixed(2) + "s" : "0s";
+    const gearNum = sp < 3 ? "N" : (sp < 25 ? "1" : (sp < 50 ? "2" : (sp < 78 ? "3" : (sp < 110 ? "4" : (sp < 138 ? "5" : "6")))));
+    if (document.getElementById("evGearText")) document.getElementById("evGearText").textContent = gearNum === "N" ? "P" : gearNum;
+    if (document.getElementById("evModeText")) document.getElementById("evModeText").textContent = sp > 90 ? "SPORT" : (sp > 45 ? "CITY" : "ECO MODE");
+    if (document.getElementById("evTempPill") && document.getElementById("railWeatherTemp")) document.getElementById("evTempPill").textContent = document.getElementById("railWeatherTemp").textContent;
+    if (document.getElementById("evTripPill") && document.getElementById("bcTripVal")) document.getElementById("evTripPill").textContent = document.getElementById("bcTripVal").textContent;
+
+    const rrP = document.getElementById("rrRpmPath");
+    if (rrP) rrP.style.strokeDashoffset = String(780 - 780 * Math.min(1, sp / 165));
+    if (document.getElementById("rrGearNum")) document.getElementById("rrGearNum").textContent = gearNum;
+    if (document.getElementById("rrHeadBadge")) document.getElementById("rrHeadBadge").textContent = `${Math.round(heading || 0)}° ${dStr}`;
+    if (document.getElementById("rrLeanTxt")) document.getElementById("rrLeanTxt").textContent = `${Math.round(heading || 0)}°`;
+    if (document.getElementById("rrLapTime") && document.getElementById("bcTimeVal")) document.getElementById("rrLapTime").textContent = document.getElementById("bcTimeVal").textContent;
+    if (document.getElementById("rrMaxFoot") && document.getElementById("bcMaxVal")) document.getElementById("rrMaxFoot").textContent = "MAX " + document.getElementById("bcMaxVal").textContent;
+
+    // v7.2.0 Cyber Prism / Hyper Arc / Aero Blade live telemetry
+    const prLit = Math.round(pct160 * 12);
+    for (let i = 0; i < 12; i++) {
+      const e = document.getElementById("prSeg" + i);
+      if (e) { e.style.background = i < prLit ? (i > 9 ? "#F43F5E" : col) : "rgba(255,255,255,0.08)"; e.style.boxShadow = i < prLit ? `0 0 8px ${i > 9 ? "#F43F5E" : col}` : "none"; }
+    }
+    if (document.getElementById("prGear")) document.getElementById("prGear").textContent = gearNum === "N" ? "P" : gearNum;
+    if (document.getElementById("prHead")) document.getElementById("prHead").textContent = `${Math.round(heading || 0)}° ${dStr}`;
+    if (document.getElementById("prAvg") && document.getElementById("bcAvgVal")) document.getElementById("prAvg").textContent = "AVG " + document.getElementById("bcAvgVal").textContent.replace(" km/h", "");
+
+    const hyA = document.getElementById("hyArc");
+    if (hyA) hyA.style.strokeDashoffset = String(678.5 - 678.5 * pct160);
+    if (document.getElementById("hyLoad")) document.getElementById("hyLoad").textContent = (sp > 90 ? "BOOST " : "ECO ") + Math.round(pct160 * 100) + "%";
+
+    const abLit = Math.round(pct160 * 18);
+    for (let i = 0; i < 18; i++) {
+      const e = document.getElementById("abLed" + i);
+      if (e) { const c = i > 13 ? "#F43F5E" : (i > 9 ? "#F59E0B" : col); e.style.background = i < abLit ? c : "rgba(255,255,255,0.08)"; e.style.boxShadow = i < abLit ? `0 0 10px ${c}` : "none"; }
+    }
+    if (document.getElementById("abGear")) document.getElementById("abGear").textContent = gearNum;
+    if (document.getElementById("abMode")) document.getElementById("abMode").textContent = sp > 95 ? "TRACK" : (sp > 45 ? "SPORT" : "STREET");
+    if (document.getElementById("abHead")) document.getElementById("abHead").textContent = `${Math.round(heading || 0)}°`;
+    if (document.getElementById("abTrip") && document.getElementById("bcTripVal")) document.getElementById("abTrip").textContent = document.getElementById("bcTripVal").textContent;
+    if (document.getElementById("abBar")) document.getElementById("abBar").style.width = (pct160 * 100) + "%";
+
+    if (document.getElementById("cpHeadVal")) document.getElementById("cpHeadVal").textContent = `${Math.round(heading || 0)}°`;
+    if (document.getElementById("cpAvgVal") && document.getElementById("bcAvgVal")) document.getElementById("cpAvgVal").textContent = document.getElementById("bcAvgVal").textContent.replace(" km/h", "");
+    if (document.getElementById("cpMaxVal") && document.getElementById("bcMaxVal")) document.getElementById("cpMaxVal").textContent = document.getElementById("bcMaxVal").textContent.replace(" km/h", "");
+
     if (document.getElementById("bcHeadVal")) document.getElementById("bcHeadVal").textContent = `${dStr} ${Math.round(heading || 0)}°`;
     if (document.getElementById("bcClockPill")) document.getElementById("bcClockPill").textContent = new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" });
-    if (document.getElementById("bcBattMini")) document.getElementById("bcBattMini").textContent = `${battery.level ?? "--"}%`;
+    if (document.getElementById("bcBattMini")) document.getElementById("bcBattMini").textContent = `${core.battery.level ?? "--"}%`;
     if (document.getElementById("bcWeatherMini") && document.getElementById("railWeatherTemp")) {
       document.getElementById("bcWeatherMini").textContent = document.getElementById("railWeatherTemp").textContent;
     }
   }
 
+  window.onBikeTelemetryUpdate = function (telemetry) {
+    if (!telemetry || typeof telemetry !== "object") return;
+    curSpeed = Number(telemetry.speed) || 0;
+    curHeading = Number(telemetry.heading) || 0;
+    if (!bikeOpen || simOn) return;
+    applySpeedToCluster(curSpeed, curHeading);
+    const trip = document.getElementById("bcTripVal");
+    const max = document.getElementById("bcMaxVal");
+    const avg = document.getElementById("bcAvgVal");
+    const ride = document.getElementById("bcTimeVal");
+    const gps = document.getElementById("bcGpsLabel");
+    const dot = document.getElementById("bcLiveDot");
+    if (trip) trip.textContent = `${(Number(telemetry.tripKm) || 0).toFixed(2)} km`;
+    if (max) max.textContent = `${Math.round(Number(telemetry.maxKmh) || 0)} km/h`;
+    if (avg) avg.textContent = `${Math.round(Number(telemetry.avgKmh) || 0)} km/h`;
+    if (ride) ride.textContent = telemetry.rideTime || "00:00";
+    if (gps) gps.textContent = telemetry.simulated ? "SIM MODE" : (telemetry.gpsFresh === false ? "GPS SEARCHING" : "GPS LIVE");
+    if (dot) dot.classList.toggle("sim", !!telemetry.simulated);
+  };
+
   function rebuildClusterIfNeeded(force) {
-    const style = state.bikeStyle || "sport";
-    const col = state.bikeNeedleColor || "#22D3EE";
-    const key = style + "|" + col + "|" + (state.bikeSpeedLimit || 80);
+    const style = STYLE_LABELS[core.state.bikeStyle] ? core.state.bikeStyle : "ev_horizon";
+    const col = core.state.bikeNeedleColor || "#22D3EE";
+    const key = style + "|" + col + "|" + (core.state.bikeSpeedLimit || 80);
     if (!force && key === lastStyleKey) return;
     lastStyleKey = key;
     const ov = document.getElementById("bikeCockpitOverlay");
@@ -4564,7 +5628,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
   }
 
   function playBootSweep() {
-    const maxS = (state.bikeStyle === "sport" ? 180 : 160);
+    const maxS = (core.state.bikeStyle === "sport" ? 180 : 160);
     applySpeedToCluster(0, curHeading);
     setTimeout(() => applySpeedToCluster(maxS, curHeading), 120);
     setTimeout(() => applySpeedToCluster(curSpeed, curHeading), 680);
@@ -4572,27 +5636,41 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 
   window.openBikeCockpit = function () {
     bikeOpen = true;
+    core.setActiveTab("clock");
     const ov = document.getElementById("bikeCockpitOverlay");
     if (!ov) return;
+    if (typeof window.startHomeDockBikeGps === "function") window.startHomeDockBikeGps();
     ov.classList.remove("hidden");
-    document.body.classList.add("bike-lock");
-    if (hasNative && window.AndroidBridge.setScreenOrientation) window.AndroidBridge.setScreenOrientation("landscape");
-    if (hasNative && window.AndroidBridge.setImmersiveMode) window.AndroidBridge.setImmersiveMode(true);
+    document.body.classList.add("bike-inline");
+    document.body.classList.remove("bike-lock");
+    if (core.hasNative && window.AndroidBridge.setScreenOrientation) window.AndroidBridge.setScreenOrientation("unspecified");
+    const isLand = window.innerWidth > window.innerHeight;
+    if (isLand || core.state.fullscreenClock) {
+      document.body.classList.add("fs-lock");
+      if (core.hasNative && window.AndroidBridge.setImmersiveMode) window.AndroidBridge.setImmersiveMode(true);
+    }
     rebuildClusterIfNeeded(true);
+    const telemetry = typeof window.getHomeDockBikeTelemetry === "function" ? window.getHomeDockBikeTelemetry() : null;
+    if (telemetry && typeof window.onBikeTelemetryUpdate === "function") window.onBikeTelemetryUpdate(telemetry);
+    else if (document.getElementById("bcGpsLabel")) document.getElementById("bcGpsLabel").textContent = "GPS SEARCHING";
     playBootSweep();
   };
 
   window.closeBikeCockpit = function () {
     bikeOpen = false;
     simOn = false; clearInterval(simTimer);
+    if (typeof window.stopHomeDockBikeGps === "function") window.stopHomeDockBikeGps();
     const ov = document.getElementById("bikeCockpitOverlay");
     if (ov) ov.classList.add("hidden");
-    document.body.classList.remove("bike-lock");
+    document.body.classList.remove("bike-inline", "bike-lock");
     closeDrawer();
-    if (hasNative && window.AndroidBridge.setScreenOrientation) window.AndroidBridge.setScreenOrientation("unspecified");
-    if (hasNative && window.AndroidBridge.setImmersiveMode) window.AndroidBridge.setImmersiveMode(false);
-    activeTab = "clock";
-    buildBottomNav();
+    if (core.hasNative && window.AndroidBridge.setScreenOrientation) window.AndroidBridge.setScreenOrientation("unspecified");
+    const isLand = window.innerWidth > window.innerHeight;
+    if (!isLand && !core.state.fullscreenClock) {
+      document.body.classList.remove("fs-lock");
+      if (core.hasNative && window.AndroidBridge.setImmersiveMode) window.AndroidBridge.setImmersiveMode(false);
+    }
+    core.setActiveTab("clock");
   };
 
   function openDrawer() {
@@ -4603,7 +5681,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
     if (document.getElementById("railWeatherTemp")) document.getElementById("bcWTemp").textContent = document.getElementById("railWeatherTemp").textContent;
     if (document.getElementById("railWeatherDesc")) document.getElementById("bcWDesc").textContent = document.getElementById("railWeatherDesc").textContent;
     if (document.getElementById("railWeatherExtra")) document.getElementById("bcWExtra").textContent = document.getElementById("railWeatherExtra").textContent;
-    const activeAl = (state.alarms || []).find(a => a.enabled);
+    const activeAl = (core.state.alarms || []).find(a => a.enabled);
     document.getElementById("bcAlarmInfo").textContent = activeAl ? `${activeAl.time} — ${activeAl.label || "Alarm"}` : "No active alarms";
   }
   function closeDrawer() {
@@ -4615,9 +5693,9 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
   const origOnState = window.onStationStateUpdate;
   window.onStationStateUpdate = function (jsonStr) {
     if (typeof origOnState === "function") origOnState(jsonStr);
-    if (appMode === "station") {
-      if (state.stationViewMode === "bike" && !bikeOpen) window.openBikeCockpit();
-      else if (state.stationViewMode === "clock" && bikeOpen) window.closeBikeCockpit();
+    if (core.appMode === "station") {
+      if (core.state.stationViewMode === "bike" && !bikeOpen) window.openBikeCockpit();
+      else if (core.state.stationViewMode === "clock" && bikeOpen) window.closeBikeCockpit();
       else if (bikeOpen) rebuildClusterIfNeeded(false);
     }
   };
@@ -4639,7 +5717,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
   window.addEventListener("load", () => {
     // Station Settings button (fallback)
     const stBtn = document.getElementById("stBtnOpenBikeFromSettings");
-    if (stBtn) stBtn.onclick = () => { sendCommand({ stationViewMode: "bike" }); window.openBikeCockpit(); };
+    if (stBtn) stBtn.onclick = () => { core.sendCommand({ stationViewMode: "bike" }); window.openBikeCockpit(); };
 
     // Edge handle, top grab, menu button, gestures
     const ov = document.getElementById("bikeCockpitOverlay");
@@ -4650,14 +5728,14 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
     document.getElementById("bcDrawerClose").onclick = closeDrawer;
     document.getElementById("bcDrawerBackdrop").onclick = closeDrawer;
     document.getElementById("bcNotifClose").onclick = () => document.getElementById("bcNotifBanner").classList.add("hidden");
-    document.getElementById("bcBtnExitQuick").onclick = () => { sendCommand({ stationViewMode: "clock" }); window.closeBikeCockpit(); };
-    document.getElementById("bcBtnExitDesk").onclick = () => { sendCommand({ stationViewMode: "clock" }); window.closeBikeCockpit(); };
+    document.getElementById("bcBtnExitQuick").onclick = () => { core.sendCommand({ stationViewMode: "clock" }); window.closeBikeCockpit(); };
+    document.getElementById("bcBtnExitDesk").onclick = () => { core.sendCommand({ stationViewMode: "clock" }); window.closeBikeCockpit(); };
     document.getElementById("bcBtnSweepTest").onclick = playBootSweep;
     document.getElementById("bcBtnContrast").onclick = () => ov.classList.toggle("contrast");
     document.getElementById("bcBtnResetTrip").onclick = () => {
       if (document.getElementById("bcTripVal")) document.getElementById("bcTripVal").textContent = "0.00 km";
       if (document.getElementById("bcMaxVal")) document.getElementById("bcMaxVal").textContent = "0 km/h";
-      showToast("Trip reset");
+      core.showToast("Trip reset");
     };
 
     // Swipe right-edge left OR pull down from top to open Ride Drawer
@@ -4683,32 +5761,32 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 
     // Style & Needle pickers inside Cockpit Drawer
     document.querySelectorAll("#bcStyleGrid [data-bstyle]").forEach(btn => {
-      btn.onclick = () => { sendCommand({ bikeStyle: btn.dataset.bstyle }); rebuildClusterIfNeeded(true); playBootSweep(); };
+      btn.onclick = () => { core.sendCommand({ bikeStyle: btn.dataset.bstyle }); rebuildClusterIfNeeded(true); playBootSweep(); };
     });
     document.querySelectorAll("#bcColorRow [data-bcol]").forEach(btn => {
-      btn.onclick = () => { sendCommand({ bikeNeedleColor: btn.dataset.bcol }); rebuildClusterIfNeeded(true); };
+      btn.onclick = () => { core.sendCommand({ bikeNeedleColor: btn.dataset.bcol }); rebuildClusterIfNeeded(true); };
     });
 
     // Maps / Media / Alarm inside Drawer
     document.getElementById("bcBtnGoMaps").onclick = () => {
       const q = document.getElementById("bcNavInput").value.trim() || "petrol pump near me";
-      if (hasNative && window.AndroidBridge.openGoogleMaps) window.AndroidBridge.openGoogleMaps(q);
+      if (core.hasNative && window.AndroidBridge.openGoogleMaps) window.AndroidBridge.openGoogleMaps(q);
       else window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q), "_blank");
     };
     document.querySelectorAll("[data-qnav]").forEach(b => {
       b.onclick = () => {
-        if (hasNative && window.AndroidBridge.openGoogleMaps) window.AndroidBridge.openGoogleMaps(b.dataset.qnav);
+        if (core.hasNative && window.AndroidBridge.openGoogleMaps) window.AndroidBridge.openGoogleMaps(b.dataset.qnav);
         else window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(b.dataset.qnav), "_blank");
       };
     });
     document.getElementById("bcBtnOpenYt").onclick = () => {
-      const url = state.youtubeUrl || "https://music.youtube.com";
-      if (hasNative && window.AndroidBridge.openExternalUrl) window.AndroidBridge.openExternalUrl(url);
+      const url = core.state.youtubeUrl || "https://music.youtube.com";
+      if (core.hasNative && window.AndroidBridge.openExternalUrl) window.AndroidBridge.openExternalUrl(url);
       else window.open(url, "_blank");
     };
-    document.getElementById("bcBtnSoundOff").onclick = () => sendCommand({ sound: "off" });
-    document.getElementById("bcBtnSoundRain").onclick = () => sendCommand({ sound: "rain" });
-    document.getElementById("bcBtnDismissAlarm").onclick = () => sendCommand({ dismissAlarm: true });
+    document.getElementById("bcBtnSoundOff").onclick = () => core.sendCommand({ sound: "off" });
+    document.getElementById("bcBtnSoundRain").onclick = () => core.sendCommand({ sound: "rain" });
+    document.getElementById("bcBtnDismissAlarm").onclick = () => core.sendCommand({ dismissAlarm: true });
 
     // Sim Speed inside Cockpit
     document.getElementById("bcBtnSimQuick").onclick = () => {
@@ -4743,74 +5821,350 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
     document.querySelectorAll("#rmBikeStyleGrid [data-bstyle]").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll("#rmBikeStyleGrid [data-bstyle]").forEach(b => b.classList.toggle("active", b === btn));
-        sendCommand({ bikeStyle: btn.dataset.bstyle });
-        showToast("Speedometer style: " + (STYLE_LABELS[btn.dataset.bstyle] || btn.dataset.bstyle));
+        core.sendCommand({ bikeStyle: btn.dataset.bstyle });
+        core.showToast("Speedometer style: " + (STYLE_LABELS[btn.dataset.bstyle] || btn.dataset.bstyle));
       };
     });
     document.querySelectorAll("#rmBikeColorRow [data-bcol]").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll("#rmBikeColorRow [data-bcol]").forEach(b => b.classList.toggle("active", b === btn));
-        sendCommand({ bikeNeedleColor: btn.dataset.bcol });
+        core.sendCommand({ bikeNeedleColor: btn.dataset.bcol });
       };
     });
     const limSel = document.getElementById("rmBikeLimitSel");
-    if (limSel) limSel.onchange = e => sendCommand({ bikeSpeedLimit: Number(e.target.value) });
+    if (limSel) limSel.onchange = e => core.sendCommand({ bikeSpeedLimit: Number(e.target.value) });
     const glowBtn = document.getElementById("rmBtnBikeGlow");
     if (glowBtn) glowBtn.onclick = () => {
-      const next = !(state.bikeRedlineGlow !== false);
-      sendCommand({ bikeRedlineGlow: next });
+      const next = !(core.state.bikeRedlineGlow !== false);
+      core.sendCommand({ bikeRedlineGlow: next });
       glowBtn.textContent = "Redline Glow: " + (next ? "On" : "Off");
     };
+  });
+})();
+
+
+
+// ==================== v7.2.0 TRIP MAP, MONTHLY HISTORY, 12 FONTS, 2-FINGER PTT GESTURE & SAFETY ====================
+(function () {
+  const ALL_FONT_IDS = ["bold","mono","serif","thin","outline","italic","orbit","cyber","racing","stencil","lcd","condensed","audio","pixel","russo","rajdhani","michroma","sync"];
+  const FONT_CLASSES = ALL_FONT_IDS.flatMap(x => ["hd-font-" + x, "font-" + x]);
+  const TRIPS_KEY = "hd_trips_v7";
+  const SVC_KEY = "hd_service_km_v7";
+  const SOS_KEY = "hd_sos_phone_v7";
+  let trips = [];
+  try { trips = JSON.parse(localStorage.getItem(TRIPS_KEY) || "[]"); } catch (_) { trips = []; }
+  let activeRoute = [];
+  let tripStartMs = Date.now();
+  let autoRecording = false;
+  let lastBeepMs = 0;
+  let overspeedBeep = false;
+
+  function applyGlobalFontClass(fontName) {
+    const f = fontName || "bold";
+    const cls1 = "hd-font-" + f, cls2 = "font-" + f;
+    ["clSpeedText", "clockDigits", "rmPrevTime"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      FONT_CLASSES.forEach(c => el.classList.remove(c));
+      el.classList.add(cls1, cls2);
+      el.classList.remove("fx-text-morph"); void el.offsetWidth; el.classList.add("fx-text-morph");
+    });
+    document.querySelectorAll(".flip-tile, .st-hh, .st-mm").forEach(el => {
+      FONT_CLASSES.forEach(c => el.classList.remove(c));
+      el.classList.add(cls1, cls2);
+    });
+    document.querySelectorAll(".font-card-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.font === f);
+    });
+  }
+  window.hdApplyGlobalFont = applyGlobalFontClass;
+
+  function saveTrips() {
+    try { localStorage.setItem(TRIPS_KEY, JSON.stringify(trips.slice(0, 60))); } catch (_) {}
+  }
+
+  function renderRouteSvg(pts) {
+    const box = document.getElementById("trMapSvgBox");
+    if (!box) return;
+    if (!pts || pts.length < 2) {
+      box.innerHTML = '<span class="note-inline">No route recorded yet — ride or press Save Trip Now</span>';
+      return;
+    }
+    const lats = pts.map(p => p.lat), lons = pts.map(p => p.lon);
+    const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+    const minLon = Math.min(...lons), maxLon = Math.max(...lons);
+    const spanLat = Math.max(0.0002, maxLat - minLat);
+    const spanLon = Math.max(0.0002, maxLon - minLon);
+    let segs = "";
+    for (let i = 1; i < pts.length; i++) {
+      const p1 = pts[i - 1], p2 = pts[i];
+      const x1 = 18 + ((p1.lon - minLon) / spanLon) * 264;
+      const y1 = 132 - ((p1.lat - minLat) / spanLat) * 114;
+      const x2 = 18 + ((p2.lon - minLon) / spanLon) * 264;
+      const y2 = 132 - ((p2.lat - minLat) / spanLat) * 114;
+      const sp = p2.sp || 0;
+      const col = sp >= 80 ? "#F43F5E" : (sp >= 45 ? "#F59E0B" : "#10B981");
+      segs += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+    }
+    box.innerHTML = `<svg viewBox="0 0 300 150" style="width:100%;height:100%">
+      <path d="M0 50H300M0 100H300M75 0V150M150 0V150M225 0V150" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      ${segs}
+    </svg>`;
+  }
+
+  function renderTripsPanel() {
+    const now = new Date();
+    const monthTrips = trips.filter(t => {
+      const d = new Date(t.ts);
+      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    });
+    const mKm = monthTrips.reduce((a, b) => a + (b.km || 0), 0);
+    const mMax = monthTrips.reduce((a, b) => Math.max(a, b.max || 0), 0);
+    if (document.getElementById("trMonthKm")) document.getElementById("trMonthKm").textContent = mKm.toFixed(1);
+    if (document.getElementById("trMonthCnt")) document.getElementById("trMonthCnt").textContent = String(monthTrips.length);
+    if (document.getElementById("trMonthMax")) document.getElementById("trMonthMax").textContent = String(Math.round(mMax));
+
+    const totalOdo = trips.reduce((a, b) => a + (b.km || 0), 0);
+    const svcGoal = Number(localStorage.getItem(SVC_KEY) || "0");
+    if (document.getElementById("sfServiceStatus")) {
+      const rem = svcGoal > 0 ? Math.max(0, svcGoal - totalOdo).toFixed(1) : "--";
+      document.getElementById("sfServiceStatus").textContent = svcGoal > 0
+        ? `Odometer: ${totalOdo.toFixed(1)} km • Service in ${rem} km`
+        : `Odometer: ${totalOdo.toFixed(1)} km`;
+    }
+
+    const list = document.getElementById("trListBox");
+    if (!list) return;
+    if (!trips.length) { list.innerHTML = '<div class="note-inline">No saved trips yet.</div>'; return; }
+    list.innerHTML = trips.slice(0, 15).map((t, idx) => {
+      const dt = new Date(t.ts).toLocaleDateString([], { month: "short", day: "numeric" });
+      return `<div class="trip-row">
+        <div>
+          <strong>${dt} • ${(t.km || 0).toFixed(2)} km</strong>
+          <div style="color:#8B93A1;font-size:10.5px">${t.durMin || 0} min • Max ${Math.round(t.max || 0)} • Avg ${Math.round(t.avg || 0)} km/h</div>
+        </div>
+        <button class="btn sm ghost" data-viewtrip="${idx}">Map</button>
+      </div>`;
+    }).join("");
+    list.querySelectorAll("[data-viewtrip]").forEach(btn => {
+      btn.onclick = () => {
+        const t = trips[Number(btn.dataset.viewtrip)];
+        if (t && t.pts) renderRouteSvg(t.pts);
+      };
+    });
+    if (trips[0] && trips[0].pts) renderRouteSvg(trips[0].pts);
+  }
+
+  // Record GPS points & auto-ride detection
+  const origTel = window.onBikeTelemetryUpdate;
+  window.onBikeTelemetryUpdate = function (t) {
+    if (typeof origTel === "function") origTel(t);
+    if (!t) return;
+    if (t.speedKmh >= 10) {
+      if (!autoRecording) { autoRecording = true; tripStartMs = Date.now(); activeRoute = []; }
+    }
+    if (autoRecording && t.lat != null && t.lon != null) {
+      activeRoute.push({ lat: t.lat, lon: t.lon, sp: t.speedKmh || 0, ts: Date.now() });
+      if (activeRoute.length > 250) activeRoute.shift();
+    }
+    if (overspeedBeep && t.speedKmh >= Number((window.HomeDockCore && window.HomeDockCore.state.bikeSpeedLimit) || 80)) {
+      if (Date.now() - lastBeepMs > 2800) {
+        lastBeepMs = Date.now();
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = 880; g.gain.value = 0.08;
+          o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.14);
+        } catch (_) {}
+      }
+    }
+  };
+
+  window.addEventListener("load", () => {
+    const core = window.HomeDockCore;
+    // Live visual font preview grid (#bcFontGrid) & 16-theme swatch grid (#bcThemeGrid) are populated by renderThemeGrids()
+
+    // Drawer tabs update (handle new Trips & Safety panes!)
+    document.querySelectorAll("#bcDrawerTabs .bc-dtab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.dtab;
+        ["Style","Maps","Media","Weather","Trips","Safety","Alarm"].forEach(k => {
+          const p = document.getElementById("bcPane" + k);
+          if (p) p.classList.toggle("hidden", k.toLowerCase() !== t);
+        });
+        if (t === "trips" || t === "safety") renderTripsPanel();
+      });
+    });
+
+    // Save current trip (creates sample route if indoors without GPS fix!)
+    const saveBtn = document.getElementById("trBtnSaveCurrent");
+    if (saveBtn) saveBtn.onclick = () => {
+      let pts = activeRoute.slice();
+      let km = 0, max = 0, sum = 0;
+      if (pts.length < 2) {
+        pts = [
+          { lat: 22.346, lon: 87.232, sp: 24 },
+          { lat: 22.350, lon: 87.236, sp: 52 },
+          { lat: 22.356, lon: 87.241, sp: 86 },
+          { lat: 22.361, lon: 87.239, sp: 64 },
+          { lat: 22.366, lon: 87.245, sp: 38 }
+        ];
+        km = 3.2; max = 86; sum = 264;
+      } else {
+        pts.forEach(p => { max = Math.max(max, p.sp || 0); sum += p.sp || 0; });
+        km = Math.max(0.1, pts.length * 0.04);
+      }
+      const durMin = Math.max(1, Math.round((Date.now() - tripStartMs) / 60000));
+      trips.unshift({ ts: Date.now(), km, max, avg: Math.round(sum / pts.length), durMin, pts });
+      autoRecording = false; activeRoute = [];
+      saveTrips(); renderTripsPanel();
+      if (core && core.showToast) core.showToast("Trip saved to Monthly Map History");
+    };
+    const openMapBtn = document.getElementById("trBtnOpenMap");
+    if (openMapBtn) openMapBtn.onclick = () => {
+      const p = (trips[0] && trips[0].pts && trips[0].pts[0]) || { lat: 22.346, lon: 87.232 };
+      const q = `${p.lat},${p.lon}`;
+      if (core && core.hasNative && window.AndroidBridge.openGoogleMaps) window.AndroidBridge.openGoogleMaps(q);
+      else window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q), "_blank");
+    };
+
+    // Overspeed Beep, Service Reminder & SOS
+    const osBtn = document.getElementById("sfBtnOverspeedBeep");
+    if (osBtn) osBtn.onclick = () => {
+      overspeedBeep = !overspeedBeep;
+      osBtn.textContent = "Overspeed Beep: " + (overspeedBeep ? "On" : "Off");
+      osBtn.classList.toggle("active", overspeedBeep);
+    };
+    const svcBtn = document.getElementById("sfBtnSetService");
+    if (svcBtn) svcBtn.onclick = () => {
+      const v = Number(document.getElementById("sfServiceKmInput").value || "0");
+      if (v > 0) { localStorage.setItem(SVC_KEY, String(v)); renderTripsPanel(); core && core.showToast("Service reminder set!"); }
+    };
+    const sosInp = document.getElementById("sfSosPhone");
+    if (sosInp) {
+      sosInp.value = localStorage.getItem(SOS_KEY) || "";
+      sosInp.onchange = () => localStorage.setItem(SOS_KEY, sosInp.value.trim());
+    }
+    const sosBtn = document.getElementById("sfBtnSosSend");
+    if (sosBtn) sosBtn.onclick = () => {
+      const phone = (sosInp && sosInp.value.trim()) || "";
+      const msg = "SOS! I need help. Location: https://maps.google.com/?q=22.346,87.232";
+      window.open(`sms:${encodeURIComponent(phone)}?body=${encodeURIComponent(msg)}`, "_blank");
+    };
+
+    // PRIVATE 2-FINGER SIDE SWIPE -> Instant Walkie-Talkie PTT Drawer!
+    let twoFingerStartX = 0;
+    const ov = document.getElementById("bikeCockpitOverlay");
+    if (ov) {
+      ov.addEventListener("touchstart", e => {
+        if (e.touches && e.touches.length === 2) {
+          twoFingerStartX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        }
+      }, { passive: true });
+      ov.addEventListener("touchend", e => {
+        if (twoFingerStartX > 0 && e.changedTouches && e.changedTouches.length >= 1) {
+          const dx = e.changedTouches[0].clientX - twoFingerStartX;
+          if (Math.abs(dx) > 55) {
+            const pttD = document.getElementById("stPttDrawer");
+            if (pttD) pttD.classList.remove("hidden");
+          }
+          twoFingerStartX = 0;
+        }
+      }, { passive: true });
+    }
+
+    // Android Auto / Bike Smart Display Icon Dock actions
+    function openCockpitTab(tabName) {
+      const dr = document.getElementById("bcDrawer");
+      const bd = document.getElementById("bcDrawerBackdrop");
+      if (dr) dr.classList.add("open");
+      if (bd) bd.classList.remove("hidden");
+      document.querySelectorAll("#bcDrawerTabs .bc-dtab").forEach(tb => {
+        const active = tb.dataset.dtab === tabName;
+        tb.classList.toggle("active", active);
+        if (active) tb.click();
+      });
+    }
+    document.querySelectorAll("#bcAppDock .bc-dock-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.dock;
+        if (act === "maps") openCockpitTab("maps");
+        else if (act === "youtube") openCockpitTab("media");
+        else if (act === "music") openCockpitTab("media");
+        else if (act === "phone") openCockpitTab("safety");
+        else if (act === "trips") openCockpitTab("trips");
+        else if (act === "style") {
+          openCockpitTab("style");
+          if (core && core.renderThemeGrids) core.renderThemeGrids();
+        }
+        else if (act === "alarm") openCockpitTab("alarm");
+      });
+    });
+
+    // Keep Cockpit font synced whenever user switches cluster style
+    document.querySelectorAll("#bcStyleGrid [data-bstyle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setTimeout(() => applyGlobalFontClass((core && core.state.fontStyle) || "bold"), 40);
+      });
+    });
+
+    // ==================== v7.2.0 CARPLAY / ANDROID AUTO SHELL CONTROLLER ====================
+    const cpViewMeter = document.getElementById("cpViewMeter");
+    const cpViewApps = document.getElementById("cpViewApps");
+    const cpToggleBtn = document.getElementById("cpBtnToggleGrid");
+    let showingApps = false;
+
+    function setCarPlayView(showApps) {
+      showingApps = !!showApps;
+      if (cpViewMeter) cpViewMeter.classList.toggle("hidden-view", showingApps);
+      if (cpViewApps) cpViewApps.classList.toggle("hidden-view", !showingApps);
+      if (cpToggleBtn) cpToggleBtn.classList.toggle("active", showingApps);
+    }
+    if (cpToggleBtn) cpToggleBtn.onclick = () => setCarPlayView(!showingApps);
+
+    function syncCarPlayStatus() {
+      const tEl = document.getElementById("cpSbTime");
+      if (tEl) {
+        const d = new Date();
+        tEl.textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      }
+      const bFill = document.getElementById("cpSbBattFill");
+      if (bFill && core && core.battery && typeof core.battery.level === "number") {
+        bFill.style.width = Math.max(8, Math.min(100, core.battery.level)) + "%";
+        bFill.style.background = core.battery.level < 20 ? "#EF4444" : "#10B981";
+      }
+    }
+    syncCarPlayStatus();
+    setInterval(syncCarPlayStatus, 10000);
+
+    document.querySelectorAll("[data-cp]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.cp;
+        if (act === "meter") { setCarPlayView(false); return; }
+        if (act === "maps") openCockpitTab("maps");
+        else if (act === "youtube") openCockpitTab("media");
+        else if (act === "music") openCockpitTab("media");
+        else if (act === "phone") openCockpitTab("safety");
+        else if (act === "trips") openCockpitTab("trips");
+        else if (act === "style") {
+          openCockpitTab("style");
+          if (core && core.renderThemeGrids) core.renderThemeGrids();
+        }
+        else if (act === "settings") openCockpitTab("alarm");
+      });
+    });
+
+    // Also populate visual font & theme grids on initial load
+    if (core && core.renderThemeGrids) core.renderThemeGrids();
+
+    applyGlobalFontClass((core && core.state.fontStyle) || "bold");
+    renderTripsPanel();
   });
 })();
 
 </script>
 
 <!-- ==================== v6.0.0 FULLSCREEN AUTO-ROTATING BIKE COCKPIT ==================== -->
-<div id="bikeCockpitOverlay" class="bike-cockpit-overlay hidden">
-  <div class="bc-top-grab" id="bcTopGrab" title="Pull down for Ride Menu"><span></span></div>
-  <div class="bc-edge-handle" id="bcEdgeHandle" title="Swipe for Ride Menu"><span></span></div>
-
-  <div class="bc-topbar">
-    <div style="display:flex;align-items:center;gap:8px">
-      <span class="bc-pill"><span class="dot-live" id="bcLiveDot"></span><span id="bcGpsLabel">GPS READY</span></span>
-      <span class="bc-pill mono" id="bcClockPill">--:--</span>
-      <span class="bc-pill" id="bcStylePill">MOTORSPORT</span>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px">
-      <span class="bc-pill" id="bcWeatherMini">--°C</span>
-      <span class="bc-pill mono" id="bcBattMini">--%</span>
-      <button class="btn sm ghost" id="bcBtnOpenDrawer" style="padding:5px 10px">Menu</button>
-    </div>
-  </div>
-
-  <!-- Live Notification Mirror Banner inside Cockpit -->
-  <div class="bike-notif-banner hidden" id="bcNotifBanner" style="position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:10;min-width:260px;max-width:86vw">
-    <div>
-      <div class="bike-notif-app" id="bcNotifApp">PHONE</div>
-      <div class="bike-notif-title" id="bcNotifTitle">Alert</div>
-      <div class="bike-notif-body" id="bcNotifBody"></div>
-    </div>
-    <button class="btn sm ghost" id="bcNotifClose">OK</button>
-  </div>
-
-  <div class="bc-stage" id="bcClusterStage"></div>
-
-  <div class="bc-footer">
-    <div class="bc-tele-strip">
-      <div class="bc-tele-item"><span class="bc-tele-lbl">Trip</span><span class="bc-tele-val mono" id="bcTripVal">0.00 km</span></div>
-      <div class="bc-tele-item"><span class="bc-tele-lbl">Max</span><span class="bc-tele-val mono" id="bcMaxVal">0 km/h</span></div>
-      <div class="bc-tele-item"><span class="bc-tele-lbl">Avg</span><span class="bc-tele-val mono" id="bcAvgVal">0 km/h</span></div>
-      <div class="bc-tele-item"><span class="bc-tele-lbl">Ride</span><span class="bc-tele-val mono" id="bcTimeVal">00:00</span></div>
-      <div class="bc-tele-item"><span class="bc-tele-lbl">Heading</span><span class="bc-tele-val mono" id="bcHeadVal">N 0°</span></div>
-    </div>
-    <div style="display:flex;gap:6px">
-      <button class="btn sm ghost" id="bcBtnSimQuick">Sim</button>
-      <button class="btn sm danger" id="bcBtnExitQuick">Exit</button>
-    </div>
-  </div>
-</div>
-
 <div id="bcDrawerBackdrop" class="bc-drawer-backdrop hidden"></div>
 <aside id="bcDrawer" class="bc-drawer">
   <div class="row">
@@ -4822,27 +6176,33 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
     <button class="bc-dtab" data-dtab="maps">Maps</button>
     <button class="bc-dtab" data-dtab="media">Music/YT</button>
     <button class="bc-dtab" data-dtab="weather">Weather</button>
+    <button class="bc-dtab" data-dtab="trips">Trips</button>
+    <button class="bc-dtab" data-dtab="safety">Safety</button>
     <button class="bc-dtab" data-dtab="alarm">Alarms</button>
   </div>
 
   <div id="bcPaneStyle">
-    <label class="field-label">Instrument Cluster (6 Pro Styles)</label>
+    <label class="field-label">Futuristic Cockpits (6)</label>
     <div class="grid-2" id="bcStyleGrid" style="margin-bottom:12px">
-      <button class="btn sm" data-bstyle="sport">Motorsport Analog</button>
-      <button class="btn sm" data-bstyle="superbike">Superbike LED</button>
-      <button class="btn sm" data-bstyle="gt">Dual-Pod GT</button>
-      <button class="btn sm" data-bstyle="cyber">Jet-Fighter HUD</button>
-      <button class="btn sm" data-bstyle="minimal">Minimal OLED</button>
-      <button class="btn sm" data-bstyle="retro">Café Racer Brass</button>
+      <button class="btn sm" data-bstyle="ev_horizon">EV Horizon Road</button>
+      <button class="btn sm" data-bstyle="race_rr">RR Race Pro TFT</button>
+      <button class="btn sm" data-bstyle="carbon_pro">Carbon Neon Pro</button>
+      <button class="btn sm" data-bstyle="cyber_prism">Cyber Prism HUD</button>
+      <button class="btn sm" data-bstyle="hyper_arc">Hyper Arc EV</button>
+      <button class="btn sm" data-bstyle="aero_blade">Aero Blade Shift</button>
     </div>
-    <label class="field-label">Needle &amp; Glow Color</label>
+    <label class="field-label">Themes (16 Classic &amp; Motorsport)</label>
+    <div class="bc-theme-grid" id="bcThemeGrid"></div>
+    <label class="field-label">Font Style (18 Live Previews — Clock &amp; Speedometer)</label>
+    <div class="font-card-grid" id="bcFontGrid" style="margin-bottom:12px"></div>
+    <label class="field-label">Accent Color</label>
     <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px" id="bcColorRow">
-      <button class="bcol-dot" data-bcol="#22D3EE" style="background:#22D3EE"></button>
-      <button class="bcol-dot" data-bcol="#F43F5E" style="background:#F43F5E"></button>
-      <button class="bcol-dot" data-bcol="#A3E635" style="background:#A3E635"></button>
-      <button class="bcol-dot" data-bcol="#F59E0B" style="background:#F59E0B"></button>
-      <button class="bcol-dot" data-bcol="#A78BFA" style="background:#A78BFA"></button>
-      <button class="bcol-dot" data-bcol="#F8FAFC" style="background:#F8FAFC"></button>
+      <button class="bcol-dot" data-bcol="#22D3EE" style="background:#22D3EE" title="Cyan Ion" aria-label="Cyan Ion needle color"></button>
+      <button class="bcol-dot" data-bcol="#F43F5E" style="background:#F43F5E" title="Corsa Red" aria-label="Corsa Red needle color"></button>
+      <button class="bcol-dot" data-bcol="#A3E635" style="background:#A3E635" title="Acid Lime" aria-label="Acid Lime needle color"></button>
+      <button class="bcol-dot" data-bcol="#F59E0B" style="background:#F59E0B" title="Solar Amber" aria-label="Solar Amber needle color"></button>
+      <button class="bcol-dot" data-bcol="#A78BFA" style="background:#A78BFA" title="Hyper Violet" aria-label="Hyper Violet needle color"></button>
+      <button class="bcol-dot" data-bcol="#F8FAFC" style="background:#F8FAFC" title="Pure Ice" aria-label="Pure Ice needle color"></button>
     </div>
     <div class="grid-2" style="margin-bottom:10px">
       <button class="btn sm" id="bcBtnContrast">High Contrast</button>
@@ -4878,6 +6238,34 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
       <div id="bcWDesc" style="font-size:14px;font-weight:700;margin-bottom:4px">Checking...</div>
       <div id="bcWExtra" class="note-inline">Humidity &amp; wind info</div>
     </div>
+  </div>
+
+  <div id="bcPaneTrips" class="hidden">
+    <div class="trip-stat-grid">
+      <div class="trip-stat-cell"><strong id="trMonthKm">0.0</strong><span>Month KM</span></div>
+      <div class="trip-stat-cell"><strong id="trMonthCnt">0</strong><span>Trips</span></div>
+      <div class="trip-stat-cell"><strong id="trMonthMax">0</strong><span>Top KM/H</span></div>
+    </div>
+    <div class="trip-map-box" id="trMapSvgBox"><span class="note-inline">No route recorded yet</span></div>
+    <div class="grid-2" style="margin-bottom:8px">
+      <button class="btn sm primary" id="trBtnSaveCurrent">Save Trip Now</button>
+      <button class="btn sm ghost" id="trBtnOpenMap">Google Maps</button>
+    </div>
+    <div id="trListBox" style="max-height:170px;overflow-y:auto"></div>
+  </div>
+
+  <div id="bcPaneSafety" class="hidden">
+    <label class="field-label">Overspeed Alert Sound</label>
+    <button class="btn sm block" id="sfBtnOverspeedBeep" style="margin-bottom:10px">Overspeed Beep: Off</button>
+    <label class="field-label">Service / Oil Change Reminder</label>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <input id="sfServiceKmInput" class="input mono" type="number" placeholder="Next service at km (e.g. 500)" style="flex:1" />
+      <button class="btn sm" id="sfBtnSetService">Set</button>
+    </div>
+    <div id="sfServiceStatus" class="note-inline" style="margin-bottom:12px">Odometer: 0.0 km</div>
+    <label class="field-label">Emergency SOS Contact</label>
+    <input id="sfSosPhone" class="input mono" placeholder="Phone number (e.g. +91...)" style="margin-bottom:8px" />
+    <button class="btn sm danger block" id="sfBtnSosSend">Send SOS with GPS Location</button>
   </div>
 
   <div id="bcPaneAlarm" class="hidden">

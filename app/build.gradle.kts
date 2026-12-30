@@ -11,8 +11,8 @@ android {
         applicationId = "com.sudip.shadowboxpro"
         minSdk = 24
         targetSdk = 34
-        versionCode = 22
-        versionName = "6.0.0"
+        versionCode = 30
+        versionName = "7.2.0"
     }
 
     signingConfigs {

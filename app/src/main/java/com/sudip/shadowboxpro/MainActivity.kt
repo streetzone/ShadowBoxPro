@@ -55,6 +55,18 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private val requestBikeLocationPermissionsLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { grants ->
+        val granted = grants[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+            grants[Manifest.permission.ACCESS_COARSE_LOCATION] == true ||
+            checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED ||
+            checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        webView.post {
+            webView.evaluateJavascript("window.onBikeLocationPermissionResult && window.onBikeLocationPermissionResult($granted);", null)
+        }
+    }
+
     private val pickFileLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -193,6 +205,25 @@ class MainActivity : AppCompatActivity() {
             } catch (_: Exception) {
                 "3.0.0"
             }
+        }
+
+        @JavascriptInterface
+        fun hasBikeLocationPermission(): Boolean {
+            return activity.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED ||
+                activity.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        }
+
+        @JavascriptInterface
+        fun requestBikeLocationPermission() {
+            if (hasBikeLocationPermission()) {
+                (activity as? MainActivity)?.webView?.post {
+                    webView.evaluateJavascript("window.onBikeLocationPermissionResult && window.onBikeLocationPermissionResult(true);", null)
+                }
+                return
+            }
+            (activity as? MainActivity)?.requestBikeLocationPermissionsLauncher?.launch(
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+            )
         }
 
         @JavascriptInterface
