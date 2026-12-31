@@ -1234,7 +1234,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 }
 
 
-/* ==================== v7.5.0 SIGNATURE CLUSTERS (EV HORIZON / RR RACE PRO / CARBON NEON) ==================== */
+/* ==================== v8.0.0 SIGNATURE CLUSTERS (EV HORIZON / RR RACE PRO / CARBON NEON) ==================== */
 @keyframes roadDashScroll {
   from { stroke-dashoffset: 0; }
   to   { stroke-dashoffset: -72; }
@@ -1298,7 +1298,7 @@ body.fs-lock .aura-orb, body.bike-lock .aura-orb { display: none !important; }
 }
 
 
-/* ==================== v7.5.0 UNIFIED CLOCK / SPEEDOMETER DISPLAY STAGE ==================== */
+/* ==================== v8.0.0 UNIFIED CLOCK / SPEEDOMETER DISPLAY STAGE ==================== */
 body.bike-inline #clockInner,
 body.bike-inline #stationSideRail,
 body.bike-inline #fsHint {
@@ -1343,7 +1343,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 }
 
 
-/* ==================== v7.5.0 KINETIC TEXT COMBINATION ANIMATIONS & NEW FUTURISTIC CLUSTERS ==================== */
+/* ==================== v8.0.0 KINETIC TEXT COMBINATION ANIMATIONS & NEW FUTURISTIC CLUSTERS ==================== */
 @keyframes hdTextMorph {
   0%   { opacity: 0; transform: translateY(10px) scale(0.92); filter: blur(6px); letter-spacing: 6px; }
   65%  { opacity: 1; transform: translateY(-2px) scale(1.03); filter: blur(0); letter-spacing: 0px; }
@@ -1404,7 +1404,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 .aero-speed { font-size: clamp(72px, 16vw, 118px); font-weight: 900; font-style: italic; line-height: 0.85; letter-spacing: -4px; color: #F8FAFC; }
 
 
-/* ==================== v7.5.0 CLASSIC PROFESSIONAL DESIGN SYSTEM (LINEAR / PORSCHE PCM / GARMIN) ==================== */
+/* ==================== v8.0.0 CLASSIC PROFESSIONAL DESIGN SYSTEM (LINEAR / PORSCHE PCM / GARMIN) ==================== */
 :root {
   --bg: #0A0B0D;
   --surface: #121419;
@@ -1529,7 +1529,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 .trip-stat-cell span { font-size: 9.5px; color: #8B93A1; text-transform: uppercase; letter-spacing: 0.6px; }
 
 
-/* ==================== v7.5.0 UNIFIED 18 DESIGNER FONTS (CLOCK + SPEEDOMETER + PREVIEW) ==================== */
+/* ==================== v8.0.0 UNIFIED 18 DESIGNER FONTS (CLOCK + SPEEDOMETER + PREVIEW) ==================== */
 .font-bold, .hd-font-bold       { font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-weight: 800 !important; letter-spacing: -1.5px !important; font-style: normal !important; }
 .font-mono, .hd-font-mono       { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important; font-weight: 700 !important; letter-spacing: -1px !important; font-style: normal !important; }
 .font-serif, .hd-font-serif     { font-family: "Playfair Display", Georgia, "Times New Roman", serif !important; font-weight: 800 !important; letter-spacing: 0.5px !important; font-style: normal !important; }
@@ -1637,7 +1637,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 }
 
 
-/* ==================== v7.5.0 REAL MOTORCYCLE CARPLAY / ANDROID AUTO SHELL ==================== */
+/* ==================== v8.0.0 REAL MOTORCYCLE CARPLAY / ANDROID AUTO SHELL ==================== */
 .cp-shell {
   position: relative; z-index: 3; display: flex; flex: 1; min-height: 0; width: 100%;
   border-radius: 18px; overflow: hidden;
@@ -1755,7 +1755,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 #bikeCockpitOverlay .bc-app-dock { display: none !important; }
 
 
-/* ==================== v7.5.0 STYLISH AUTO-DISMISS MESSAGE BANNER ==================== */
+/* ==================== v8.0.0 STYLISH AUTO-DISMISS MESSAGE BANNER ==================== */
 .clock-banner {
   position: relative; overflow: hidden;
   padding: 12px 22px 15px !important;
@@ -1822,7 +1822,7 @@ body.bike-inline.fs-lock #bikeCockpitOverlay {
 .hd-mctrl-btn.primary { background: var(--accent, #22D3EE); color: #051118; border-color: transparent; }
 
 
-/* ==================== v7.5.0 WALL CLOCK, CENTER FIX & ZERO-BLINK ==================== */
+/* ==================== v8.0.0 WALL CLOCK, CENTER FIX & ZERO-BLINK ==================== */
 body.fs-lock .clock-stage,
 body.fs-lock.has-rail .clock-stage {
   position: fixed !important;
@@ -1961,7 +1961,7 @@ body.hd-photo-active #clockStage { opacity: 0.06 !important; pointer-events: non
 }
 
 
-/* ==================== v7.5.0 FLOATING TOP TIMER NOTIFICATION BAR ==================== */
+/* ==================== v8.0.0 FLOATING TOP TIMER NOTIFICATION BAR ==================== */
 .hd-timer-bar {
   position: fixed; top: 14px; left: 50%; transform: translate(-50%, -140%);
   z-index: 95; min-width: 240px; max-width: 90vw;
@@ -2057,6 +2057,270 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
 }
 /* Keep old under-clock banner hidden so message NEVER appears under the clock */
 #clockBanner { display: none !important; }
+
+
+/* ==================== v8.0.0 UNIFIED "ONE FAMILY" DESIGN SYSTEM ==================== */
+:root,
+body[data-v8-skin="moonlit"] {
+  --hd-bg: #1E4B5B;
+  --hd-bg-2: #153744;
+  --hd-card: #12313D;
+  --hd-card-hi: #1A4352;
+  --hd-card-border: rgba(255, 255, 255, 0.08);
+  --hd-text: #EAF8FB;
+  --hd-muted: #93B8C4;
+  --hd-digit: #B8F2FF;
+  --hd-accent: #F4C430;
+  --hd-accent-dim: rgba(244, 196, 48, 0.16);
+  --hd-accent-ink: #17262B;
+  --bg: var(--hd-bg);
+  --surface: var(--hd-card);
+  --surface-2: var(--hd-card-hi);
+  --surface-3: #204F60;
+  --border: var(--hd-card-border);
+  --border-bright: rgba(255,255,255,0.16);
+  --text: var(--hd-text);
+  --muted: var(--hd-muted);
+  --accent: var(--hd-accent);
+  --accent-2: #FFD859;
+  --accent-dim: var(--hd-accent-dim);
+  --clock-color: var(--hd-digit);
+  --clock-glow: rgba(184, 242, 255, 0.22);
+}
+body[data-v8-skin="oled"] {
+  --hd-bg: #08090B; --hd-bg-2: #000000; --hd-card: #13161B; --hd-card-hi: #1B1F27;
+  --hd-card-border: rgba(255,255,255,0.08); --hd-text: #F2F4F8; --hd-muted: #8A93A3;
+  --hd-digit: #F8FAFC; --hd-accent: #F4C430; --hd-accent-dim: rgba(244,196,48,0.16);
+  --bg: var(--hd-bg); --surface: var(--hd-card); --surface-2: var(--hd-card-hi);
+  --text: var(--hd-text); --muted: var(--hd-muted); --accent: var(--hd-accent);
+  --clock-color: var(--hd-digit); --clock-glow: rgba(248,250,252,0.14);
+}
+body[data-v8-skin="sunset"] {
+  --hd-bg: #2E2438; --hd-bg-2: #1E1627; --hd-card: #221A2B; --hd-card-hi: #30243C;
+  --hd-card-border: rgba(255,255,255,0.09); --hd-text: #FFF3E8; --hd-muted: #C2A8B8;
+  --hd-digit: #FFD4A3; --hd-accent: #FF9F43; --hd-accent-dim: rgba(255,159,67,0.18);
+  --bg: var(--hd-bg); --surface: var(--hd-card); --surface-2: var(--hd-card-hi);
+  --text: var(--hd-text); --muted: var(--hd-muted); --accent: var(--hd-accent);
+  --clock-color: var(--hd-digit); --clock-glow: rgba(255,212,163,0.20);
+}
+body[data-v8-skin="forest"] {
+  --hd-bg: #1B3B32; --hd-bg-2: #112620; --hd-card: #132C25; --hd-card-hi: #1C4035;
+  --hd-card-border: rgba(255,255,255,0.09); --hd-text: #ECFDF5; --hd-muted: #93BEB0;
+  --hd-digit: #A7F3D0; --hd-accent: #F4C430; --hd-accent-dim: rgba(244,196,48,0.16);
+  --bg: var(--hd-bg); --surface: var(--hd-card); --surface-2: var(--hd-card-hi);
+  --text: var(--hd-text); --muted: var(--hd-muted); --accent: var(--hd-accent);
+  --clock-color: var(--hd-digit); --clock-glow: rgba(167,243,208,0.18);
+}
+body[data-v8-skin="paper"] {
+  --hd-bg: #E8E3D9; --hd-bg-2: #DDD6C8; --hd-card: #F5F1E8; --hd-card-hi: #ECE6DA;
+  --hd-card-border: rgba(30,28,24,0.10); --hd-text: #1F2225; --hd-muted: #66635B;
+  --hd-digit: #1F2225; --hd-accent: #D97706; --hd-accent-dim: rgba(217,119,6,0.14);
+  --bg: var(--hd-bg); --surface: var(--hd-card); --surface-2: var(--hd-card-hi);
+  --text: var(--hd-text); --muted: var(--hd-muted); --accent: var(--hd-accent);
+  --clock-color: var(--hd-digit); --clock-glow: rgba(31,34,37,0.08);
+}
+body[data-v8-skin="slate"] {
+  --hd-bg: #1E2530; --hd-bg-2: #141922; --hd-card: #161C26; --hd-card-hi: #212A38;
+  --hd-card-border: rgba(255,255,255,0.09); --hd-text: #F1F5F9; --hd-muted: #94A3B8;
+  --hd-digit: #E2E8F0; --hd-accent: #F4C430; --hd-accent-dim: rgba(244,196,48,0.16);
+  --bg: var(--hd-bg); --surface: var(--hd-card); --surface-2: var(--hd-card-hi);
+  --text: var(--hd-text); --muted: var(--hd-muted); --accent: var(--hd-accent);
+  --clock-color: var(--hd-digit); --clock-glow: rgba(226,232,240,0.14);
+}
+
+/* Unified Family Typography & Surface Hierarchy */
+body {
+  background: linear-gradient(180deg, var(--hd-bg) 0%, var(--hd-bg-2) 100%) !important;
+  color: var(--hd-text) !important;
+}
+.bg-aura, .aura-orb { display: none !important; }
+
+/* Unified Grouped Rounded Cards across ALL tabs (Clock, Remote, Security, Drop, Trips, Settings) */
+.card, .mode-card, .tile, .bike-tile, .m3-pair-card {
+  background: var(--hd-card) !important;
+  border: 1px solid var(--hd-card-border) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important;
+}
+.card-title {
+  color: var(--hd-muted) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.9px !important;
+  font-weight: 700 !important;
+}
+.btn {
+  border-radius: 14px !important;
+  background: var(--hd-card-hi) !important;
+  border: 1px solid var(--hd-card-border) !important;
+  color: var(--hd-text) !important;
+  box-shadow: none !important;
+}
+.btn.primary {
+  background: var(--hd-accent) !important;
+  color: var(--hd-accent-ink, #17262B) !important;
+  border-color: transparent !important;
+  font-weight: 800 !important;
+}
+.input, .textarea, select.input {
+  background: rgba(0, 0, 0, 0.22) !important;
+  border: 1px solid var(--hd-card-border) !important;
+  border-radius: 14px !important;
+  color: var(--hd-text) !important;
+}
+body[data-v8-skin="paper"] .input,
+body[data-v8-skin="paper"] .textarea { background: rgba(0,0,0,0.06) !important; }
+
+/* Tactile Amber Pill Toggle Switches (Exact match to video) */
+.switch.on, .switch[aria-checked="true"] {
+  background: var(--hd-accent) !important;
+  border-color: var(--hd-accent) !important;
+}
+
+/* Unified Floating Capsule Bottom Navigation Bar (Exact match to 0:04 in video) */
+.bottom-nav, nav.bottom-nav {
+  background: var(--hd-card) !important;
+  border: 1px solid var(--hd-card-border) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28) !important;
+  backdrop-filter: blur(18px) !important;
+}
+.bottom-nav .nav-item.active, .bottom-nav button.active {
+  color: var(--hd-accent) !important;
+}
+
+/* Tactile Split-Flap 3D Clock Tiles (Match 0:04 & 3:38 in video!) */
+.flip-tile {
+  background: var(--hd-card) !important;
+  color: var(--hd-digit) !important;
+  border: 1px solid var(--hd-card-border) !important;
+  border-radius: 26px !important;
+  position: relative !important;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.08) !important;
+  text-shadow: none !important;
+  overflow: hidden !important;
+  perspective: 600px;
+}
+.flip-tile::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px;
+  background: rgba(0,0,0,0.34); transform: translateY(-50%); pointer-events: none;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+}
+.flip-tile.hd-flip-tick {
+  animation: hdSplitFlap 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hdSplitFlap {
+  0%   { transform: rotateX(-55deg) scale(0.96); filter: brightness(0.8); }
+  55%  { transform: rotateX(10deg) scale(1.01); filter: brightness(1.06); }
+  100% { transform: rotateX(0deg) scale(1); filter: brightness(1); }
+}
+
+/* Keep Bike Cockpit & CarPlay Shell inside the EXACT SAME Family Palette */
+.bike-cockpit-overlay {
+  background: linear-gradient(180deg, var(--hd-bg-2) 0%, #06090D 100%) !important;
+}
+.cp-shell {
+  border-color: var(--hd-card-border) !important;
+  background: var(--hd-bg-2) !important;
+}
+.cp-sidebar {
+  background: rgba(12, 24, 30, 0.84) !important;
+  border-right-color: var(--hd-card-border) !important;
+}
+.bc-drawer {
+  background: var(--hd-card) !important;
+  border-left: 1px solid var(--hd-card-border) !important;
+}
+.bc-pill {
+  background: var(--hd-card) !important;
+  border-color: var(--hd-card-border) !important;
+  color: var(--hd-text) !important;
+}
+
+/* ==================== v8.0.0 SCENE THEME GALLERY & AMBIENT MIXER UI ==================== */
+.v8-skin-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px;
+}
+.v8-skin-card {
+  border: 2px solid transparent; border-radius: 16px; padding: 10px 6px 8px;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  transition: transform 0.14s, border-color 0.16s;
+}
+.v8-skin-card:active { transform: scale(0.95); }
+.v8-skin-card.active { border-color: var(--hd-accent); box-shadow: 0 0 0 2px rgba(244,196,48,0.22); }
+.v8-skin-mini {
+  width: 100%; border-radius: 11px; padding: 8px 0; text-align: center;
+  font-family: "Space Grotesk", sans-serif; font-weight: 800; font-size: 16px;
+  line-height: 1; position: relative; overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+.v8-skin-mini::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.25);
+}
+.v8-skin-name { font-size: 10.5px; font-weight: 700; color: var(--hd-text); }
+
+/* Layerable Ambient Sound Mixer (6 icons matching video 0:20-1:05!) */
+.v8-mixer-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+}
+.v8-mix-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 10px 6px; border-radius: 16px;
+  background: var(--hd-card-hi); border: 1px solid var(--hd-card-border);
+  color: var(--hd-muted); cursor: pointer; font-size: 10.5px; font-weight: 700;
+  transition: all 0.16s ease;
+}
+.v8-mix-btn.on {
+  border-color: var(--hd-accent); background: var(--hd-accent-dim); color: var(--hd-text);
+}
+.v8-mix-dot {
+  width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--hd-muted);
+}
+.v8-mix-btn.on .v8-mix-dot {
+  background: var(--hd-accent); border-color: var(--hd-accent);
+  box-shadow: 0 0 8px var(--hd-accent);
+}
+
+/* Interactive Visual Gesture Guide Modal (Matches 2:23-2:29 in video!) */
+.v8-guide-modal {
+  position: fixed; inset: 0; z-index: 150;
+  background: rgba(14, 34, 42, 0.96); backdrop-filter: blur(18px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; gap: 18px;
+}
+.v8-guide-modal.hidden { display: none !important; }
+.v8-guide-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  width: 100%; max-width: 520px;
+}
+.v8-guide-card {
+  background: var(--hd-card); border: 1px solid var(--hd-card-border);
+  border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 6px;
+  align-items: center; text-align: center;
+}
+.v8-guide-pill {
+  width: 44px; height: 16px; border-radius: 999px;
+  background: linear-gradient(90deg, rgba(244,196,48,0.18), var(--hd-accent));
+  animation: hdSwipeGlow 1.6s ease-in-out infinite;
+}
+@keyframes hdSwipeGlow {
+  0%, 100% { transform: translateX(-6px); opacity: 0.7; }
+  50% { transform: translateX(6px); opacity: 1; }
+}
+.v8-guide-card strong { font-size: 12.5px; color: var(--hd-text); }
+.v8-guide-card span { font-size: 11px; color: var(--hd-muted); }
+
+/* Floating Top Quick Chip for Gesture Guide + Skin Switch */
+.v8-fab-bar {
+  position: fixed; right: 12px; bottom: 86px; z-index: 35;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.v8-fab-chip {
+  width: 40px; height: 40px; border-radius: 999px;
+  background: var(--hd-card); border: 1px solid var(--hd-card-border);
+  color: var(--hd-accent); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3); cursor: pointer;
+}
+body.fs-lock .v8-fab-bar, body.bike-inline .v8-fab-bar { display: none !important; }
 
 </style>
 </head>
@@ -2570,6 +2834,46 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
               <button class="btn sm primary" id="hdBtnTestFrame" type="button">Preview Frame</button>
               <button class="btn sm danger" id="hdBtnClearFrame" type="button">Clear</button>
               <span id="hdFrameCountLabel" style="font-size:11px;color:var(--muted)">0 photos</span>
+            </div>
+          </div>
+
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+            <label class="field-label">App Family Scene Theme (Applies Everywhere)</label>
+            <div class="v8-skin-grid" id="v8SkinGrid"></div>
+          </div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+            <label class="field-label">Ambient Sound Mixer (Layer Multiple Sounds)</label>
+            <div class="v8-mixer-grid" id="v8MixerGrid">
+              <button class="v8-mix-btn" data-mix="tick" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>Clock Tick</span><span class="v8-mix-dot"></span>
+              </button>
+              <button class="v8-mix-btn" data-mix="rain" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 13v8M8 13v8M12 15v8M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/></svg>
+                <span>Rain</span><span class="v8-mix-dot"></span>
+              </button>
+              <button class="v8-mix-btn" data-mix="wind" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+                <span>Wind</span><span class="v8-mix-dot"></span>
+              </button>
+              <button class="v8-mix-btn" data-mix="fire" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                <span>Campfire</span><span class="v8-mix-dot"></span>
+              </button>
+              <button class="v8-mix-btn" data-mix="waves" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+                <span>Ocean</span><span class="v8-mix-dot"></span>
+              </button>
+              <button class="v8-mix-btn" data-mix="forest" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-7"/><path d="m12 3-6 9h12L12 3z"/><path d="m12 8-7 9h14L12 8z"/></svg>
+                <span>Forest</span><span class="v8-mix-dot"></span>
+              </button>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+              <button class="btn sm ghost" id="v8BtnOpenGuide" type="button">Open Gesture Guide</button>
+              <button class="btn sm danger" id="v8BtnStopMix" type="button">Mute All</button>
             </div>
           </div>
 
@@ -5903,7 +6207,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
       const lim = Number(core.state.bikeSpeedLimit || 80);
       ov.classList.toggle("overspeed", (core.state.bikeRedlineGlow !== false) && sp >= lim);
     }
-    // v7.5.0 Signature Clusters Dynamic Telemetry
+    // v8.0.0 Signature Clusters Dynamic Telemetry
     const pct160 = Math.max(0, Math.min(1, sp / 160));
     const evL = document.getElementById("evArcL"), evR = document.getElementById("evArcR");
     if (evL) evL.style.strokeDashoffset = String(235 - 235 * pct160);
@@ -5924,7 +6228,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
     if (document.getElementById("rrLapTime") && document.getElementById("bcTimeVal")) document.getElementById("rrLapTime").textContent = document.getElementById("bcTimeVal").textContent;
     if (document.getElementById("rrMaxFoot") && document.getElementById("bcMaxVal")) document.getElementById("rrMaxFoot").textContent = "MAX " + document.getElementById("bcMaxVal").textContent;
 
-    // v7.5.0 Cyber Prism / Hyper Arc / Aero Blade live telemetry
+    // v8.0.0 Cyber Prism / Hyper Arc / Aero Blade live telemetry
     const prLit = Math.round(pct160 * 12);
     for (let i = 0; i < 12; i++) {
       const e = document.getElementById("prSeg" + i);
@@ -6218,7 +6522,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
 
 
 
-// ==================== v7.5.0 TRIP MAP, MONTHLY HISTORY, 12 FONTS, 2-FINGER PTT GESTURE & SAFETY ====================
+// ==================== v8.0.0 TRIP MAP, MONTHLY HISTORY, 12 FONTS, 2-FINGER PTT GESTURE & SAFETY ====================
 (function () {
   const ALL_FONT_IDS = ["bold","mono","serif","thin","outline","italic","orbit","cyber","racing","stencil","lcd","condensed","audio","pixel","russo","rajdhani","michroma","sync"];
   const FONT_CLASSES = ALL_FONT_IDS.flatMap(x => ["hd-font-" + x, "font-" + x]);
@@ -6486,7 +6790,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
       });
     });
 
-    // ==================== v7.5.0 CARPLAY / ANDROID AUTO SHELL CONTROLLER ====================
+    // ==================== v8.0.0 CARPLAY / ANDROID AUTO SHELL CONTROLLER ====================
     const cpViewMeter = document.getElementById("cpViewMeter");
     const cpViewApps = document.getElementById("cpViewApps");
     const cpToggleBtn = document.getElementById("cpBtnToggleGrid");
@@ -6533,7 +6837,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
     });
 
 
-    // ==================== v7.5.0 BUGFIX & PRO UPGRADES ====================
+    // ==================== v8.0.0 BUGFIX & PRO UPGRADES ====================
     // A) Purge legacy hardcoded 7 AM demo alarm ("alm_demo_1") if still saved locally
     if (core && core.state && Array.isArray(core.state.alarms)) {
       const cleaned = core.state.alarms.filter(a => a && a.id !== "alm_demo_1");
@@ -6686,6 +6990,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
 
     // E) Smart Layered Back Handler (used by Android MainActivity.kt onBackPressed)
     window.hdHandleBack = function() {
+      if (gModal && !gModal.classList.contains("hidden")) { gModal.classList.add("hidden"); return "consumed"; }
       if (tdOverlay && tdOverlay.classList.contains("show")) { tdOverlay.classList.remove("show"); return "consumed"; }
       if (photoActive) { hideHalfScreenPhoto(); return "consumed"; }
       if (mediaModal && !mediaModal.classList.contains("hidden")) { closeMediaModal(); return "consumed"; }
@@ -6703,7 +7008,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
     };
 
 
-    // ==================== v7.5.0 STATION (OLD PHONE) AUTO-LANDSCAPE LOCK ====================
+    // ==================== v8.0.0 STATION (OLD PHONE) AUTO-LANDSCAPE LOCK ====================
     const LAND_KEY = "hd_station_landscape_lock_v731";
     function isStationLandLocked() {
       const v = localStorage.getItem(LAND_KEY);
@@ -6753,7 +7058,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
     }
 
 
-    // ==================== v7.5.0 HALF-SCREEN PHOTO DROP, PHOTO FRAME & AUDIO UPLOAD ====================
+    // ==================== v8.0.0 HALF-SCREEN PHOTO DROP, PHOTO FRAME & AUDIO UPLOAD ====================
     const FRAME_KEY = "hd_frame_photos_v74";
     const FRAME_MODE_KEY = "hd_frame_mode_v74";
     const DROP_DUR_KEY = "hd_drop_dur_v74";
@@ -6958,7 +7263,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
     applyFrameMode();
 
 
-    // ==================== v7.5.0 TIMER BAR, DONE TRANSITION & PHOTO-SAFE MESSAGE STRIP ====================
+    // ==================== v8.0.0 TIMER BAR, DONE TRANSITION & PHOTO-SAFE MESSAGE STRIP ====================
     const tbDigits = document.getElementById("hdTbDigits");
     const tbFill = document.getElementById("hdTbProgFill");
     const tbPause = document.getElementById("hdTbPause");
@@ -7046,6 +7351,118 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
         }
       }
     }, 450);
+
+
+    // ==================== v8.0.0 UNIFIED FAMILY SKINS, MIXER & 3D SPLIT-FLAP ====================
+    const SKIN_KEY = "hd_v8_skin";
+    const V8_SKINS = [
+      { id: "moonlit", name: "Moonlit Teal", bg: "#1E4B5B", card: "#12313D", digit: "#B8F2FF" },
+      { id: "oled",    name: "OLED Pure",    bg: "#08090B", card: "#13161B", digit: "#F8FAFC" },
+      { id: "sunset",  name: "Warm Sunset",  bg: "#2E2438", card: "#221A2B", digit: "#FFD4A3" },
+      { id: "forest",  name: "Forest Sage",  bg: "#1B3B32", card: "#132C25", digit: "#A7F3D0" },
+      { id: "paper",   name: "Classic Paper",bg: "#E8E3D9", card: "#F5F1E8", digit: "#1F2225" },
+      { id: "slate",   name: "Graphite",     bg: "#1E2530", card: "#161C26", digit: "#E2E8F0" }
+    ];
+    function applyV8Skin(skinId) {
+      const id = V8_SKINS.some(s => s.id === skinId) ? skinId : "moonlit";
+      document.body.setAttribute("data-v8-skin", id);
+      localStorage.setItem(SKIN_KEY, id);
+      document.querySelectorAll(".v8-skin-card").forEach(c => c.classList.toggle("active", c.dataset.skin === id));
+    }
+    const skinGrid = document.getElementById("v8SkinGrid");
+    if (skinGrid) {
+      skinGrid.innerHTML = V8_SKINS.map(s =>
+        `<button class="v8-skin-card" data-skin="${s.id}" type="button" style="background:${s.bg}">
+          <div class="v8-skin-mini" style="background:${s.card};color:${s.digit}">06:54</div>
+          <span class="v8-skin-name" style="color:${s.id === "paper" ? "#1F2225" : "#F8FAFC"}">${s.name}</span>
+        </button>`
+      ).join("");
+      skinGrid.querySelectorAll(".v8-skin-card").forEach(b => {
+        b.onclick = () => {
+          applyV8Skin(b.dataset.skin);
+          if (core && core.showToast) core.showToast("Theme: " + b.querySelector(".v8-skin-name").textContent);
+        };
+      });
+    }
+    applyV8Skin(localStorage.getItem(SKIN_KEY) || "moonlit");
+
+    // 3D Split-Flap animation trigger ONLY when minute or hour changes!
+    let lastFlipText = "";
+    setInterval(() => {
+      const tiles = document.querySelectorAll(".flip-tile");
+      if (!tiles.length) return;
+      const sig = Array.from(tiles).map(t => t.textContent).join(":");
+      if (sig && sig !== lastFlipText) {
+        if (lastFlipText) {
+          tiles.forEach(t => {
+            t.classList.remove("hd-flip-tick");
+            void t.offsetWidth;
+            t.classList.add("hd-flip-tick");
+          });
+        }
+        lastFlipText = sig;
+      }
+    }, 1000);
+
+    // Layerable Web Audio Ambient Sound Mixer (Tick, Rain, Wind, Campfire, Ocean, Forest)
+    let mixCtx = null;
+    const mixNodes = {};
+    function ensureMixCtx() {
+      if (!mixCtx) mixCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (mixCtx.state === "suspended") mixCtx.resume().catch(() => {});
+      return mixCtx;
+    }
+    function startMixSound(kind) {
+      const ctx = ensureMixCtx();
+      if (kind === "tick") {
+        const id = setInterval(() => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = 1100; g.gain.setValueAtTime(0.05, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
+          o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.04);
+        }, 1000);
+        mixNodes[kind] = { stop: () => clearInterval(id) };
+        return;
+      }
+      const len = ctx.sampleRate * 2;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource();
+      src.buffer = buf; src.loop = true;
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      if (kind === "rain") { filter.type = "bandpass"; filter.frequency.value = 900; gain.gain.value = 0.08; }
+      else if (kind === "wind") { filter.type = "lowpass"; filter.frequency.value = 320; gain.gain.value = 0.12; }
+      else if (kind === "fire") { filter.type = "bandpass"; filter.frequency.value = 420; gain.gain.value = 0.07; }
+      else if (kind === "waves") { filter.type = "lowpass"; filter.frequency.value = 240; gain.gain.value = 0.14; }
+      else { filter.type = "highpass"; filter.frequency.value = 1800; gain.gain.value = 0.025; }
+      src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      src.start();
+      mixNodes[kind] = { stop: () => { try { src.stop(); } catch (_) {} } };
+    }
+    function stopMixSound(kind) {
+      if (mixNodes[kind]) { mixNodes[kind].stop(); delete mixNodes[kind]; }
+    }
+    document.querySelectorAll("#v8MixerGrid .v8-mix-btn").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.mix;
+        const on = btn.classList.toggle("on");
+        if (on) startMixSound(k); else stopMixSound(k);
+      };
+    });
+    const stopMixBtn = document.getElementById("v8BtnStopMix");
+    if (stopMixBtn) stopMixBtn.onclick = () => {
+      Object.keys(mixNodes).forEach(stopMixSound);
+      document.querySelectorAll("#v8MixerGrid .v8-mix-btn").forEach(b => b.classList.remove("on"));
+    };
+
+    // Gesture Guide Modal
+    const gModal = document.getElementById("v8GuideModal");
+    const openGBtn = document.getElementById("v8BtnOpenGuide");
+    const closeGBtn = document.getElementById("v8BtnCloseGuide");
+    if (openGBtn) openGBtn.onclick = () => gModal && gModal.classList.remove("hidden");
+    if (closeGBtn) closeGBtn.onclick = () => gModal && gModal.classList.add("hidden");
 
     // Also populate visual font & theme grids on initial load
     if (core && core.renderThemeGrids) core.renderThemeGrids();
@@ -7171,7 +7588,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
 </aside>
 
 
-<!-- ==================== v7.5.0 IN-APP YOUTUBE & MEDIA CONTROLLER MODAL ==================== -->
+<!-- ==================== v8.0.0 IN-APP YOUTUBE & MEDIA CONTROLLER MODAL ==================== -->
 <div class="hd-media-modal hidden" id="hdMediaModal" aria-label="In-App Media and YouTube Player">
   <div class="hd-media-head">
     <strong style="font-size:15px;color:#F8FAFC">Media &amp; YouTube Player</strong>
@@ -7197,7 +7614,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
 </div>
 
 
-<!-- ==================== v7.5.0 HALF-SCREEN DROP PHOTO & PHOTO FRAME SLIDESHOW ==================== -->
+<!-- ==================== v8.0.0 HALF-SCREEN DROP PHOTO & PHOTO FRAME SLIDESHOW ==================== -->
 <div class="hd-corner-clock" id="hdCornerClock" aria-hidden="true">
   <div class="hd-cc-time" id="hdCcTime">--:--</div>
   <div class="hd-cc-date" id="hdCcDate"></div>
@@ -7214,7 +7631,7 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
 </div>
 
 
-<!-- ==================== v7.5.0 TOP TIMER BAR, DONE OVERLAY & PHOTO-SAFE MESSAGE STRIP ==================== -->
+<!-- ==================== v8.0.0 TOP TIMER BAR, DONE OVERLAY & PHOTO-SAFE MESSAGE STRIP ==================== -->
 <div class="hd-timer-bar" id="hdTimerBar" aria-label="Running Timer">
   <span class="hd-tb-dot"></span>
   <span class="hd-tb-label">TIMER</span>
@@ -7236,6 +7653,20 @@ body.hd-photo-active.hd-msg-active .hd-msg-strip {
 <div class="hd-msg-strip" id="hdMsgStrip" aria-live="polite">
   <span id="hdMsgStripText"></span>
   <div class="hd-msg-bar" id="hdMsgStripBar"></div>
+</div>
+
+
+<!-- ==================== v8.0.0 INTERACTIVE VISUAL GESTURE GUIDE ==================== -->
+<div class="v8-guide-modal hidden" id="v8GuideModal" role="dialog" aria-label="Gesture Guide">
+  <h2 style="margin:0;color:var(--hd-text);font-size:22px;font-weight:800">Gesture Guide</h2>
+  <p style="margin:-10px 0 4px;font-size:12px;color:var(--hd-muted)">One unified set of invisible gestures across HomeDock</p>
+  <div class="v8-guide-grid">
+    <div class="v8-guide-card"><div class="v8-guide-pill"></div><strong>Tap Dial</strong><span>Enter / Exit fullscreen wall clock</span></div>
+    <div class="v8-guide-card"><div class="v8-guide-pill"></div><strong>Swipe Right Edge Left</strong><span>Open Ride Customization Drawer</span></div>
+    <div class="v8-guide-card"><div class="v8-guide-pill"></div><strong>2-Finger Side Swipe</strong><span>Open Walkie-Talkie PTT instantly</span></div>
+    <div class="v8-guide-card"><div class="v8-guide-pill"></div><strong>Double Back (2s)</strong><span>Safely exit without accidental taps</span></div>
+  </div>
+  <button class="btn primary" id="v8BtnCloseGuide" type="button" style="padding:10px 28px">Got it</button>
 </div>
 
 </body>
