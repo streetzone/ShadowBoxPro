@@ -46,6 +46,8 @@ class LocalHubServer(
         private set
 
     private val validTokens = mutableSetOf<String>()
+    private var pinFailures = 0
+    private var pinLockedUntilMs = 0L
     @Volatile private var lastReplyId: Long = 0L
     @Volatile private var lastReplyB64: String = ""
     @Volatile private var lastReplyMime: String = "audio/webm"
@@ -521,7 +523,10 @@ class LocalHubServer(
                     method == "POST" && path == "/api/pair" -> {
                         val json = safeJson(body)
                         val pin = json.optString("pin", "").trim()
-                        if (pin == pairingPin) {
+                        val result = checkPin(pin)
+                        if (result == 429) {
+                            sendJson(output, 429, JSONObject().put("ok", false).put("error", "Too many wrong PINs. Wait 60 seconds."))
+                        } else if (result == 200) {
                             val newToken = UUID.randomUUID().toString()
                             synchronized(this) {
                                 validTokens.add(newToken)
@@ -781,6 +786,22 @@ class LocalHubServer(
             } catch (_: Exception) {
             }
         }
+    }
+
+    @Synchronized
+    private fun checkPin(pin: String): Int {
+        val now = System.currentTimeMillis()
+        if (now < pinLockedUntilMs) return 429
+        if (pin == pairingPin) {
+            pinFailures = 0
+            return 200
+        }
+        pinFailures++
+        if (pinFailures >= 5) {
+            pinFailures = 0
+            pinLockedUntilMs = now + 60_000L
+        }
+        return 403
     }
 
     @Synchronized
