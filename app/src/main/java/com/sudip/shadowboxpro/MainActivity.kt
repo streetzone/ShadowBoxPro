@@ -96,6 +96,7 @@ class MainActivity : AppCompatActivity() {
 
         webView = WebView(this)
         setContentView(webView)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         securityHelper = SecurityHelper(this)
         hubServer = LocalHubServer(

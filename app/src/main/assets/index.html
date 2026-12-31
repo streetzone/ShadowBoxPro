@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>HomeDock v9.0.0</title>
+<title>HomeDock v9.0.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Bebas+Neue&family=Black+Ops+One&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@500;700;800&family=Michroma&family=Orbitron:wght@600;800;900&family=Oxanium:wght@600;800&family=Playfair+Display:wght@700;900&family=Rajdhani:wght@600;700&family=Russo+One&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=Syncopate:wght@700&display=swap">
@@ -421,6 +421,9 @@ body.timer-live .timer-bar { transform: translate(-50%, 0); }
   box-shadow: 0 16px 38px rgba(0,0,0,0.5); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .msg-strip.show { transform: translate(-50%, 0); }
+.msg-strip, .toast, .timer-bar { visibility: hidden; }
+.msg-strip { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s; }
+.msg-strip.show, .toast.show, body.timer-live .timer-bar { visibility: visible; }
 
 .modal {
   position: fixed; inset: 0; z-index: 110; background: rgba(8,18,24,0.92); backdrop-filter: blur(18px);
@@ -450,6 +453,24 @@ body.timer-live .timer-bar { transform: translate(-50%, 0); }
 .guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 520px; width: 100%; margin: 10px auto; }
 .guide-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 14px; text-align: center; }
 .guide-pill { width: 46px; height: 14px; border-radius: 99px; background: var(--accent); margin: 0 auto 10px; opacity: 0.9; }
+
+/* Focus view on a short landscape screen */
+@media (orientation: landscape) and (max-height: 600px) {
+  #viewFocus { padding: 0 16px 86px; }
+  #viewFocus .page-head { padding: 8px 0 4px; }
+  #viewFocus .flip-stage { gap: 8px; }
+  #viewFocus .flip-pair { flex: 1; min-height: 0; align-items: stretch; }
+  #viewFocus .flip-card { width: min(36vw, 320px); height: auto; min-height: 0; }
+  #viewFocus .flip-num { font-size: clamp(56px, 30vh, 180px); }
+  #viewFocus .focus-ctrl { margin-top: 0; flex-shrink: 0; }
+  #viewFocus .f-btn { height: 44px; }
+  #viewFocus .f-btn.big { height: 46px; }
+  #viewFocus .lap-box { display: none; }
+  #viewFocus .lap-box.has-laps { display: block; position: absolute; right: 10px; top: 56px; width: 130px; max-height: 45vh; margin: 0; z-index: 5; }
+  body.timer-live .flip-stage { transform: none; }
+}
+body.on-focus .timer-bar { visibility: hidden; }
+body.timer-live.on-focus .flip-stage { transform: none; }
 </style>
 </head>
 <body data-skin="moonlit">
@@ -576,7 +597,7 @@ body.timer-live .timer-bar { transform: translate(-50%, 0); }
       </button>
       <div class="s-row">
         <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg></span>
-        <span class="s-txt"><strong>Version</strong><span>HomeDock v9.0.0 • Clean-Slate Rebuild</span></span>
+        <span class="s-txt"><strong>Version</strong><span>HomeDock v9.0.1 • Clean-Slate Rebuild</span></span>
       </div>
     </div>
   </div>
@@ -871,6 +892,7 @@ body.timer-live .timer-bar { transform: translate(-50%, 0); }
   let curView = "viewClock";
   function go(id) {
     curView = id;
+    document.body.classList.toggle("on-focus", id === "viewFocus");
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
     document.querySelectorAll(".dock-btn[data-go]").forEach(b => b.classList.toggle("active", b.dataset.go === id));
     if (id === "viewGallery") renderGallery();
@@ -948,6 +970,8 @@ body.timer-live .timer-bar { transform: translate(-50%, 0); }
   let fMode = "timer", fRunning = false, fSec = 600, fTimer = null, laps = [];
   function renderFocusBars() {
     const vals = [35, 62, 48, 84, 56, 72, 40];
+    $("lapBox").classList.remove("has-laps");
+    $("lapBox").innerHTML = '<div class="stats-bars" id="focusBars"></div>';
     $("focusBars").innerHTML = ["M","T","W","T","F","S","S"].map((d,i) => `<div class="stats-col"><div class="stats-fill" style="height:${vals[i]}%"></div><span class="stats-lbl">${d}</span></div>`).join("");
   }
   function paintFocus() {
@@ -982,6 +1006,7 @@ body.timer-live .timer-bar { transform: translate(-50%, 0); }
   $("fAux").onclick = () => {
     if (fMode === "stopwatch") {
       laps.unshift(String(Math.floor(fSec/60)).padStart(2,"0")+":"+String(fSec%60).padStart(2,"0"));
+      $("lapBox").classList.add("has-laps");
       $("lapBox").innerHTML = laps.slice(0,6).map((t,i)=>`<div class="lap-row"><span>Lap ${laps.length-i}</span><b>${t}</b></div>`).join("");
     } else { fSec += 300; paintFocus(); toast("+5 min added"); }
   };
