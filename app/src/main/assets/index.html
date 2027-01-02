@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>HomeDock v9.1.0</title>
+<title>HomeDock v9.2.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Bebas+Neue&family=Black+Ops+One&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@500;700;800&family=Michroma&family=Orbitron:wght@600;800;900&family=Oxanium:wght@600;800&family=Playfair+Display:wght@700;900&family=Rajdhani:wght@600;700&family=Russo+One&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=Syncopate:wght@700&display=swap">
@@ -693,9 +693,17 @@ body.timer-live .timer-bar { transform: translate(-50%, 0); }
         <span class="s-txt"><strong>Reset Visual Settings</strong><span>Hold 1.2s to restore defaults safely</span></span>
         <button class="pill-btn ghost hold-btn" id="btnHoldReset" style="padding:7px 12px;font-size:11.5px"><span class="hold-fill"></span><span style="position:relative">Hold</span></button>
       </div>
+      <div class="s-row" style="flex-wrap:wrap;gap:8px">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        <span class="s-txt"><strong>App Update</strong><span id="updStatus">Version v9.2.0 &bull; Check GitHub Releases</span></span>
+        <button class="pill-btn" id="btnCheckUpd" style="padding:7px 13px;font-size:11.5px">Check</button>
+        <div id="updProgWrap" style="display:none;width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:2px">
+          <div id="updProgBar" style="height:100%;width:0%;background:var(--accent);transition:width .2s ease"></div>
+        </div>
+      </div>
       <div class="s-row">
         <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg></span>
-        <span class="s-txt"><strong>Version</strong><span>HomeDock v9.1.0 • Clean-Slate Rebuild</span></span>
+        <span class="s-txt"><strong>Version</strong><span>HomeDock v9.2.0 • Clean-Slate Rebuild</span></span>
       </div>
     </div>
   </div>
@@ -1406,6 +1414,65 @@ body.timer-live .timer-bar { transform: translate(-50%, 0); }
       };
       paintBat(); b.addEventListener("levelchange", paintBat);
     }).catch(() => {});
+  }
+
+
+
+  // ==================== v9.2.0 IN-APP AUTO-UPDATER ====================
+  let pendingApk = null, pendingVer = "";
+  const updBtn = $("btnCheckUpd"), updStatus = $("updStatus"), updWrap = $("updProgWrap"), updBar = $("updProgBar");
+  const curVer = () => {
+    try { return (window.AndroidBridge && window.AndroidBridge.getAppVersion) ? ("v" + window.AndroidBridge.getAppVersion()) : "v9.2.0"; }
+    catch (_) { return "v9.2.0"; }
+  };
+  if (updStatus) updStatus.textContent = "Version " + curVer() + " • Check GitHub Releases";
+
+  window.onUpdateCheckResult = function(raw) {
+    let data = raw;
+    if (typeof raw === "string") { try { data = JSON.parse(raw); } catch (_) { data = {}; } }
+    if (!updStatus || !updBtn) return;
+    updWrap.style.display = "none";
+    if (data && data.hasUpdate && data.apkUrl) {
+      pendingApk = data.apkUrl; pendingVer = data.latestVersion || "latest";
+      updStatus.textContent = "Update available: " + pendingVer + " (installed " + (data.currentVersion || curVer()) + ")";
+      updBtn.textContent = "Install";
+      toast("New update: " + pendingVer);
+    } else if (data && data.error) {
+      pendingApk = null;
+      updStatus.textContent = curVer() + " • " + data.error;
+      updBtn.textContent = "Retry";
+    } else {
+      pendingApk = null;
+      updStatus.textContent = "Up to date (" + (data && data.latestVersion ? data.latestVersion : curVer()) + ")";
+      updBtn.textContent = "Check";
+      toast("Already on latest version");
+    }
+  };
+
+  window.onUpdateProgress = function(pct, msg) {
+    if (!updWrap || !updBar || !updStatus) return;
+    updWrap.style.display = "block";
+    updBar.style.width = Math.max(0, Math.min(100, Number(pct) || 0)) + "%";
+    updStatus.textContent = (msg || "Downloading...") + " (" + Math.round(Number(pct) || 0) + "%)";
+  };
+
+  if (updBtn) {
+    updBtn.onclick = () => {
+      if (pendingApk && window.AndroidBridge && window.AndroidBridge.downloadAndInstallUpdate) {
+        updBtn.textContent = "...";
+        updWrap.style.display = "block";
+        window.AndroidBridge.downloadAndInstallUpdate(pendingApk, pendingVer);
+        return;
+      }
+      if (window.AndroidBridge && window.AndroidBridge.checkAppUpdate) {
+        updBtn.textContent = "...";
+        updStatus.innerHTML = 'Checking GitHub<span class="t-dots"><i></i><i></i><i></i></span>';
+        window.AndroidBridge.checkAppUpdate();
+      } else {
+        updStatus.textContent = "v9.2.0 • Available inside installed APK";
+        toast("Update check works inside Android APK");
+      }
+    };
   }
 
 </script>
