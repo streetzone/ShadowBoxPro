@@ -11,7 +11,7 @@ android {
         applicationId = "com.sudip.shadowboxpro"
         minSdk = 24
         targetSdk = 34
-        versionCode = 38
+        versionCode = 37
         versionName = "9.1.0"
     }
 
